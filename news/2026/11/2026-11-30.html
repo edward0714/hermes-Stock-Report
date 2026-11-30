@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日財經晨報 Pro — 2026年11月30日</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; background:#f5f3ff; color:#2d2a45; line-height:1.7; }
+.header { background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); color:#fff; padding:44px 24px 34px; text-align:center; box-shadow:0 6px 24px rgba(102,126,234,.25); }
+.header h1 { font-size:1.9rem; font-weight:800; letter-spacing:1px; margin-bottom:10px; }
+.header .date { font-size:1rem; opacity:.92; }
+.header .tag { display:inline-block; margin-top:14px; background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.45); border-radius:20px; padding:5px 18px; font-size:.85rem; }
+.wrap { max-width:1080px; margin:0 auto; padding:26px 18px 60px; }
+.back-link { display:inline-block; margin-bottom:18px; color:#667eea; text-decoration:none; font-size:.9rem; font-weight:600; }
+.back-link:hover { text-decoration:underline; }
+.tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; background:#fff; padding:10px; border-radius:14px; box-shadow:0 3px 14px rgba(102,126,234,.12); }
+.tab { flex:1 1 auto; min-width:130px; text-align:center; padding:11px 12px; border-radius:10px; cursor:pointer; font-size:.92rem; font-weight:700; color:#6b6a86; background:#f4f2fd; border:none; transition:.22s; }
+.tab:hover { background:#e9e5fb; }
+.tab.active { background:linear-gradient(135deg,#667eea,#764ba2); color:#fff; box-shadow:0 4px 12px rgba(102,126,234,.35); }
+.panel { display:none; }
+.panel.active { display:block; animation:fade .28s ease; }
+@keyframes fade { from{opacity:0;transform:translateY(6px);} to{opacity:1;transform:none;} }
+.card { background:#fff; border-radius:16px; padding:24px; margin-bottom:18px; box-shadow:0 4px 18px rgba(102,126,234,.10); }
+.card h2 { font-size:1.18rem; color:#4a3d8f; margin-bottom:14px; padding-bottom:10px; border-bottom:2px solid #ece8fb; display:flex; align-items:center; gap:8px; }
+.card h3 { font-size:1.02rem; color:#5b4fa8; margin:18px 0 8px; }
+.card p { margin-bottom:12px; font-size:.96rem; }
+.card ul { margin:8px 0 14px 22px; }
+.card li { margin-bottom:8px; font-size:.95rem; }
+.summary-box { background:linear-gradient(135deg,#f3efff,#eaf0ff); border-left:5px solid #764ba2; border-radius:12px; padding:18px 20px; margin-bottom:20px; }
+.summary-box .big { font-size:1.06rem; font-weight:800; color:#4a3d8f; margin-bottom:8px; }
+.view-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+.view { border-radius:14px; padding:18px; border-top:5px solid; }
+.view.bull { background:#eefaf2; border-color:#22a06b; }
+.view.bear { background:#fdeef1; border-color:#d94660; }
+.view.neutral { background:#fff8e8; border-color:#e0a020; }
+.view .label { font-size:.8rem; font-weight:800; letter-spacing:1px; display:inline-block; padding:3px 12px; border-radius:12px; color:#fff; margin-bottom:10px; }
+.view.bull .label { background:#22a06b; }
+.view.bear .label { background:#d94660; }
+.view.neutral .label { background:#e0a020; }
+.view .title { font-weight:800; font-size:1.02rem; color:#33304d; margin-bottom:8px; }
+.view p { font-size:.9rem; margin:0; }
+table { width:100%; border-collapse:collapse; font-size:.93rem; margin:6px 0 10px; }
+thead th { background:linear-gradient(135deg,#667eea,#764ba2); color:#fff; padding:11px 10px; text-align:left; font-weight:700; font-size:.88rem; }
+tbody td { padding:10px; border-bottom:1px solid #f0eefb; }
+tbody tr:nth-child(even) { background:#faf9ff; }
+tbody tr:hover { background:#f2efff; }
+.up { color:#d94660; font-weight:700; }
+.down { color:#22a06b; font-weight:700; }
+.flat { color:#7c7a95; font-weight:700; }
+.note { font-size:.82rem; color:#8a88a3; margin-top:8px; }
+.badge { display:inline-block; padding:2px 9px; border-radius:10px; font-size:.76rem; font-weight:700; background:#ece8fb; color:#5b4fa8; }
+.cal { border-left:4px solid #667eea; padding:12px 16px; background:#faf9ff; border-radius:10px; margin-bottom:10px; }
+.cal .d { font-weight:800; color:#4a3d8f; font-size:.92rem; }
+.cal .e { font-size:.9rem; margin-top:3px; }
+.checklist { background:#f7fbff; border:1px dashed #b9c7ec; border-radius:12px; padding:16px 20px; }
+.checklist li { list-style:none; margin-left:-8px; }
+footer { text-align:center; font-size:.82rem; color:#8a88a3; padding:26px 18px 40px; }
+@media(max-width:600px){ .header h1{font-size:1.4rem;} .tab{min-width:calc(50% - 8px); font-size:.85rem;} .card{padding:18px;} }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>📊 每日財經晨報 Pro</h1>
+  <div class="date">2026 年 11 月 30 日（星期一）· 台北時間</div>
+  <div class="tag">週一開盤前瞻 · 承接美股感恩節後強彈</div>
+</div>
+
+<div class="wrap">
+<a class="back-link" href="../../index.html">← 回到歷史報告列表</a>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab(0,this)">📈 市場觀點</button>
+  <button class="tab" onclick="showTab(1,this)">🌍 全球市況</button>
+  <button class="tab" onclick="showTab(2,this)">🏭 台股焦點</button>
+  <button class="tab" onclick="showTab(3,this)">💰 資金流向</button>
+  <button class="tab" onclick="showTab(4,this)">📅 事件日曆</button>
+</div>
+
+<!-- ===== 1. 市場觀點 ===== -->
+<div class="panel active">
+  <div class="card">
+    <h2>📈 今日一句話</h2>
+    <div class="summary-box">
+      <div class="big">感恩節後「黑色星期五」半日市，晶片股強力反攻：費半勁揚 4.69%、台積電 ADR 上漲逾 6%，為台股週一（11/30）開盤注入強心針。</div>
+      <p>美股 11 月 27 日（週五）在半日交易中全面收高，道瓊工業指數上漲 591.99 點（+1.18%）收 50,774.94 點，那斯達克綜合指數上漲 2.31% 收 24,129.50 點，費城半導體指數大漲 411.85 點（+4.69%）收 9,186.71 點，30 檔成分股全數收紅。台股上週五（11/27）已先行反彈，加權指數收 39,308.08 點、上漲 156.27 點（+0.40%），成交值 6,816.09 億元，台積電（2330）尾盤強勢拉抬、上漲 1.63% 作收於 3,680 元。</p>
+      <p>今天是 11 月最後一個交易日，也是「月線、週線、日線」三線同時收官的關鍵日：<strong>能否以放量表態站穩 39,000 點，將決定 12 月行情是延續反彈還是回測底部。</strong></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 三大觀點</h2>
+    <div class="view-grid">
+      <div class="view bull">
+        <span class="label">利多</span>
+        <div class="title">ADR 溢價擴大，外資回補權值股機率高</div>
+        <p>台積電 ADR 於 11/27 單日大漲逾 6%，與台北現貨 3,680 元之間出現明顯價差。依過去經驗，ADR 相對現貨大幅溢價後，隔一個交易日的現貨多半有補漲或開高表現，先進製程、先進封裝（CoWoS）、高階載板等供應鏈為主要受惠族群。</p>
+      </div>
+      <div class="view neutral">
+        <span class="label">中性</span>
+        <div class="title">半日市量能偏薄，漲幅不宜直接外推</div>
+        <p>11/27 美股只交易至美東時間 13:00，成交量明顯偏低，同一筆買單對價格影響更大，漲跌都容易被誇大。加上週線那斯達克與標普 500 仍寫下四連黑，單日大漲只能視為跌深技術性反彈，尚不能認定趨勢已翻多。</p>
+      </div>
+      <div class="view bear">
+        <span class="label">利空</span>
+        <div class="title">外資期貨空單逾 10 萬口仍壓頂</div>
+        <p>外資台指期淨空單維持約 10.6 萬口高位，11 月以來現貨賣壓沉重（曾出現單日賣超逾千億元、指數單日重挫 1,873 點的極端走勢）。籌碼面尚未轉為偏多，反彈容易遇到解套賣壓，追高風險偏高。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🧭 今日操作策略</h2>
+    <h3>核心思維：以「量能」驗證反彈，不以「單日漲幅」說服自己</h3>
+    <p>11 月台股經歷史上罕見的劇烈震盪：費半指數自 6 月 22 日高點一度回落逾 38%，台股單日跌點曾達 1,873 點。這種「急跌—急彈」的格局，代表市場正在重新定價 AI 資本支出的續航力，而非基本面瞬間崩壞。今天該確認的不是漲幾點，而是三件事：<strong>成交值能否回到 8,000 億元以上、39,000 點能否站穩第三日、外資期貨空單是否開始回補。</strong></p>
+    <ul>
+      <li><strong>持股者：</strong>反彈視為調整持股結構的機會，優先減碼高本夢比、無獲利支撐的 AI 概念股，保留現金比重 20～30%。</li>
+      <li><strong>空手者：</strong>不追第一根跳空紅 K，等回測 38,500～39,000 區間且量能萎縮時分批布局，單筆不超過總資金 10%。</li>
+      <li><strong>紀律：</strong>嚴格執行停損，跌破前波低點 38,195 點即降低部位，不因「基本面很好」而硬拗。</li>
+    </ul>
+    <h3>今日觀察清單</h3>
+    <ul>
+      <li>加權指數開高後能否守住 39,300 點與 5 日均線，並挑戰月線反壓。</li>
+      <li>台積電 3,680 元能否守穩並向上突破，帶動 AI 伺服器、先進封裝供應鏈同步轉強。</li>
+      <li>外資現貨是否由賣轉買、期貨淨空單是否自 10.6 萬口明顯下降（降至 8 萬口以下為明確轉多訊號）。</li>
+      <li>量能是否有效放大；若指數上漲但成交值持續低於 6,000 億元，反彈續航力存疑。</li>
+      <li>新台幣匯率走勢——台幣止貶回升通常領先反映外資回流。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== 2. 全球市況 ===== -->
+<div class="panel">
+  <div class="card">
+    <h2>🌍 全球市場指標（11/27 收盤）</h2>
+    <table>
+      <thead>
+        <tr><th>指數 / 指標</th><th>收盤</th><th>漲跌</th><th>幅度</th><th>備註</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>道瓊工業指數</td><td>50,774.94</td><td class="up">+591.99</td><td class="up">+1.18%</td><td>黑色星期五半日市</td></tr>
+        <tr><td>那斯達克綜合指數</td><td>24,129.50</td><td class="up">+545</td><td class="up">+2.31%</td><td>週線四連黑</td></tr>
+        <tr><td>標普 500 指數</td><td>約 7,297</td><td class="up">—</td><td class="up">+1.6%</td><td>週線仍收黑</td></tr>
+        <tr><td>費城半導體指數</td><td>9,186.71</td><td class="up">+411.85</td><td class="up">+4.69%</td><td>30 檔成分股全漲</td></tr>
+        <tr><td>台積電 ADR（TSM）</td><td>—</td><td class="up">—</td><td class="up">+6% 以上</td><td>相對現貨明顯溢價</td></tr>
+        <tr><td>台灣加權指數（11/27）</td><td>39,308.08</td><td class="up">+156.27</td><td class="up">+0.40%</td><td>成交值 6,816.09 億元</td></tr>
+        <tr><td>櫃買 OTC 指數（11/27）</td><td>—</td><td class="up">—</td><td class="up">同步收紅</td><td>中小型股相對疲弱</td></tr>
+        <tr><td>台積電（2330）</td><td>3,680 元</td><td class="up">—</td><td class="up">+1.63%</td><td>尾盤強勢拉抬</td></tr>
+        <tr><td>美元指數</td><td>103～104</td><td class="flat">高檔整理</td><td class="flat">—</td><td>資金未大規模回流新興市場</td></tr>
+        <tr><td>美國 10 年期公債殖利率</td><td>—</td><td class="up">小幅上升</td><td class="up">—</td><td>與美元指數同步走揚</td></tr>
+      </tbody>
+    </table>
+    <p class="note">部分指數為半日市收盤之概略值，實際數值以各交易所公告為準。</p>
+  </div>
+
+  <div class="card">
+    <h2>🌐 國際盤勢解析</h2>
+    <h3>一、感恩節後半日市：跌深之後的技術性反彈</h3>
+    <p>11 月 26 日感恩節美股休市一天，11 月 27 日「黑色星期五」正常開盤但提前三小時、於美東時間 13:00 收盤（台灣時間 11/28 凌晨 2:00）。在交投清淡的半日市中，AI 與晶片股出現報復性反彈：道瓊上漲 591 點收 50,774 點，費半勁揚 4.69% 收 9,186.71 點，台積電 ADR 漲幅超過 6%。</p>
+    <p>但要看清一件事：<strong>那斯達克與標普 500 週線仍寫下四連黑。</strong>11 月中旬以來市場歷經「AI 大逃殺」，費半指數曾單日暴跌 12.25%、收在 9,011 點，較 2026 年 6 月 22 日高點回落幅度一度接近 38.5%，創 2020 年 3 月以來最大單日跌幅。同期標普 500 曾連跌七個交易日、較 10 月 6 日高點回落 11.6%，與道瓊雙雙跌入技術性修正區。</p>
+    <h3>二、估值面：本益比已回到 2022 年 10 月谷底區</h3>
+    <p>費半預估本益比已降至約 13 倍（去年底為 26.1 倍），而 AI 基礎建設帶動的 EPS 預估大幅成長約 155%。分析師認為估值已接近 2022 年 10 月的谷底區，若企業獲利成長兌現，半導體股的長線買點正在形成；供應短缺情況甚至可能延伸至 2028 年。這正是「急跌後仍有資金敢進場」的原因。</p>
+    <h3>三、總體環境：美元與殖利率雙升，壓抑新興市場</h3>
+    <p>美元指數維持 103～104 高檔整理，未見明顯回落，美國 10 年期公債殖利率同期走揚，意味資金仍未大規模回流新興市場。這是外資對台股態度保守的總經背景之一；反過來說，一旦美元轉弱、殖利率回落，外資回補台股的空間就會打開。</p>
+  </div>
+</div>
+
+<!-- ===== 3. 台股焦點 ===== -->
+<div class="panel">
+  <div class="card">
+    <h2>🏭 台股盤勢回顧與今日展望</h2>
+    <p>台股 11 月 27 日延續反彈走勢，加權指數早盤開高後呈現震盪整理，盤中一度下探 38,890 點，隨後在台積電尾盤強勢拉抬下重新站回 39,000 點之上，終場上漲 156.27 點、漲幅 0.40%，收在 <strong>39,308.08 點</strong>，總成交值 6,816.09 億元。前一日（11/26）指數才大漲 956.38 點（+2.50%）、收 39,151.81 點，成交值 8,376.53 億元，上市櫃合計上漲 1,739 家、漲停 93 家。</p>
+    <p>盤面結構是典型的「拉積盤」：權值股台積電開平後於盤中震盪，在特定買盤介入及尾盤強勢拉抬下上漲 1.63%、收 3,680 元，成為指數由黑翻紅的關鍵；其餘電子權值股表現分歧，資金明顯集中於少數龍頭，中小型股相對疲弱。這種「指數紅、個股綠」的結構，代表市場信心尚未全面恢復。</p>
+    <p><strong>今日（11/30）觀察重點：</strong>承接上週五美股費半大漲 4.69% 的氣勢，台股現貨開高機率高。關鍵在於開高之後的續航力——若電子權值股能形成「權值股領漲、中小型股跟進」的全面性買盤，且成交值放大至 7,500 億元以上，才算是有效突破；若僅台積電一枝獨秀、量能萎縮，則須提防開高走低的「假突破」。</p>
+  </div>
+
+  <div class="card">
+    <h2>🔍 產業焦點分析</h2>
+    <h3>1. 半導體／先進封裝：本波反彈主軸</h3>
+    <p>費半指數自高點回落近四成後，本益比降至 13 倍，配合 AI 基建驅動的 EPS 大幅上修，成為本波反彈的核心。台積電 ADR 單日漲逾 6%，與現貨 3,680 元之間出現明顯價差，今日現貨有補漲空間。先進製程、先進封裝（CoWoS）、高階載板等供應鏈為主要受惠族群。</p>
+    <h3>2. 記憶體／封測：跟著美國同業走</h3>
+    <p>美國半導體同業（美光、超微等）在 11/27 半日市中同步走強，記憶體與封測族群與美國同業連動度最高，為今日開盤的觀察重點之一。此族群對報價與庫存循環敏感，須留意現貨報價是否同步回穩。</p>
+    <h3>3. 電源與散熱（AI 伺服器供應鏈）</h3>
+    <p>11 月以來外資調節重心集中在大型電子權值股，五大電子權值股合計曾影響加權指數近千點，其中包含台達電在內的電源與散熱族群波動尤大。這類股票與 AI 資本支出預期高度連動，股價對消息面的敏感度極高，反彈時漲勢猛、回檔時跌勢也重，操作上宜設好停損。</p>
+    <h3>4. 低軌衛星／PCB</h3>
+    <p>11 月上旬外資大舉買超時，資金明顯偏好低軌衛星與 PCB 族群，與台積電同列強勢指標。此族群屬於「題材＋基本面改善」雙軌，但在量能萎縮的環境下容易出現「一日行情」，需以量能是否延續作為進出依據。</p>
+  </div>
+
+  <div class="card">
+    <h2>⭐ 個股觀察指標</h2>
+    <ul>
+      <li><strong>台積電（2330）：</strong>3,680 元為短線多空分水嶺，站穩後有機會帶動整體電子族群評價回升；ADR 溢價為今日補漲動能來源。</li>
+      <li><strong>台達電（2308）：</strong>電源與散熱龍頭，為 11 月外資調節重心之一，反彈力道可視為 AI 族群的溫度計。</li>
+      <li><strong>聯發科（2454）：</strong>觀察是否擺脫外資提款壓力，若能與台積電同步轉強，代表電子權值股全面性買盤回籠。</li>
+      <li><strong>日月光投控（3711）／封測族群：</strong>與費半連動度高，本波美國同業大漲後的補漲指標。</li>
+    </ul>
+    <p class="note">上述僅為盤勢觀察重點，非投資建議；投資有風險，請自行評估。</p>
+  </div>
+</div>
+
+<!-- ===== 4. 資金流向 ===== -->
+<div class="panel">
+  <div class="card">
+    <h2>💰 籌碼與資金流向</h2>
+    <table>
+      <thead>
+        <tr><th>項目</th><th>最新狀況</th><th>解讀</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>外資台指期淨空單</td><td>約 10.6 萬口</td><td class="down">偏空，避險需求仍高</td></tr>
+        <tr><td>外資現貨</td><td>11 月賣壓沉重，曾單日賣超逾 1,124 億元</td><td class="down">尚未轉為連續買超</td></tr>
+        <tr><td>投信</td><td>連 3 買，單日買超逾 230 億元</td><td class="up">內資護盤力道明確</td></tr>
+        <tr><td>成交值</td><td>11/27 為 6,816.09 億元</td><td class="flat">量能仍待放大至 8,000 億元以上</td></tr>
+        <tr><td>美元指數</td><td>103～104 高檔</td><td class="down">資金未明顯回流新興市場</td></tr>
+        <tr><td>主動式台股 ETF</td><td>外資與本土資金同步敲進</td><td class="up">權值股被動買盤相對穩定</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>🔁 資金結構解析</h2>
+    <h3>1. 外資賣、投信買的對作格局</h3>
+    <p>11 月台股出現「世紀罕見的外資空」——外資現貨大幅賣超、期貨空單堆疊至 10.6 萬口，而投信則以連續買超承接，形成典型的外資撤退、內資護盤對作。這種結構下，指數下檔有支撐但上檔壓力沉重，容易形成大區間震盪；除非外資現貨轉為連續買超且期貨空單明顯回補，否則指數難脫區間格局。</p>
+    <h3>2. ETF 成為資金避風港</h3>
+    <p>在外資連賣期間，外資與本土資金同步敲進主動式台股 ETF，顯示投資人傾向以 ETF 分散個股風險。這也使權值股（特別是台積電）的被動買盤相對穩定，是 39,000 點能守住的重要原因。</p>
+    <h3>3. 反彈續航力的三個驗證指標</h3>
+    <ul>
+      <li>外資期貨淨空單是否自 10.6 萬口向下滑落（降至 8 萬口以下為明顯轉多訊號）。</li>
+      <li>外資現貨是否出現連續 3 日以上買超。</li>
+      <li>成交值是否穩定站上 8,000 億元，代表實質資金回流而非空單回補的短暫擠壓。</li>
+      <li>新台幣匯率走勢：若台幣止貶回升，通常領先反映外資回流。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== 5. 事件日曆 ===== -->
+<div class="panel">
+  <div class="card">
+    <h2>📅 本週重要事件</h2>
+    <div class="cal">
+      <div class="d">11/30（一）</div>
+      <div class="e">台股 11 月最後交易日，月線、週線同步收官；中國 11 月官方製造業與非製造業 PMI 公布，為亞股開盤的重要風向球。台股反應上週五美股費半大漲 4.69% 的補漲行情。</div>
+    </div>
+    <div class="cal">
+      <div class="d">12/01（二）</div>
+      <div class="e">美國 11 月 ISM 製造業指數公布，為 AI 資本支出與實體經濟是否降溫的關鍵驗證；台灣 11 月製造業採購經理人指數（PMI）同步發布。</div>
+    </div>
+    <div class="cal">
+      <div class="d">12/02～12/04</div>
+      <div class="e">美國 11 月 ADP 就業報告、ISM 服務業指數與職缺數據陸續公布，牽動市場對聯準會 12 月利率決策的預期。</div>
+    </div>
+    <div class="cal">
+      <div class="d">12/05（五）</div>
+      <div class="e">美國 11 月非農就業報告公布，為 12 月 FOMC 前最重要的一份就業數據。</div>
+    </div>
+    <div class="cal">
+      <div class="d">12/10 前</div>
+      <div class="e">台股上市櫃公司 11 月合併營收陸續公布。台積電 11 月營收為先進製程與 AI 需求的最直接驗證，亦為 12 月行情的關鍵風向球。</div>
+    </div>
+    <div class="cal">
+      <div class="d">12 月中旬</div>
+      <div class="e">聯準會 FOMC 利率決策會議，市場聚焦 2027 年降息路徑與 AI 投資循環的政策定調。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>✅ 今日操作檢核表</h2>
+    <div class="checklist">
+      <ul>
+        <li>☑ 開盤先看量，再看指數：成交值未達 7,500 億元前，反彈先以「區間操作」看待。</li>
+        <li>☑ 龍頭台積電可作為核心持股，但採分批布局、不一次重壓。</li>
+        <li>☑ 中小型 AI 概念股反彈時優先減碼，降低整體部位波動。</li>
+        <li>☑ 每日追蹤外資期貨空單與成交值變化，作為多空判斷依據。</li>
+        <li>☑ 保留現金 20～30%，等待 12 月營收與 FOMC 結果明朗後再加碼。</li>
+        <li>☑ 嚴格執行停損紀律，跌破 38,195 點即減碼，不與趨勢對抗。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  📊 每日財經晨報 Pro · 2026 年 11 月 30 日 · 本報告僅供參考，不構成任何投資建議<br>
+  資料來源：公開市場資訊整理 · 投資有風險，請審慎評估
+</footer>
+
+<script>
+function showTab(i, el){
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+  el.classList.add('active');
+  document.querySelectorAll('.panel')[i].classList.add('active');
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+</script>
+</body>
+</html>
