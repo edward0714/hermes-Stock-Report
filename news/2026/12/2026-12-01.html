@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 每日財經晨報 — 2026年12月1日</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Noto Sans TC','Microsoft JhengHei','Helvetica Neue',Arial,sans-serif;
+    background:#f4f5fb; color:#2c2c3e; line-height:1.75;
+  }
+  .hero {
+    background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+    color:#fff; padding:44px 24px 38px; text-align:center;
+    box-shadow:0 8px 26px rgba(102,126,234,.35);
+  }
+  .hero h1 { font-size:1.9rem; letter-spacing:1px; margin-bottom:10px; }
+  .hero .sub { font-size:1rem; opacity:.92; }
+  .hero .badge {
+    display:inline-block; margin-top:16px; padding:6px 18px; border-radius:999px;
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.45);
+    font-size:.86rem; letter-spacing:.5px;
+  }
+  .wrap { max-width:1040px; margin:0 auto; padding:22px 16px 60px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 22px; }
+  .tab {
+    flex:1 1 150px; text-align:center; cursor:pointer; user-select:none;
+    padding:12px 10px; border-radius:12px; font-weight:700; font-size:.94rem;
+    background:#fff; color:#5a5a7a; border:1px solid #e2e3f3;
+    transition:.22s;
+  }
+  .tab:hover { border-color:#8e96e8; color:#4c53b8; }
+  .tab.active {
+    background:linear-gradient(135deg,#667eea,#764ba2); color:#fff;
+    border-color:transparent; box-shadow:0 6px 16px rgba(102,126,234,.35);
+  }
+  .panel { display:none; animation:fade .3s ease; }
+  .panel.active { display:block; }
+  @keyframes fade { from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+  .card {
+    background:#fff; border-radius:16px; padding:22px 20px; margin-bottom:18px;
+    box-shadow:0 3px 14px rgba(90,100,180,.09); border:1px solid #eceefb;
+  }
+  .card h2 {
+    font-size:1.18rem; color:#4a3f9e; margin-bottom:14px;
+    padding-left:12px; border-left:5px solid #764ba2;
+  }
+  .card h3 { font-size:1.02rem; color:#5b4fb0; margin:16px 0 8px; }
+  .card p { margin-bottom:10px; }
+  .view-card {
+    border-radius:12px; padding:14px 16px; margin:10px 0; border-left:6px solid;
+  }
+  .view-card.bull { background:#eefbf3; border-color:#22a06b; }
+  .view-card.bear { background:#fdeef0; border-color:#d9455f; }
+  .view-card.neutral { background:#f1f3fb; border-color:#7a83c9; }
+  .view-card .tag { font-weight:800; font-size:.86rem; letter-spacing:.5px; }
+  .view-card.bull .tag { color:#12794c; }
+  .view-card.bear .tag { color:#a8283f; }
+  .view-card.neutral .tag { color:#4c53b8; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:.92rem; }
+  th, td { padding:10px 12px; text-align:right; border-bottom:1px solid #ececf7; }
+  th:first-child, td:first-child { text-align:left; }
+  thead th { background:#f3f4fd; color:#4a3f9e; font-weight:700; }
+  tbody tr:hover { background:#fafaff; }
+  .up { color:#d9455f; font-weight:700; }
+  .down { color:#1f9d63; font-weight:700; }
+  .flat { color:#7a7a95; font-weight:700; }
+  ul.clean { list-style:none; padding-left:0; }
+  ul.clean li { padding:7px 0 7px 26px; position:relative; border-bottom:1px dashed #eeeef8; }
+  ul.clean li:before { content:"▸"; position:absolute; left:6px; color:#764ba2; font-weight:800; }
+  ul.clean li:last-child { border-bottom:none; }
+  .cal-item {
+    display:flex; gap:14px; padding:12px 0; border-bottom:1px dashed #e8e9f6;
+  }
+  .cal-item:last-child { border-bottom:none; }
+  .cal-date {
+    flex:0 0 92px; font-weight:800; color:#764ba2; font-size:.9rem;
+  }
+  .cal-text { flex:1; font-size:.94rem; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:.76rem; font-weight:700; margin-left:6px; }
+  .pill.hi { background:#fde8ec; color:#c0334c; }
+  .pill.mid { background:#fff4e0; color:#b57a10; }
+  .pill.lo { background:#e9f6ef; color:#17835a; }
+  .back-link {
+    display:inline-block; margin:8px 0 20px; color:#5a4fb8; font-weight:700;
+    text-decoration:none; padding:8px 16px; border-radius:10px; background:#eceefb;
+  }
+  .back-link:hover { background:#e0e2fa; }
+  .foot {
+    text-align:center; font-size:.82rem; color:#8b8ba8;
+    padding:20px 0 10px; border-top:1px solid #e6e7f4; margin-top:16px;
+  }
+  .kpi { display:flex; flex-wrap:wrap; gap:12px; margin:6px 0 4px; }
+  .kpi div {
+    flex:1 1 150px; background:#f7f8fe; border:1px solid #e8eafb; border-radius:12px;
+    padding:12px 14px;
+  }
+  .kpi span { display:block; font-size:.8rem; color:#7678a0; }
+  .kpi strong { font-size:1.12rem; color:#3a3480; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>📊 每日財經晨報</h1>
+  <div class="sub">2026 年 12 月 1 日（二）｜台股・美股・亞股・匯率・原物料</div>
+  <div class="badge">資料截止：2026-11-30 台股收盤｜2026-11-28 美股收盤</div>
+</div>
+
+<div class="wrap">
+  <a class="back-link" href="../../index.html">← 回到歷史報告列表</a>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="view">📈 市場觀點</div>
+    <div class="tab" data-tab="global">🌍 全球市況</div>
+    <div class="tab" data-tab="tw">🏭 台股焦點</div>
+    <div class="tab" data-tab="flow">💰 資金流向</div>
+    <div class="tab" data-tab="cal">📅 事件日曆</div>
+  </div>
+
+  <!-- 市場觀點 -->
+  <div class="panel active" id="view">
+    <div class="card">
+      <h2>今日核心結論</h2>
+      <p>美股四大指數上週五（11/28）在 AI 概念股領軍下全面收高，費城半導體指數單日勁揚 4.69%，台積電 ADR 同步大漲 3.21%，激勵台股 11 月 30 日開高走高，加權指數終場狂飆 <strong>1,811 點</strong>，寫下台股史上第 4 大單日漲點紀錄，一舉收復「4 萬點整數關卡、月線與年線」三道防線。市場情緒由 11 月中旬的恐慌性殺盤明顯轉為修復行情。</p>
+      <div class="kpi">
+        <div><span>台股加權指數</span><strong class="up">約 41,200 點</strong></div>
+        <div><span>單日漲點</span><strong class="up">+1,811 點</strong></div>
+        <div><span>三大法人合計</span><strong class="up">買超 528.8 億</strong></div>
+        <div><span>外資動向</span><strong class="up">終止連 12 賣</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>多空觀點拆解</h2>
+      <div class="view-card bull">
+        <span class="tag">▲ 利多</span>
+        <p><strong>外資回頭、國家隊護盤成形：</strong>外資單日大幅買超逾 340 億元，正式終止連續 12 個交易日賣超；八大公股行庫先前已逆勢加碼台積電約 1.3 萬張、金額達 289.9 億元，官股與外資罕見同向偏多，籌碼面出現結構性改善。</p>
+      </div>
+      <div class="view-card bull">
+        <span class="tag">▲ 利多</span>
+        <p><strong>AI 主線重新點火：</strong>費半指數單週反彈力道強勁，顯示市場對 AI 資本支出循環的信心未潰散；台積電、聯發科、台達電等權值股同步轉強，有助指數在 12 月作帳行情中維持高檔。</p>
+      </div>
+      <div class="view-card neutral">
+        <span class="tag">● 中性</span>
+        <p><strong>技術面仍需回測確認：</strong>單日大漲近 1,900 點後，短線乖離偏大，量能是否有效放大、以及能否站穩月線之上，是行情由「反彈」升級為「回升」的關鍵觀察點。</p>
+      </div>
+      <div class="view-card bear">
+        <span class="tag">▼ 利空</span>
+        <p><strong>11 月外資累計仍大賣 1.2 兆元：</strong>即便 11/30 單日轉買，整月外資對台股仍屬淨提款，顯示中期資金板塊尚未完全回歸；加上美國科技股 11 月曾一度較 10 月高點回落近 20%，波動風險仍高。</p>
+      </div>
+      <div class="view-card bear">
+        <span class="tag">▼ 利空</span>
+        <p><strong>評價面與利率風險並存：</strong>美股標普 500 位於 7,300 點附近的高位，市場對 12 月聯準會政策路徑與通膨數據高度敏感，任何鷹派意外都可能再度引發全球科技股回檔。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>操作策略</h2>
+      <ul class="clean">
+        <li><strong>核心持股續抱：</strong>AI 半導體、先進封裝、電源管理與散熱族群仍為多頭主線，逢回不破月線可續抱。</li>
+        <li><strong>分批布局、不追高：</strong>單日暴漲後短線追價風險升高，建議以「拉回 3～5% 分批」策略取代一次重壓。</li>
+        <li><strong>留意作帳行情：</strong>集團股、投信認養股在 12 月具備季節性偏多題材，可作為中小型股布局方向。</li>
+        <li><strong>風險控管：</strong>若指數再度跌破月線且量能萎縮，應降低持股比重至 5 成以下，保留現金等待更好價位。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 全球市況 -->
+  <div class="panel" id="global">
+    <div class="card">
+      <h2>全球主要市場指標</h2>
+      <table>
+        <thead>
+          <tr><th>指數 / 商品</th><th>最新價位</th><th>近期變化</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>美國標普 500 指數</td><td>7,297.49</td><td class="up">四大指數全面收高</td></tr>
+          <tr><td>費城半導體指數</td><td>—</td><td class="up">單日 +4.69%</td></tr>
+          <tr><td>台積電 ADR</td><td>—</td><td class="up">+3.21%</td></tr>
+          <tr><td>台灣加權指數</td><td>約 41,200 點</td><td class="up">+1,811 點</td></tr>
+          <tr><td>紐約黃金期貨（12 月）</td><td>約 3,970 美元 / 盎司</td><td class="flat">自 4,755 高點回落後震盪</td></tr>
+          <tr><td>布蘭特原油</td><td>—</td><td class="up">+1.14%</td></tr>
+          <tr><td>美元指數</td><td>—</td><td class="down">微幅走貶</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:#8b8ba8;">※ 部分國際報價為近期盤中均價參考值，實際成交以各交易所公告為準。</p>
+    </div>
+
+    <div class="card">
+      <h2>美股：AI 股領軍收復失土</h2>
+      <p>美股四大指數上週五全數收高，其中以費城半導體指數上漲 <strong>4.69%</strong> 最為突出，反映市場對 AI 晶片需求前景的擔憂暫告舒緩。那斯達克指數 11 月曾一度較 10 月高點回落近 20%，本波反彈屬於超跌後的技術性修復，後續仍需觀察大型科技股財報與資本支出指引。</p>
+    </div>
+
+    <div class="card">
+      <h2>黃金與原油：避險降溫、油價回穩</h2>
+      <p><strong>黃金：</strong>金價自 8 月中旬以來表現強勢，2026 年 12 月期貨合約曾觸及每盎司 4,755 美元的高點，近期出現技術性回落，專家多認為修正後仍有望迎來強勁反彈。亞洲現貨盤中一度升至 3,955 美元附近，美元指數微跌對金價形成額外支撐。</p>
+      <p><strong>原油：</strong>布蘭特與 WTI 原油同步反彈逾 1%，市場對供給面消息的敏感度仍高，油價走勢牽動全球通膨預期與航空、塑化等族群成本結構。</p>
+    </div>
+  </div>
+
+  <!-- 台股焦點 -->
+  <div class="panel" id="tw">
+    <div class="card">
+      <h2>台股 11/30 盤勢回顧</h2>
+      <p>台股 11 月 30 日開盤即以 39,904.07 點、上漲 595.99 點強勢開出，隨後在台積電領軍、五大權值股聯袂走揚下，盤中最高大漲約 <strong>1,900 點至 41,208 點</strong>，一口氣收復年線、4 萬點及月線關卡，終場上漲 1,811 點，創下台股史上第 4 大單日漲點。權王台積電盤中最高上漲 115 元至 2,295 元，為推升指數的最大功臣。</p>
+    </div>
+
+    <div class="card">
+      <h2>產業與個股焦点</h2>
+      <h3>🔹 半導體與 AI 供應鏈</h3>
+      <ul class="clean">
+        <li><strong>台積電（2330）：</strong>盤中最高上漲 115 元至 2,295 元，領軍大盤強攻；公股行庫逆勢加碼 289.9 億元。</li>
+        <li><strong>聯發科（2454）：</strong>一度衝破 4,000 元關卡，IC 設計族群同步轉強。</li>
+        <li><strong>台達電（2308）：</strong>電源管理龍頭強勢表態，盤中一度攻上漲停。</li>
+        <li><strong>南亞科（2408）、台光電（2383）、欣興（3037）、智邦（2345）：</strong>電子族群接力助攻，成為推升指數的次要動能。</li>
+      </ul>
+      <h3>🔹 傳產與其他</h3>
+      <ul class="clean">
+        <li><strong>南亞（1303）：</strong>塑化龍頭隨大盤走揚，為傳產權值股中的領頭羊。</li>
+        <li><strong>信驊：</strong>漲停重返萬元俱樂部，高價 IC 設計股人氣回籠。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>台股後市觀察重點</h2>
+      <ul class="clean">
+        <li>能否有效站穩月線與 4 萬點關卡，並以量能配合確認多頭結構。</li>
+        <li>外資買超是否延續，扭轉 11 月整月大幅提款的趨勢。</li>
+        <li>12 月集團作帳行情與投信年底績效布局的資金效應。</li>
+        <li>美國科技股走勢與 AI 資本支出消息對台廠供應鏈的牽動。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 資金流向 -->
+  <div class="panel" id="flow">
+    <div class="card">
+      <h2>三大法人籌碼動向</h2>
+      <table>
+        <thead>
+          <tr><th>法人別</th><th>買賣超（億元）</th><th>備註</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>外資及陸資</td><td class="up">+342</td><td>終止連續 12 個交易日賣超</td></tr>
+          <tr><td>投信</td><td class="up">買超</td><td>年底作帳布局</td></tr>
+          <tr><td>自營商</td><td class="up">買超</td><td>同步偏多操作</td></tr>
+          <tr><td><strong>三大法人合計</strong></td><td class="up"><strong>+528.81</strong></td><td>聯手買超、氣勢如虹</td></tr>
+        </tbody>
+      </table>
+      <p>11 月 30 日三大法人罕見齊心站在買方，合計買超 528.81 億元，其中外資買超 342 億元、投信與自營商同步加碼，顯示年底資金動能有回籠跡象。不過，若以整月計算，外資 11 月對台股仍屬淨賣超，累計提款金額約達 1.2 兆元，籌碼回補空間仍大。</p>
+    </div>
+
+    <div class="card">
+      <h2>官股與國家隊動向</h2>
+      <ul class="clean">
+        <li><strong>八大公股行庫：</strong>在外資連賣期間逆勢加碼台積電約 1.3 萬張、金額達 289.9 億元，展現護盤決心。</li>
+        <li><strong>權值股同步承接：</strong>聯電（2303）、台達電（2308）、廣達（2382）等大型權值股亦見公股買盤進駐。</li>
+        <li><strong>政策面：</strong>主管機關先前推出的穩市措施（含限空令）持續發揮穩定市場信心的作用。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>資金面觀察</h2>
+      <ul class="clean">
+        <li>外資期貨未平倉部位是否由空翻多，將是行情續攻的重要領先指標。</li>
+        <li>融資餘額在大漲過程中未見明顯追價，顯示散戶籌碼相對乾淨。</li>
+        <li>新台幣匯率走勢牽動外資匯入意願，為後續觀察重點。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 事件日曆 -->
+  <div class="panel" id="cal">
+    <div class="card">
+      <h2>本週與 12 月重要事件</h2>
+      <div class="cal-item">
+        <div class="cal-date">12/01（二）</div>
+        <div class="cal-text">台灣 11 月製造業採購經理人指數（PMI）公布<span class="pill mid">中等影響</span></div>
+      </div>
+      <div class="cal-item">
+        <div class="cal-date">12 月初</div>
+        <div class="cal-text">美國 11 月非農就業報告、失業率公布<span class="pill hi">高度影響</span></div>
+      </div>
+      <div class="cal-item">
+        <div class="cal-date">12/09～12/10</div>
+        <div class="cal-text">美國聯準會（Fed）FOMC 利率決策會議與會後記者會<span class="pill hi">高度影響</span></div>
+      </div>
+      <div class="cal-item">
+        <div class="cal-date">12 月中</div>
+        <div class="cal-text">美國 11 月消費者物價指數（CPI）公布<span class="pill hi">高度影響</span></div>
+      </div>
+      <div class="cal-item">
+        <div class="cal-date">12 月下旬</div>
+        <div class="cal-text">台灣 11 月外銷訂單、工業生產統計公布<span class="pill mid">中等影響</span></div>
+      </div>
+      <div class="cal-item">
+        <div class="cal-date">12 月底</div>
+        <div class="cal-text">集團年底作帳行情、投信與法人年度績效結算<span class="pill mid">中等影響</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>總結</h2>
+      <p>台股在美股 AI 族群強彈帶動下，單日暴漲 1,811 點、寫下史上第 4 大漲點，並一舉收復 4 萬點、月線與年線，市場信心明顯回溫。外資終止連 12 賣、三大法人合計買超 528.81 億元，籌碼面出現轉機。惟 11 月外資仍累計提款約 1.2 兆元，加上美股位處高檔、聯準會政策變數未除，建議以「逢回分批、嚴設停損」的方式參與 12 月行情，並緊盯 FOMC 會議與非農就業數據。</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    本報告由 AI 助理自動彙整，資料來源為公開財經新聞與市場資訊，僅供參考，不構成任何投資建議。<br>
+    投資有風險，請審慎評估並自負盈虧。｜製表日期：2026-12-01
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('active'); });
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+      t.classList.add('active');
+      document.getElementById(t.dataset.tab).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+</script>
+</body>
+</html>
