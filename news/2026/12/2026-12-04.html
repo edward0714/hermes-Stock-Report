@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 每日財經晨報 — 2026年12月4日</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Noto Sans TC','Microsoft JhengHei','Helvetica Neue',Arial,sans-serif;
+    background:#f4f5fb; color:#2c2c3e; line-height:1.75;
+  }
+  .hero {
+    background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+    color:#fff; padding:44px 24px 38px; text-align:center;
+    box-shadow:0 8px 26px rgba(102,126,234,.35);
+  }
+  .hero h1 { font-size:1.9rem; letter-spacing:1px; margin-bottom:10px; }
+  .hero .sub { font-size:1rem; opacity:.92; }
+  .hero .badge {
+    display:inline-block; margin-top:16px; padding:6px 18px; border-radius:999px;
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.45);
+    font-size:.86rem; letter-spacing:.5px;
+  }
+  .wrap { max-width:1040px; margin:0 auto; padding:22px 16px 60px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 22px; }
+  .tab {
+    flex:1 1 150px; text-align:center; cursor:pointer; user-select:none;
+    padding:12px 10px; border-radius:12px; font-weight:700; font-size:.94rem;
+    background:#fff; color:#5a5a7a; border:1px solid #e2e3f3;
+    transition:.22s;
+  }
+  .tab:hover { border-color:#8e96e8; color:#4c53b8; }
+  .tab.active {
+    background:linear-gradient(135deg,#667eea,#764ba2); color:#fff;
+    border-color:transparent; box-shadow:0 6px 16px rgba(102,126,234,.35);
+  }
+  .panel { display:none; animation:fade .3s ease; }
+  .panel.active { display:block; }
+  @keyframes fade { from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+  .card {
+    background:#fff; border-radius:16px; padding:22px 20px; margin-bottom:18px;
+    box-shadow:0 3px 14px rgba(90,100,180,.09); border:1px solid #eceefb;
+  }
+  .card h2 {
+    font-size:1.18rem; color:#4a3f9e; margin-bottom:14px;
+    padding-left:12px; border-left:5px solid #764ba2;
+  }
+  .card h3 { font-size:1.02rem; color:#5b4fb0; margin:16px 0 8px; }
+  .card p { margin-bottom:10px; }
+  .view-card {
+    border-radius:12px; padding:14px 16px; margin:10px 0; border-left:6px solid;
+  }
+  .view-card.bull { background:#eefbf3; border-color:#22a06b; }
+  .view-card.bear { background:#fdeef0; border-color:#d9455f; }
+  .view-card.neutral { background:#f1f3fb; border-color:#7a83c9; }
+  .view-card .tag { font-weight:800; font-size:.86rem; letter-spacing:.5px; }
+  .view-card.bull .tag { color:#12794c; }
+  .view-card.bear .tag { color:#a8283f; }
+  .view-card.neutral .tag { color:#4c53b8; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:.92rem; }
+  th, td { padding:10px 12px; text-align:right; border-bottom:1px solid #ececf7; }
+  th:first-child, td:first-child { text-align:left; }
+  thead th { background:#f3f4fd; color:#4a3f9e; font-weight:700; }
+  tbody tr:hover { background:#fafaff; }
+  .up { color:#d9455f; font-weight:700; }
+  .down { color:#1f9d63; font-weight:700; }
+  .flat { color:#7a7a95; font-weight:700; }
+  ul.clean { list-style:none; padding-left:0; }
+  ul.clean li { padding:7px 0 7px 26px; position:relative; border-bottom:1px dashed #eeeef8; }
+  ul.clean li:before { content:"▸"; position:absolute; left:6px; color:#764ba2; font-weight:800; }
+  ul.clean li:last-child { border-bottom:none; }
+  .cal-item { display:flex; gap:14px; padding:12px 0; border-bottom:1px dashed #e8e9f6; }
+  .cal-item:last-child { border-bottom:none; }
+  .cal-date { flex:0 0 92px; font-weight:800; color:#764ba2; font-size:.9rem; }
+  .cal-text { flex:1; font-size:.94rem; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:.76rem; font-weight:700; margin-left:6px; }
+  .pill.hi { background:#fde8ec; color:#c0334c; }
+  .pill.mid { background:#fff4e0; color:#b57a10; }
+  .pill.lo { background:#e9f6ef; color:#17835a; }
+  .back-link {
+    display:inline-block; margin:8px 0 20px; color:#5a4fb8; font-weight:700;
+    text-decoration:none; padding:8px 16px; border-radius:10px; background:#eceefb;
+  }
+  .back-link:hover { background:#e0e2fa; }
+  .foot {
+    text-align:center; font-size:.82rem; color:#8b8ba8;
+    padding:20px 0 10px; border-top:1px solid #e6e7f4; margin-top:16px;
+  }
+  .kpi { display:flex; flex-wrap:wrap; gap:12px; margin:6px 0 4px; }
+  .kpi div {
+    flex:1 1 150px; background:#f7f8fe; border:1px solid #e8eafb; border-radius:12px;
+    padding:12px 14px;
+  }
+  .kpi span { display:block; font-size:.8rem; color:#7678a0; }
+  .kpi strong { font-size:1.12rem; color:#3a3480; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>📊 每日財經晨報</h1>
+  <div class="sub">2026 年 12 月 4 日（五）｜台股・美股・亞股・匯率・原物料</div>
+  <div class="badge">資料截止：2026-12-03 台股收盤｜2026-12-03 美股收盤</div>
+</div>
+
+<div class="wrap">
+  <a class="back-link" href="../../index.html">← 回到歷史報告列表</a>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="view">📈 市場觀點</div>
+    <div class="tab" data-tab="global">🌍 全球市況</div>
+    <div class="tab" data-tab="tw">🏭 台股焦點</div>
+    <div class="tab" data-tab="flow">💰 資金流向</div>
+    <div class="tab" data-tab="cal">📅 事件日曆</div>
+  </div>
+
+  <!-- 市場觀點 -->
+  <div class="panel active" id="view">
+
+    <div class="card">
+      <h2>今日核心結論</h2>
+      <p>台股 12 月 3 日開低走高，加權指數終場大漲 <strong>791.08 點（+1.92%）</strong>，收在 <strong>42,043.09 點</strong>，一舉站回 4 萬 2 千點關卡，成交金額約 <strong>7,604 億元</strong>。三大法人同步站在買方，合計買超 <strong>526.47 億元</strong>，其中外資買超 343.77 億元，為本波反彈最重要的推力。</p>
+      <p>美股 12 月 3 日則呈現「指數分化、族群輪動」格局：道瓊工業指數下跌 100.45 點（-0.20%）收 51,156.87 點，中止連 7 紅；標普 500 小漲 0.06% 收 7,405.98 點；那斯達克上漲 0.34% 收 24,773.02 點；<strong>費城半導體指數大漲 3.90%</strong>，重返 10,000 點之上。盤面明顯由「輝達獨強」轉為「晶片股全面外溢」，超微、美光同步大漲逾 5%，資安族群三檔飆漲逾 13%。</p>
+
+      <div class="kpi">
+        <div><span>台股加權指數</span><strong>42,043.09</strong><span class="up">+791.08（+1.92%）</span></div>
+        <div><span>費城半導體指數</span><strong>10,002.29</strong><span class="up">+375.50（+3.90%）</span></div>
+        <div><span>外資買超</span><strong>343.77 億元</strong><span class="up">三大法人合計 526.47 億</span></div>
+        <div><span>美元兌新台幣</span><strong>32.92</strong><span class="down">台幣微升 0.12%</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>多空觀點拆解</h2>
+
+      <div class="view-card bull">
+        <div class="tag">▲ 利多｜資金面與族群面同步轉佳</div>
+        <p>三大法人合計買超 526.47 億元、外資單日回補 343.77 億元，籌碼由賣方轉為買方，且是在指數站上月線後的第二個交易日出現，屬於「量價齊揚」的攻擊訊號。費半重返萬點、超微與美光同步漲逾 5%，顯示 AI 資金並未撤離，而是從單一權值股擴散至整體晶片供應鏈，對台股電子權值與封測、記憶體族群屬正面傳導。</p>
+      </div>
+
+      <div class="view-card bear">
+        <div class="tag">▼ 利空｜道瓊中止連七紅，風險偏好出現分歧</div>
+        <p>道瓊結束連 7 紅、下跌 0.20%，同時比特幣跌至兩年低點，顯示市場對高風險資產的態度轉趨保守；資金集中於半導體，其他族群則遭調節。台股方面，外資雖整體買超，但對金融股與先前漲多的低軌衛星概念股仍站在賣方，金融股單日失血逾 54 億元，指數上攻的廣度仍有待補強。此外油價單日重挫逾 3%，反映市場對終端需求的疑慮未除。</p>
+      </div>
+
+      <div class="view-card neutral">
+        <div class="tag">◆ 中性｜量能中性、台幣微升，方向仍待確認</div>
+        <p>成交金額 7,604 億元雖較前波放大，但仍未突破 8 千億以上的攻擊量，屬於「溫和放量」。新台幣兌美元收 32.92 元、微幅升值 0.12%，匯價並未出現明顯外資匯入訊號，資金行情的持續性仍需再觀察 1～2 個交易日。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>操作策略</h2>
+      <p>指數站回 42,000 點後，短線進入「壓力測試區」，建議以「持股續抱、逢回加碼、嚴設停損」為主軸，不宜在此位置追高。</p>
+      <ul class="clean">
+        <li><strong>核心持股續抱：</strong>半導體權值、先進封測、記憶體族群受惠費半重返萬點，續抱為主，跌破 5 日線再考慮減碼。</li>
+        <li><strong>加碼時機：</strong>若指數回測 41,200～41,300 點（前一日收盤 41,252 點附近）且量能萎縮，可分批加碼，勝率高於追價。</li>
+        <li><strong>避開族群：</strong>金融股短線遭外資調節、低軌衛星概念股漲多遭賣超，暫不承接。</li>
+        <li><strong>停損紀律：</strong>指數若失守 40,800 點且伴隨外資轉賣超，應將持股比重降至五成以下。</li>
+        <li><strong>留意事件：</strong>12 月美國利率決策會議前的官員談話、以及晶片出口管制相關聽證進度，將主導 AI 族群波動。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 全球市況 -->
+  <div class="panel" id="global">
+
+    <div class="card">
+      <h2>全球主要市場指標</h2>
+      <table>
+        <thead><tr><th>市場／指數</th><th>收盤</th><th>漲跌</th><th>漲跌幅</th></tr></thead>
+        <tbody>
+          <tr><td>台股加權指數</td><td>42,043.09</td><td class="up">+791.08</td><td class="up">+1.92%</td></tr>
+          <tr><td>道瓊工業指數</td><td>51,156.87</td><td class="down">-100.45</td><td class="down">-0.20%</td></tr>
+          <tr><td>標普 500 指數</td><td>7,405.98</td><td class="up">+4.72</td><td class="up">+0.06%</td></tr>
+          <tr><td>那斯達克指數</td><td>24,773.02</td><td class="up">+84.01</td><td class="up">+0.34%</td></tr>
+          <tr><td>費城半導體指數</td><td>10,002.29</td><td class="up">+375.50</td><td class="up">+3.90%</td></tr>
+          <tr><td>香港恆生指數</td><td>22,536.62</td><td class="down">-126.73</td><td class="down">-0.56%</td></tr>
+          <tr><td>西德州原油（WTI）</td><td>84.37 美元</td><td class="down">-2.62</td><td class="down">-3.01%</td></tr>
+          <tr><td>布蘭特原油</td><td>90.15 美元</td><td class="down">-5.18</td><td class="down">-5.43%</td></tr>
+          <tr><td>黃金期貨</td><td>3,759.30 美元</td><td class="up">+79.80</td><td class="up">+2.17%</td></tr>
+          <tr><td>美元兌新台幣</td><td>32.92</td><td class="down">-0.04</td><td class="down">台幣升值 0.12%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>美股：晶片股全面接棒，道瓊獨自走弱</h2>
+      <p>週四美股四大指數漲跌互見。道瓊工業指數下跌 100.45 點、跌幅 0.20%，收 51,156.87 點，結束連 7 個交易日收紅；標普 500 指數小漲 4.72 點、漲幅 0.06%，收 7,405.98 點；那斯達克綜合指數上漲 84.01 點、漲幅 0.34%，收 24,773.02 點。</p>
+      <p>最亮眼的是半導體族群。費城半導體指數單日大漲 375.50 點、漲幅 3.90%，收 10,002.29 點，重新站上萬元大關。超微（AMD）與美光（Micron）同步大漲逾 5%，晟碟（SanDisk）更飆漲約 12%，資金明顯由輝達外溢至其他晶片股。輝達執行長黃仁勳出席參議院聽證後，輝達股價反而收跌 0.8%，呈現「指數漲、龍頭休息」的輪動格局；台積電 ADR 則上漲逾 1%。</p>
+      <p>另一方面，資訊安全族群成為盤面黑馬，三檔指標股單日飆漲逾 13%；Anthropic 上漲約 8%，顯示 AI 應用層的評價仍在往上調整。相較之下，加密貨幣市場氣氛低迷，比特幣跌至兩年低點，成為壓抑風險偏好的主要變數。</p>
+    </div>
+
+    <div class="card">
+      <h2>市場焦點：黃仁勳聽證與晶片出口管制</h2>
+      <p>輝達執行長黃仁勳赴美國參議院聽證，市場解讀為晶片出口管制政策進入關鍵協商期。短線而言，政策不確定性反而促使資金分散至非龍頭的晶片股，形成費半「由點而面」的上漲結構；但若後續管制範圍擴大，仍可能對 AI 供應鏈評價造成壓力，需持續追蹤相關法案進度。</p>
+    </div>
+
+    <div class="card">
+      <h2>原物料與匯市</h2>
+      <p>原油走勢明顯轉弱。西德州原油（WTI）收 84.37 美元、單日下跌 3.01%；布蘭特原油收 90.15 美元、跌幅達 5.43%，為近期最大單日跌勢，反映市場對終端需求與供給過剩的疑慮升溫，也壓抑能源類股表現。</p>
+      <p>黃金則受避險需求推升，期貨價格收 3,759.30 美元、上漲 2.17%，與股市的風險偏好形成對比。匯市方面，新台幣兌美元收 32.92 元，較前一交易日微幅升值 0.12%，但幅度有限，尚未形成明確的外資匯入趨勢。</p>
+    </div>
+  </div>
+
+  <!-- 台股焦點 -->
+  <div class="panel" id="tw">
+
+    <div class="card">
+      <h2>台股 12/03 盤勢回顧</h2>
+      <p>加權指數開低後迅速翻紅，一路震盪走高，終場上漲 791.08 點、漲幅 1.92%，以 42,043.09 點作收，成功搶回 4 萬 2 千點整數關卡，成交金額 7,604 億元。盤面由電子權值領軍，半導體、封測與記憶體族群同步轉強，指數幾乎收在當日最高附近，顯示買盤承接意願明確。</p>
+      <p>三大法人合計買超 526.47 億元，其中外資買超 343.77 億元，投信與自營商亦站在買方，為近期罕見的「法人全面進場」格局。</p>
+    </div>
+
+    <div class="card">
+      <h2>產業與個股焦點</h2>
+      <h3>電子半導體</h3>
+      <p>費半重返萬點、超微與美光單日大漲逾 5%，直接帶動台股晶圓代工、先進封測與記憶體族群走揚，為指數上攻的主要引擎。台積電 ADR 同步上漲逾 1%，有助現貨股價表現。</p>
+      <h3>金融</h3>
+      <p>金融股成為盤面少數的弱勢族群。外資雖整體大幅買超，卻對 5 檔金融股合計賣超逾 54 億元，顯示在指數衝高過程中，外資仍進行持股結構調整，金融短線不宜追價。</p>
+      <h3>低軌衛星／題材股</h3>
+      <p>低軌衛星概念股雖反彈約 3%，但仍遭外資賣超近 8 億元，屬於「價漲量縮、籌碼鬆動」的型態，反彈延續性存疑，建議以反彈減碼視之。</p>
+    </div>
+
+    <div class="card">
+      <h2>台股後市觀察重點</h2>
+      <ul class="clean">
+        <li><strong>42,000 點能否站穩：</strong>本次為近期第二次攻上 42K，若連續 2～3 日守穩並伴隨量能維持 7,500 億元以上，才視為有效突破。</li>
+        <li><strong>外資買超延續性：</strong>單日 343.77 億元的回補若能延續 3 日以上，代表 12 月作帳行情確立；若隔日立即轉賣，則屬短線技術性回補。</li>
+        <li><strong>台幣匯價：</strong>32.92 元僅微升，若升值至 32.5 元附近，代表外資匯入明確，有助資金行情延伸。</li>
+        <li><strong>族群擴散度：</strong>目前漲勢集中在半導體，若金融、傳產能補漲，指數才有機會挑戰前高。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 資金流向 -->
+  <div class="panel" id="flow">
+
+    <div class="card">
+      <h2>三大法人籌碼動向（12/03）</h2>
+      <table>
+        <thead><tr><th>法人別</th><th>買賣超（億元）</th><th>方向</th></tr></thead>
+        <tbody>
+          <tr><td>外資及陸資</td><td>+343.77</td><td class="up">買超</td></tr>
+          <tr><td>投信</td><td>+92.32</td><td class="up">買超</td></tr>
+          <tr><td>自營商</td><td>+30.08</td><td class="up">買超</td></tr>
+          <tr><td><strong>三大法人合計</strong></td><td><strong>+526.47</strong></td><td class="up"><strong>全面買超</strong></td></tr>
+        </tbody>
+      </table>
+      <p>三大法人同步買超，且外資買超金額占整體六成以上，屬於「外資主導型」的資金行情。投信買超 92.32 億元，顯示內資亦開始進場布局年底作帳與隔年題材。</p>
+    </div>
+
+    <div class="card">
+      <h2>資金面觀察</h2>
+      <ul class="clean">
+        <li><strong>成交量能：</strong>7,604 億元，較前波均量放大約一成，屬溫和放量，尚未達到攻擊量水準。</li>
+        <li><strong>匯市配合：</strong>新台幣收 32.92 元、微升 0.12%，資金流入訊號偏弱，需觀察是否連續升值。</li>
+        <li><strong>避險需求：</strong>黃金期貨單日上漲 2.17%，顯示部分資金仍保留避險部位，市場並非全面轉為風險偏好。</li>
+        <li><strong>高風險資產：</strong>比特幣跌至兩年低點，與股市走勢脫鉤，為資金面最需留意的警訊。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>美股資金輪動特徵</h2>
+      <p>本輪美股上漲結構由「單一權值股」轉為「族群擴散」：輝達收跌 0.8%，但超微、美光漲逾 5%，晟碟飆漲約 12%，資金明顯在晶片供應鏈內部重新配置。此種輪動對台股供應鏈而言屬正面，因為受惠廠商家數變多，指數上漲的廣度可望提升。</p>
+    </div>
+  </div>
+
+  <!-- 事件日曆 -->
+  <div class="panel" id="cal">
+
+    <div class="card">
+      <h2>本週與 12 月重要事件</h2>
+      <div class="cal-item"><div class="cal-date">12/04（五）</div><div class="cal-text">美國 11 月非農就業報告<span class="pill hi">高</span>　市場關注勞動市場降溫幅度，將直接影響 12 月利率決策預期。</div></div>
+      <div class="cal-item"><div class="cal-date">12/04（五）</div><div class="cal-text">台股 11 月營收陸續公布<span class="pill mid">中</span>　AI 伺服器與記憶體族群營收為觀察重點。</div></div>
+      <div class="cal-item"><div class="cal-date">12/05（六）</div><div class="cal-text">美國 11 月失業率與平均時薪<span class="pill mid">中</span>　搭配非農數據判讀通膨黏著度。</div></div>
+      <div class="cal-item"><div class="cal-date">12/09（三）</div><div class="cal-text">台灣 11 月出口統計<span class="pill mid">中</span>　AI 伺服器與半導體出口金額為領先指標。</div></div>
+      <div class="cal-item"><div class="cal-date">12/10（四）</div><div class="cal-text">美國 11 月 CPI<span class="pill hi">高</span>　為 12 月利率會議前最關鍵數據。</div></div>
+      <div class="cal-item"><div class="cal-date">12/17（四）</div><div class="cal-text">美國聯準會利率決策會議<span class="pill hi">高</span>　會後聲明與點陣圖將主導年底資金行情。</div></div>
+      <div class="cal-item"><div class="cal-date">12/20（日）</div><div class="cal-text">台股 12 月作帳與集團股結帳行情啟動<span class="pill mid">中</span>　投信作帳標的易有表現。</div></div>
+      <div class="cal-item"><div class="cal-date">12/31（四）</div><div class="cal-text">年度封關<span class="pill mid">中</span>　留意法人結帳與隔年元月行情布局。</div></div>
+    </div>
+
+    <div class="card">
+      <h2>總結</h2>
+      <p>台股在三大法人全面買超 526.47 億元、外資回補 343.77 億元的助攻下，單日大漲 791 點重返 42,000 點，配合費半重返萬點的族群擴散效應，短線氣氛明顯轉佳。但道瓊中止連七紅、比特幣創兩年低點、油價單日重挫逾 3%，都提醒市場風險偏好仍是「結構性」而非「全面性」。</p>
+      <p>操作上建議持股續抱、逢回加碼，不在此位置追高；觀察重點為 42,000 點能否連續站穩、外資買超是否延續，以及 12 月 10 日美國 CPI 與 17 日聯準會決策。若漲勢僅限半導體而無法擴散，指數上檔空間將受限。</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    本報告由 Hermes Agent 自動彙整公開市場資訊，僅供參考，不構成投資建議。<br>
+    資料來源：證交所、公開新聞媒體、市場報價彙總｜產出時間：2026-12-04（台北時間）
+  </div>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }));
+</script>
+</body>
+</html>
