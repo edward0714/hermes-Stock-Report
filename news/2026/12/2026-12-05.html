@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>財經晨報 Pro — 2026年12月05日</title>
+<style>
+:root{
+  --p1:#667eea; --p2:#764ba2; --ink:#2d3142; --sub:#5f6577;
+  --line:#e6e8f0; --bg:#f7f7fc; --card:#ffffff;
+  --up:#d64545; --down:#1f9d63; --warn:#e08a00; --info:#4a72d4;
+  --shadow:0 6px 24px rgba(70,60,140,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.75; -webkit-font-smoothing:antialiased;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 60px;}
+
+/* ---------- Header ---------- */
+header{background:linear-gradient(135deg,var(--p1) 0%,var(--p2) 100%);
+  padding:52px 24px 44px; text-align:center; color:#fff; position:relative; overflow:hidden;}
+header::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 15% 20%,rgba(255,255,255,.20),transparent 45%),
+             radial-gradient(circle at 85% 80%,rgba(255,255,255,.14),transparent 45%);}
+header .inner{position:relative;z-index:2}
+header .kicker{font-size:13px;letter-spacing:3px;opacity:.9;margin-bottom:10px}
+header h1{font-size:34px;font-weight:800;letter-spacing:1px}
+header .date{font-size:15px;opacity:.95;margin-top:8px}
+header .tag{display:inline-block;margin-top:16px;padding:6px 16px;border-radius:999px;
+  background:rgba(255,255,255,.18);font-size:13px;border:1px solid rgba(255,255,255,.35)}
+
+.back-link{display:inline-block;margin:18px 0 0;color:var(--p2);text-decoration:none;
+  font-size:14px;font-weight:600;background:#fff;padding:9px 18px;border-radius:999px;
+  box-shadow:var(--shadow)}
+.back-link:hover{background:var(--p1);color:#fff}
+
+/* ---------- Tabs ---------- */
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+  margin:24px 0 6px;position:sticky;top:0;z-index:50;padding:10px 0;
+  background:rgba(247,247,252,.92);backdrop-filter:blur(8px)}
+nav.tabs button{border:1px solid var(--line);background:#fff;color:var(--sub);
+  padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;
+  font-family:inherit;transition:.2s;box-shadow:0 2px 8px rgba(80,70,150,.06)}
+nav.tabs button:hover{color:var(--p2);border-color:#c9c6ee}
+nav.tabs button.active{background:linear-gradient(135deg,var(--p1),var(--p2));
+  color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(102,126,234,.35)}
+.panel{display:none;animation:fade .28s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- Common ---------- */
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:26px 24px;box-shadow:var(--shadow);margin-bottom:22px}
+h2{font-size:20px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:9px}
+h2 .bar{width:5px;height:22px;border-radius:3px;background:linear-gradient(var(--p1),var(--p2))}
+.lead{color:var(--sub);font-size:14px;margin-bottom:18px}
+h3{font-size:16px;font-weight:700;margin:18px 0 10px;color:var(--p2)}
+p{font-size:15px;color:#3c4054}
+ul{margin:8px 0 0 20px}
+li{font-size:14.5px;color:#3c4054;margin-bottom:7px}
+strong{color:var(--ink)}
+
+/* ---------- View cards ---------- */
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.view{border-radius:14px;padding:20px;border-left:5px solid;background:#fff;
+  border:1px solid var(--line)}
+.view .badge{display:inline-block;font-size:12px;font-weight:800;padding:3px 11px;
+  border-radius:999px;margin-bottom:10px;letter-spacing:.5px}
+.view h4{font-size:16px;font-weight:800;margin-bottom:8px;line-height:1.5}
+.view p{font-size:14px;color:var(--sub)}
+.view.bear{border-left-color:var(--up);background:linear-gradient(180deg,#fdf3f3,#fff)}
+.view.bear .badge{background:#fbe3e3;color:#b33636}
+.view.bull{border-left-color:var(--down);background:linear-gradient(180deg,#f1faf5,#fff)}
+.view.bull .badge{background:#dcf3e7;color:#15794b}
+.view.flat{border-left-color:var(--warn);background:linear-gradient(180deg,#fdf8ee,#fff)}
+.view.flat .badge{background:#fbeed4;color:#a5670a}
+
+/* ---------- Tables ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+thead th{background:linear-gradient(135deg,#f0f1fb,#f7f2fb);color:var(--sub);
+  font-weight:700;font-size:13px;text-align:left;padding:12px 14px;
+  border-bottom:2px solid #e2e2f0;white-space:nowrap}
+tbody td{padding:12px 14px;border-bottom:1px solid #f0f1f7;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafaff}
+.num{font-variant-numeric:tabular-nums;font-weight:700}
+.up{color:var(--up)}.down{color:var(--down)}.neu{color:var(--sub)}
+
+/* ---------- Mini metrics ---------- */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:8px}
+.metric{background:linear-gradient(160deg,#f6f5ff,#fff);border:1px solid var(--line);
+  border-radius:13px;padding:16px}
+.metric .n{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.metric .l{font-size:12.5px;color:var(--sub);margin-top:4px}
+
+/* ---------- Sector chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chip{font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid}
+.chip.dn{background:#fdf0f0;color:#b33636;border-color:#f4d7d7}
+.chip.up{background:#eefaf3;color:#15794b;border-color:#cfeee0}
+.chip.nt{background:#f3f4fb;color:#4a5080;border-color:#e2e3f2}
+
+/* ---------- Strategy list ---------- */
+.plan{list-style:none;margin:0}
+.plan li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;
+  border-bottom:1px dashed #e9eaf3;margin:0}
+.plan li:last-child{border-bottom:none}
+.plan .k{flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--p1),var(--p2))}
+.plan .t{font-size:14.5px;font-weight:700}
+.plan .d{font-size:13.5px;color:var(--sub);margin-top:2px}
+
+/* ---------- Calendar ---------- */
+.timeline{list-style:none;margin:0;position:relative;padding-left:22px}
+.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--p1),var(--p2));border-radius:2px}
+.timeline li{position:relative;margin-bottom:18px}
+.timeline li::before{content:"";position:absolute;left:-21px;top:7px;width:10px;height:10px;
+  border-radius:50%;background:#fff;border:3px solid var(--p1)}
+.timeline .dt{font-size:12.5px;font-weight:800;color:var(--p2);letter-spacing:.5px}
+.timeline .ev{font-size:14.5px;font-weight:700;margin-top:2px}
+.timeline .ex{font-size:13.5px;color:var(--sub)}
+
+footer{text-align:center;color:#9aa0b4;font-size:12.5px;line-height:1.9;
+  padding:26px 10px 0;border-top:1px solid var(--line);margin-top:8px}
+@media(max-width:640px){
+  header h1{font-size:26px}
+  header{padding:38px 18px 32px}
+  nav.tabs button{padding:9px 14px;font-size:13px}
+  section.card{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <div class="kicker">DAILY MARKET BRIEF PRO</div>
+    <h1>財經晨報 Pro</h1>
+    <div class="date">2026年12月05日（星期六）</div>
+    <div class="tag">AI 泡沫疑慮再起 · 外資單日提款 412 億</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <a class="back-link" href="../../index.html">← 回到歷史報告列表</a>
+
+  <nav class="tabs">
+    <button class="active" data-tab="view">📈 市場觀點</button>
+    <button data-tab="global">🌍 全球市況</button>
+    <button data-tab="tw">🏭 台股焦點</button>
+    <button data-tab="flow">💰 資金流向</button>
+    <button data-tab="cal">📅 事件日曆</button>
+  </nav>
+
+  <!-- ===== 1. 市場觀點 ===== -->
+  <div class="panel active" id="view">
+    <section class="card">
+      <h2><span class="bar"></span>今日觀點總覽</h2>
+      <p class="lead">美股 12 月 4 日三大指數收黑，輝達重挫 7.8%、費半崩跌 6.4%，AI 資本支出題材遭遇信心測試；台股同日開高走低，終場重挫逾千點、跌破 42,000 點整數關卡，外資單日賣超高達 412.18 億元，一日之間籌碼方向完全反轉。</p>
+
+      <div class="views">
+        <div class="view bear">
+          <span class="badge">利空</span>
+          <h4>AI 敘事鬆動：輝達財報延遲疑慮 + OpenAI 營收低於內部目標</h4>
+          <p>市場傳出輝達季報公布時程延遲，加上 OpenAI 營收表現低於內部預期，兩項消息同時壓縮 AI 資本支出的想像空間。輝達單日重挫 7.8%，AMD、博通同步遭拋售，台積電 ADR 下跌 4.69%，費半指數崩跌 6.4%——這是本波多頭以來半導體最劇烈的一次評價修正。</p>
+        </div>
+        <div class="view bear">
+          <span class="badge">利空</span>
+          <h4>外資單日提款 412 億元，台股千點長黑</h4>
+          <p>加權指數開盤一度衝上 42,466 點，隨後電子權值股全面走弱，終場重挫逾千點、跌破 42,000 點。三大法人合計賣超 411.47 億元，與前一交易日買超 526.47 億元形成強烈反差，顯示外資在高檔區的操作已轉為「追價買、隔日砍」的短線換手。</p>
+        </div>
+        <div class="view flat">
+          <span class="badge">中性偏多</span>
+          <h4>非農意外減少 6,000 人，降息預期升溫但景氣訊號矛盾</h4>
+          <p>美國 11 月非農就業意外減少 6,000 人，就業市場降溫強化 12 月降息的正當性；但股市第一時間以「景氣放緩」而非「資金寬鬆」解讀，殖利率仍在 4.93% 高位，顯示市場對「壞消息就是好消息」的傳導路徑已不再買單。</p>
+        </div>
+        <div class="view bull">
+          <span class="badge">利多</span>
+          <h4>投信逆勢買超 49.92 億元，內資承接力道仍在</h4>
+          <p>三大法人中僅投信站在買方，且金額創近期大量，反映 ETF 與主動式基金的定期定額與換股買盤持續進場。若下週外資賣壓趨緩，內資可望形成短線的缓冲垫。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="bar"></span>一句話結論</h2>
+      <p>這不是基本面轉壞，而是<strong>評價面的被迫修正</strong>。AI 主線沒有被否證，但市場要求更多「營收落地」的證據；短線採<strong>降低槓桿、守住現金、分批承接龍頭</strong>，比猜底更有效率。</p>
+    </section>
+  </div>
+
+  <!-- ===== 2. 全球市況 ===== -->
+  <div class="panel" id="global">
+    <section class="card">
+      <h2><span class="bar"></span>美股四大指數（12 月 4 日收盤）</h2>
+      <p class="lead">科技股為殺盤重心，道瓊相對抗跌，市場呈現明顯的「價值 vs 成長」資金移轉。</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>指數</th><th>收盤</th><th>漲跌</th><th>幅度</th><th>觀察重點</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>道瓊工業指數</strong></td><td class="num">約 50,761</td><td class="num down">▼ 約 396 點</td><td class="num down">約 −0.77%</td><td>金融、傳產、醫療撐盤，防禦色彩濃</td></tr>
+            <tr><td><strong>標普 500 指數</strong></td><td class="num">約 7,406 之下</td><td class="num down">▼</td><td class="num down">收黑</td><td>本週週線收跌，AI 權值股拖累</td></tr>
+            <tr><td><strong>那斯達克指數</strong></td><td class="num">約 24,186</td><td class="num down">▼</td><td class="num down">−2.37%</td><td>大型科技股評價全面下修</td></tr>
+            <tr><td><strong>費城半導體指數</strong></td><td class="num">—</td><td class="num down">▼</td><td class="num down">−6.40%</td><td>本波最重單日跌幅，記憶體、GPU 全倒</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="chips">
+        <span class="chip dn">輝達 −7.8%</span>
+        <span class="chip dn">台積電 ADR −4.69%</span>
+        <span class="chip dn">AMD、博通同步走弱</span>
+        <span class="chip up">道瓊相對抗跌</span>
+        <span class="chip nt">資安族群先前強勢，本日隨大盤回檔</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="bar"></span>總體指標</h2>
+      <p class="lead">以下為近期可得之最新參考值（部分為 11 月底至 12 月初區間，週末無即時報價）。</p>
+      <div class="metrics">
+        <div class="metric"><div class="n">4.93%</div><div class="l">美國 10 年期公債殖利率（高檔盤旋）</div></div>
+        <div class="metric"><div class="n">約 104</div><div class="l">美元指數（今年以來升值約 6%）</div></div>
+        <div class="metric"><div class="n">3,626–3,653</div><div class="l">現貨黃金（美元／盎司，區間震盪）</div></div>
+        <div class="metric"><div class="n">約 43</div><div class="l">現貨白銀（美元／盎司，失守後整理）</div></div>
+        <div class="metric"><div class="n">−6,000 人</div><div class="l">美國 11 月非農就業變動（意外轉負）</div></div>
+      </div>
+      <h3>解讀</h3>
+      <ul>
+        <li><strong>利率：</strong>10 年期殖利率維持 4.9% 之上，長端不願為降息定價，這是高評價科技股最直接的壓力來源。</li>
+        <li><strong>美元：</strong>美元指數守住 104，新台幣短線偏貶，外資匯出壓力與股市賣超形成循環。</li>
+        <li><strong>貴金屬：</strong>黃金在 3,600 美元上方高檔震盪，避險需求仍在，但美元與實質利率走揚限制上行空間。</li>
+        <li><strong>就業：</strong>非農轉負使 12 月降息幾乎成為市場共識，但同時是景氣降溫的實體證據，屬「兩面刃」。</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ===== 3. 台股焦點 ===== -->
+  <div class="panel" id="tw">
+    <section class="card">
+      <h2><span class="bar"></span>加權指數：開高走低，千點長黑</h2>
+      <div class="metrics">
+        <div class="metric"><div class="n down">跌破 42,000</div><div class="l">加權指數終場重挫逾千點</div></div>
+        <div class="metric"><div class="n">42,466</div><div class="l">當日盤中最高點（開盤後一度上攻）</div></div>
+        <div class="metric"><div class="n down">−411.47 億</div><div class="l">三大法人合計賣超</div></div>
+        <div class="metric"><div class="n up">+49.92 億</div><div class="l">投信逆勢買超（唯一買方）</div></div>
+      </div>
+      <p style="margin-top:14px">盤勢節奏相當典型的「高檔誘多」：開盤延續前一日的強彈氣勢，指數一度衝上 42,466 點，但電子權值股十分鐘內即翻黑，AI 伺服器、載板、散熱、電源等族群接連遭到砍單，尾盤賣壓加重，終場重挫逾千點。前一日三大法人還買超 526.47 億元，隔日轉為賣超 411.47 億元，籌碼反轉速度為本季罕見。</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="bar"></span>產業與個股觀察</h2>
+      <div class="chips">
+        <span class="chip dn">半導體／先進封裝</span>
+        <span class="chip dn">AI 伺服器組裝</span>
+        <span class="chip dn">ABF 載板</span>
+        <span class="chip dn">散熱模組</span>
+        <span class="chip dn">電源供應</span>
+        <span class="chip nt">金融（相對抗跌）</span>
+        <span class="chip nt">電信、公用事業（防禦）</span>
+        <span class="chip up">高股息 ETF（逢低承接）</span>
+      </div>
+      <h3>關鍵訊號</h3>
+      <ul>
+        <li><strong>台積電 ADR 下跌 4.69%，</strong>為今日台股開盤即承壓的主因，現貨開盤後迅速由紅翻黑，成為指數最大拖累。</li>
+        <li><strong>輝達季報延遲傳聞</strong>直接衝擊台系 AI 供應鏈的訂單能見度，市場開始以「延後認列」而非「需求消失」的假設重新定價。</li>
+        <li><strong>高股息與主動式 ETF 成為調節來源</strong>，顯示被動資金在高檔同樣執行獲利了結，不再只是散戶行為。</li>
+        <li><strong>成交量放大至近期大量</strong>，代表這是「有量的下跌」，短線需要時間換手，不易一日 V 轉。</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ===== 4. 資金流向 ===== -->
+  <div class="panel" id="flow">
+    <section class="card">
+      <h2><span class="bar"></span>三大法人籌碼（12 月 4 日）</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>法人</th><th>買賣超（億元）</th><th>方向</th><th>備註</th></tr></thead>
+          <tbody>
+            <tr><td><strong>外資及陸資</strong></td><td class="num down">−412.18</td><td class="down">賣超</td><td>單日幾乎主導整體賣壓，集中提款電子權值</td></tr>
+            <tr><td><strong>投信</strong></td><td class="num up">+49.92</td><td class="up">買超</td><td>唯一買方，ETF 與基金換股買盤</td></tr>
+            <tr><td><strong>自營商（合計）</strong></td><td class="num down">−49.21</td><td class="down">賣超</td><td>避險與自行買賣同步減碼</td></tr>
+            <tr><td><strong>三大法人合計</strong></td><td class="num down">−411.47</td><td class="down">賣超</td><td>與前一交易日買超 526.47 億元完全反轉</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="bar"></span>資金動向解讀</h2>
+      <ul>
+        <li><strong>外資高週轉、低留倉：</strong>連續兩日出現「買超 526 億 → 賣超 412 億」的極端擺盪，代表外資改以短線價差操作，而非趨勢性加碼，指數震幅將持續偏大。</li>
+        <li><strong>內資成為唯一撐盤力量：</strong>投信買超近 50 億元，若下週持續進場，可視為「政策底＋ETF 底」的初步訊號。</li>
+        <li><strong>匯市同步觀察：</strong>美元指數守 104、外資賣超伴隨匯出，新台幣走勢是判斷外資是否真正撤離的關鍵指標。</li>
+        <li><strong>被動資金調節：</strong>主動式與高股息 ETF 成為賣方之一，顯示「高股息＝安全」的假設在高檔同樣受到測試。</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ===== 5. 事件日曆 ===== -->
+  <div class="panel" id="cal">
+    <section class="card">
+      <h2><span class="bar"></span>下週觀察重點</h2>
+      <p class="lead">下列為下週（12/8 起）市場公認的關鍵事件，實際公布時程請以官方公告為準。</p>
+      <ul class="timeline">
+        <li>
+          <div class="dt">12 月上旬</div>
+          <div class="ev">美國 11 月 CPI 通膨數據</div>
+          <div class="ex">非農已轉負，若 CPI 同步降溫，將強化 12 月降息劇本；若通膨黏著，高評價科技股壓力延續。</div>
+        </li>
+        <li>
+          <div class="dt">12 月上旬</div>
+          <div class="ev">FOMC 利率決策會議</div>
+          <div class="ex">市場已高度定價降息，會後聲明對 2027 年降息路徑的措辭，比本次決議本身更關鍵。</div>
+        </li>
+        <li>
+          <div class="dt">12 月 8 日前後</div>
+          <div class="ev">台灣 11 月出口統計</div>
+          <div class="ex">AI 伺服器與半導體出口是否維持雙位數成長，是驗證「AI 需求未消失」的第一手證據。</div>
+        </li>
+        <li>
+          <div class="dt">12 月 10 日前</div>
+          <div class="ev">台積電 11 月營收公布</div>
+          <div class="ex">月營收若維持高檔，可望修正市場對「輝達延遲」的過度恐慌；若月減幅度擴大，需提防供應鏈二次殺盤。</div>
+        </li>
+        <li>
+          <div class="dt">持續關注</div>
+          <div class="ev">輝達季報與財測更新時程</div>
+          <div class="ex">延遲疑慮未解除前，AI 族群難以出現趨勢性反攻，任何官方澄清都會是短線最大變數。</div>
+        </li>
+        <li>
+          <div class="dt">持續關注</div>
+          <div class="ev">OpenAI 及主要 AI 業者營收與募資動向</div>
+          <div class="ex">AI 泡沫辯論的核心在「營收能否追上資本支出」，任何低於預期的數字都會被放大解讀。</div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="bar"></span>投資策略與操作清單</h2>
+      <ul class="plan">
+        <li><span class="k">1</span><span><span class="t">降低槓桿，先保住子彈</span><div class="d">有量的千點長黑後，隔日容易出現「反彈再殺」的二次測試。維持 3～5 成現金，避免在震盪中用融資攤平。</div></span></li>
+        <li><span class="k">2</span><span><span class="t">龍頭分批、非龍頭不碰</span><div class="d">台積電、AI 伺服器一線組裝廠若回測月線／季線，可分 2～3 批建立基本部位；二、三線概念股在評價修正期跌幅更凶，暫不承接。</div></span></li>
+        <li><span class="k">3</span><span><span class="t">等訊號，不猜底</span><div class="d">觀察三件事：外資是否連續 3 日買超、台積電月營收是否維持高檔、費半是否止穩站回月線。三者同時成立再提高持股比重。</div></span></li>
+        <li><span class="k">4</span><span><span class="t">防禦部位不可少</span><div class="d">金融、電信、公用事業在本次殺盤相對抗跌，可作為波動期的平衡部位，但不宜視為長期核心。</div></span></li>
+        <li><span class="k">5</span><span><span class="t">高股息 ETF 逢低定額布局</span><div class="d">本次被動資金同樣調節，殖利率因而更具吸引力，適合以定期定額方式承接，而非一次重壓。</div></span></li>
+        <li><span class="k">6</span><span><span class="t">嚴設停損，尊重紀律</span><div class="d">高檔震盪期的重點不是賺多少，而是「錯了要小」。單一持股虧損達 8～10% 即執行減碼，不與趨勢對抗。</div></span></li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    本報告由自動化流程彙整公開市場資訊生成，僅供參考，不構成任何投資建議。<br>
+    投資有風險，決策請自行判斷並自負盈虧。<br>
+    資料來源：證交所盤後統計、公開財經媒體報導（2026 年 12 月 4 日收盤）。
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll('nav.tabs button').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('nav.tabs button').forEach(function(b){ b.classList.remove('active'); });
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
