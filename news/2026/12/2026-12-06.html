@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 每日財經晨報 — 2026年12月6日</title>
+<style>
+  :root{
+    --purple-1:#667eea; --purple-2:#764ba2;
+    --ink:#2d3142; --ink-soft:#5a6072;
+    --line:#e6e8f0; --bg:#f5f6fb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:0; background:var(--bg); color:var(--ink);
+    font-family:"Helvetica Neue","PingFang TC","Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;
+    line-height:1.75; font-size:16px;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 18px 60px;}
+  header.hero{
+    background:linear-gradient(135deg,var(--purple-1) 0%,var(--purple-2) 100%);
+    color:#fff; border-radius:0 0 22px 22px; padding:38px 26px 26px;
+    box-shadow:0 8px 24px rgba(102,126,234,.28);
+  }
+  header.hero h1{margin:0 0 8px; font-size:1.85rem; letter-spacing:.5px;}
+  header.hero .sub{opacity:.93; font-size:.98rem;}
+  header.hero .meta{margin-top:14px; font-size:.85rem; opacity:.85;}
+  nav.tabs{
+    position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; gap:6px;
+    background:rgba(255,255,255,.96); backdrop-filter:blur(8px);
+    padding:10px 6px; margin:0 -6px 22px; border-bottom:1px solid var(--line);
+  }
+  nav.tabs a{
+    flex:1 1 150px; text-align:center; text-decoration:none; color:var(--purple-2);
+    background:#eef0fb; border-radius:9px; padding:9px 6px; font-weight:600; font-size:.92rem;
+    transition:.18s;
+  }
+  nav.tabs a:hover{background:linear-gradient(135deg,var(--purple-1),var(--purple-2)); color:#fff;}
+  section{
+    background:#fff; border-radius:14px; padding:24px 24px 18px; margin-bottom:22px;
+    box-shadow:0 2px 10px rgba(45,49,66,.06); border:1px solid #eef0f6;
+    scroll-margin-top:64px;
+  }
+  h2{
+    font-size:1.2rem; margin:0 0 16px; padding-bottom:9px;
+    border-bottom:2px solid transparent;
+    border-image:linear-gradient(90deg,var(--purple-1),var(--purple-2)) 1;
+  }
+  h3{font-size:1.02rem; margin:20px 0 8px; color:var(--purple-2);}
+  p{margin:9px 0;}
+  .cards{display:grid; grid-template-columns:1fr; gap:12px;}
+  @media(min-width:760px){ .cards{grid-template-columns:repeat(3,1fr);} }
+  .card{border-radius:11px; padding:14px 16px; border-left:5px solid; background:#fafbff;}
+  .card.good{border-color:#2e9e6b; background:#f2fbf6;}
+  .card.bad{border-color:#d9534f; background:#fdf4f4;}
+  .card.flat{border-color:#c9a227; background:#fdfbf0;}
+  .card .tag{font-size:.78rem; font-weight:700; letter-spacing:1px; display:block; margin-bottom:5px; opacity:.85;}
+  .card strong{font-size:1.02rem;}
+  table{width:100%; border-collapse:collapse; font-size:.92rem; margin:12px 0;}
+  thead th{
+    background:linear-gradient(135deg,var(--purple-1),var(--purple-2)); color:#fff;
+    text-align:left; padding:9px 10px; font-weight:600; font-size:.88rem;
+  }
+  tbody td{padding:8px 10px; border-bottom:1px solid var(--line);}
+  tbody tr:nth-child(even){background:#fafbff;}
+  .up{color:#c0392b; font-weight:700;}
+  .down{color:#1e8449; font-weight:700;}
+  ul.clean{list-style:none; padding:0; margin:10px 0;}
+  ul.clean li{padding:6px 0 6px 20px; position:relative; border-bottom:1px dashed #eef0f6;}
+  ul.clean li:before{content:"▸"; position:absolute; left:2px; color:var(--purple-2);}
+  .pill{display:inline-block; font-size:.75rem; padding:2px 9px; border-radius:20px; background:#eef0fb; color:var(--purple-2); font-weight:700; margin-left:6px;}
+  .note{font-size:.84rem; color:var(--ink-soft); background:#f5f6fb; border-radius:9px; padding:11px 14px; margin-top:16px;}
+  .quote{border-left:4px solid var(--purple-1); padding:6px 0 6px 16px; color:var(--ink-soft); font-style:normal; margin:12px 0;}
+  footer{text-align:center; font-size:.86rem; color:var(--ink-soft); padding:26px 0 6px;}
+  footer a{color:var(--purple-2); text-decoration:none; font-weight:600;}
+  .back-link{display:inline-block; margin-bottom:16px; color:var(--purple-2); text-decoration:none; font-weight:600;}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>📊 每日財經晨報 Pro</h1>
+  <div class="sub">2026年12月6日（星期日）｜台股週線反彈後的關鍵檢視</div>
+  <div class="meta">資料截止：美股 12 月 4 日收盤、台股 12 月 3 日收盤｜本報告為週末版，重點在於整週脈絡與下週佈局</div>
+</header>
+
+<div class="wrap">
+  <a class="back-link" href="../../index.html">← 回到歷史報告列表</a>
+
+  <nav class="tabs">
+    <a href="#view">📈 市場觀點</a>
+    <a href="#global">🌍 全球市況</a>
+    <a href="#tw">🏭 台股焦點</a>
+    <a href="#flow">💰 資金流向</a>
+    <a href="#cal">📅 事件日曆</a>
+  </nav>
+
+  <section id="view">
+    <h2>📈 市場觀點</h2>
+    <p>台股在上週完成了一場相當劇烈的「V 型修正後反彈」。加權指數自 10 月高點 49,822 點一路拉回，11 月 16 日至 20 日單週狂瀉 7,641.83 點、跌幅約 17.5%，跌破年線並收在 36,033.29 點，引爆融資斷頭與無差別拋售潮；隨後在國安基金進場、金管會祭出穩定措施後止穩，12 月 3 日收在 42,043.09 點，單日大漲 791.08 點、漲幅 1.92%，櫃買指數更強彈 4.50%。</p>
+
+    <div class="cards">
+      <div class="card good">
+        <span class="tag">利多</span>
+        <strong>技術面脫離斷頭區</strong>
+        <p style="margin:6px 0 0; font-size:.9rem;">指數自 36,033 低點反彈逾 6,000 點，融資餘額經過清洗後籌碼相對安定，櫃買單日大漲 4.50% 顯示中小型股人氣回籠。</p>
+      </div>
+      <div class="card bad">
+        <span class="tag">利空</span>
+        <strong>費半單日重挫 6.4%</strong>
+        <p style="margin:6px 0 0; font-size:.9rem;">美股 12 月 4 日四大指數齊黑，費城半導體指數暴跌 639.81 點（-6.4%），標普下跌 1.47%，為下週一台股開盤埋下壓力。</p>
+      </div>
+      <div class="card flat">
+        <span class="tag">中性</span>
+        <strong>外資匯出創歷史新高</strong>
+        <p style="margin:6px 0 0; font-size:.9rem;">11 月外資淨匯出 350 億美元創單月新高，央行外匯存底降至 5,896.38 億美元、月減 67.99 億，匯率貶至 33.047。</p>
+      </div>
+    </div>
+
+    <div class="quote">
+      一句話總結：<strong>籌碼清洗完成、但外部風浪未止</strong>。反彈的正當性來自超跌與政策護盤，延續性則取決於美股半導體族群能否止穩，以及外資賣超是否真正轉向。
+    </div>
+  </section>
+
+  <section id="global">
+    <h2>🌍 全球市況</h2>
+
+    <h3>美股四大指數（12 月 4 日收盤）</h3>
+    <table>
+      <thead><tr><th>指數</th><th>收盤</th><th>漲跌</th><th>漲跌幅</th></tr></thead>
+      <tbody>
+        <tr><td>道瓊工業指數</td><td>50,760.79</td><td class="down">-396.08</td><td class="down">-0.77%</td></tr>
+        <tr><td>標普 500 指數</td><td>7,296.85</td><td class="down">-109.13</td><td class="down">-1.47%</td></tr>
+        <tr><td>費城半導體指數</td><td>9,362.48</td><td class="down">-639.81</td><td class="down">-6.40%</td></tr>
+        <tr><td>那斯達克指數</td><td>—</td><td class="down">走弱</td><td class="down">同步收黑</td></tr>
+      </tbody>
+    </table>
+    <p>美股四大指數全面收黑，其中費城半導體指數單日暴跌逾 6%，是本次回檔最深的族群。市場壓力來源集中在三處：AI 資本支出可持續性的質疑、輝達（NVIDIA）高層異動引發的雜音，以及美國關稅與出口管制政策的不確定性。</p>
+
+    <h3>原物料與匯率</h3>
+    <table>
+      <thead><tr><th>項目</th><th>最新價</th><th>漲跌</th><th>漲跌幅</th></tr></thead>
+      <tbody>
+        <tr><td>紐約原油近月（CL=F）</td><td>83.03 美元</td><td class="down">-1.33</td><td class="down">-1.58%</td></tr>
+        <tr><td>黃金近月（GC=F）</td><td>3,813.9 美元</td><td class="up">+43.00</td><td class="up">+1.14%</td></tr>
+        <tr><td>美元／新台幣</td><td>33.0470</td><td class="up">+0.1300</td><td class="up">+0.39%</td></tr>
+        <tr><td>美元／歐元</td><td>0.9234</td><td class="down">-0.0007</td><td class="down">-0.08%</td></tr>
+      </tbody>
+    </table>
+    <p>油價走弱反映全球需求疑慮，黃金續揚 1.14% 則顯示避險資金並未撤離，兩者同時發生是典型的「風險偏好分歧」訊號。新台幣貶至 33.047，主因外資大規模匯出，央行已加大外匯市場調節力道。</p>
+  </section>
+
+  <section id="tw">
+    <h2>🏭 台股焦點</h2>
+
+    <h3>指數與籌碼</h3>
+    <table>
+      <thead><tr><th>項目</th><th>收盤（12/3）</th><th>漲跌</th><th>漲跌幅</th></tr></thead>
+      <tbody>
+        <tr><td>加權指數</td><td>42,043.09</td><td class="up">+791.08</td><td class="up">+1.92%</td></tr>
+        <tr><td>櫃買指數（OTC）</td><td>324.92</td><td class="up">+14.00</td><td class="up">+4.50%</td></tr>
+        <tr><td>台指期</td><td>41,999</td><td class="up">+882</td><td class="up">+2.15%</td></tr>
+      </tbody>
+    </table>
+
+    <h3>台積電（2330）多空交戰</h3>
+    <p>台積電股價目前在 <strong>2,215 元</strong>附近震盪，市場對其估值出現罕見的極端分歧：</p>
+    <ul class="clean">
+      <li><strong>偏空派</strong>：認為本益比應壓縮至 12～14 倍，主張 2,000 元以下才具投資價值，極端悲觀情境（8～11 倍）甚至推算 1,200 元價位。</li>
+      <li><strong>外資主流</strong>：摩根大通、高盛、花旗等普遍給予 3,088 元至 4,000 元目標價，部分報告上看 4,410 元。</li>
+      <li><strong>獲利基礎</strong>：法人預估 2026 年全年每股盈餘約 109～111 元，2027 年可望跳升至 145～146 元。</li>
+      <li><strong>營運實績</strong>：2026 年第三季營收指引 446～458 億美元，中位數季增約 12%、年增約 37%，毛利率 65%～67%，營益率 56%～58%。</li>
+    </ul>
+    <p>法人普遍認為，除非爆發全球系統性金融危機或 AI 建設全面停擺，否則台積電跌破 10 倍本益比的機率極低；但在美股修正、美國出口管制與海外設廠折舊等變數下，回檔 10%～20% 屬正常範圍。</p>
+
+    <h3>產業觀察</h3>
+    <ul class="clean">
+      <li><strong>先進製程供應鏈</strong>：2 奈米、N2P、A16 逐步放量，2026 下半年進入新一輪擴張，設備、材料、封裝族群為主要受惠者。</li>
+      <li><strong>中小型股</strong>：櫃買單日大漲 4.50%，顯示資金在權值股之外尋找跌深反彈標的，但波動風險同步放大。</li>
+      <li><strong>融資風險</strong>：11 月融資追繳戶數達 6,462 戶創新高，籌碼雖已清洗，仍需留意二次去槓桿壓力。</li>
+    </ul>
+  </section>
+
+  <section id="flow">
+    <h2>💰 資金流向</h2>
+
+    <h3>外資與外匯存底</h3>
+    <table>
+      <thead><tr><th>項目</th><th>數據</th><th>說明</th></tr></thead>
+      <tbody>
+        <tr><td>11 月外資淨匯出</td><td class="down">350 億美元</td><td>單月歷史新高</td></tr>
+        <tr><td>11 月外資賣超台股</td><td class="down">約 1 兆元</td><td>現貨市場大幅賣超</td></tr>
+        <tr><td>外匯存底</td><td>5,896.38 億美元</td><td class="down">月減 67.99 億，逾一年半新低</td></tr>
+        <tr><td>美元／新台幣</td><td>33.0470</td><td class="up">貶值 0.39%</td></tr>
+      </tbody>
+    </table>
+    <p>央行外匯局長蔡烱民指出，11 月中旬前台股走勢原已漸趨回穩、外資匯出動能放緩；但下旬受到美國期中選舉變數、關稅政策與輝達相關消息干擾，全球科技股與風險性資產同步面臨修正壓力，因而動用外匯存底進場穩匯。</p>
+
+    <h3>資金流向判讀</h3>
+    <ul class="clean">
+      <li><strong>短線</strong>：外資賣超動能若在 12 月收斂，配合政策護盤與跌深反彈，指數有機會在 40,000～43,000 點區間築底。</li>
+      <li><strong>中線</strong>：外資是否回頭，關鍵在費半指數止穩與 AI 訂單能見度，而非台股本身的技術面。</li>
+      <li><strong>風險</strong>：新台幣貶值雖有利出口商匯兌利益，但持續貶值會削弱外資持有台股的意願，形成負向循環。</li>
+    </ul>
+  </section>
+
+  <section id="cal">
+    <h2>📅 事件日曆</h2>
+    <table>
+      <thead><tr><th>時間</th><th>事件</th><th>觀察重點</th></tr></thead>
+      <tbody>
+        <tr><td>12/7（一）</td><td>台股開盤反應美股 12/4 重挫</td><td>費半 -6.4% 的補跌壓力，台積電是否失守 2,000 元關卡</td></tr>
+        <tr><td>12/8～12/12</td><td>美國 11 月 CPI、零售銷售數據</td><td>通膨路徑將左右聯準會 12 月利率決策</td></tr>
+        <tr><td>12 月中旬</td><td>聯準會利率會議</td><td>降息與否、會後聲明對 AI 資本支出的措辭</td></tr>
+        <tr><td>12 月中下旬</td><td>輝達後續財測與供應鏈拉貨</td><td>AI 伺服器與先進封裝訂單能見度</td></tr>
+        <tr><td>12 月底</td><td>台股封關前的作帳行情</td><td>集團作帳、投信持股調整</td></tr>
+        <tr><td>2027 年 1 月</td><td>台積電法說會</td><td>2027 年資本支出與先進製程進度</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>🎯 投資策略與操作清單</h2>
+
+    <h3>策略主軸</h3>
+    <p>目前處於「<strong>超跌反彈的中段、外部風險未除</strong>」的格局。建議採取「分批、不追高、控管槓桿」的三原則，將資金拆分為三至四批，於指數回測 40,000 點附近與個股季線、年線位置分批佈局，而非在反彈急漲段一次性進場。</p>
+
+    <h3>操作清單</h3>
+    <table>
+      <thead><tr><th>類別</th><th>標的</th><th>操作建議</th></tr></thead>
+      <tbody>
+        <tr><td>核心持股</td><td>台積電（2330）</td><td>2,000 元關卡附近分批買進，長線目標看外資共識 3,000 元以上</td></tr>
+        <tr><td>指數型</td><td>元大台灣50（0050）</td><td>定期定額分散單一個股風險，適合不想選股者</td></tr>
+        <tr><td>先進製程</td><td>設備、材料、封裝族群</td><td>跟隨 2 奈米放量題材，回檔 15% 以上再介入</td></tr>
+        <tr><td>跌深反彈</td><td>櫃買中小型股</td><td>僅限短線價差，嚴設停損，不宜重倉</td></tr>
+        <tr><td>避險</td><td>黃金相關商品</td><td>作為組合保護，比重 5%～10%</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <strong>風險提示：</strong>本報告為公開資訊整理與觀點分析，不構成任何投資建議。台股目前波動度顯著放大，單日 3%～5% 的震幅可能成為常態；若費城半導體指數續跌、外資賣超擴大或新台幣貶破 33.5，應優先降低持股比重而非攤平。
+    </div>
+  </section>
+
+  <footer>
+    <p>📊 每日財經晨報 Pro｜2026年12月6日</p>
+    <p><a href="../../index.html">← 回到歷史報告列表</a></p>
+  </footer>
+</div>
+</body>
+</html>
