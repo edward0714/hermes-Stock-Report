@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 每日財經晨報 Pro — 2026年12月7日</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    background: #f4f5fb; color: #2c2c3e; line-height: 1.7;
+  }
+  .hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff; padding: 42px 24px 34px; text-align: center;
+    box-shadow: 0 6px 24px rgba(102,126,234,0.35);
+  }
+  .hero h1 { font-size: 2em; margin-bottom: 8px; letter-spacing: 1px; }
+  .hero .date { font-size: 1.05em; opacity: .92; }
+  .hero .sub { font-size: .9em; opacity: .8; margin-top: 6px; }
+  .nav {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    padding: 18px 16px; background: #fff; position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .nav button {
+    border: none; padding: 9px 18px; border-radius: 22px; cursor: pointer;
+    font-size: .95em; font-weight: 600; color: #5a4f9c; background: #eceaf9;
+    transition: all .22s;
+  }
+  .nav button:hover { background: #ded9f5; }
+  .nav button.active { background: linear-gradient(135deg,#667eea,#764ba2); color: #fff; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 26px 18px 60px; }
+  .panel { display: none; animation: fade .35s ease; }
+  .panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: none;} }
+  .card {
+    background: #fff; border-radius: 14px; padding: 22px 24px; margin-bottom: 20px;
+    box-shadow: 0 3px 14px rgba(90,79,156,0.09);
+  }
+  .card h2 {
+    font-size: 1.25em; color: #4a3f8f; margin-bottom: 14px;
+    border-left: 5px solid #764ba2; padding-left: 12px;
+  }
+  .card h3 { font-size: 1.05em; color: #5a4f9c; margin: 16px 0 8px; }
+  .card p { margin-bottom: 10px; }
+  .view { border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; border-left: 6px solid; }
+  .view.bull { background: #eefaf1; border-color: #27ae60; }
+  .view.bear { background: #fdeef0; border-color: #e74c3c; }
+  .view.neutral { background: #eef4fd; border-color: #3498db; }
+  .view strong { display: block; margin-bottom: 4px; font-size: 1.02em; }
+  .view.bull strong { color: #1e8449; }
+  .view.bear strong { color: #c0392b; }
+  .view.neutral strong { color: #2471a3; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .94em; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eceaf4; }
+  th { background: #f4f2fc; color: #4a3f8f; font-weight: 700; }
+  tr:hover td { background: #fafaff; }
+  .up { color: #e74c3c; font-weight: 700; }
+  .down { color: #27ae60; font-weight: 700; }
+  ul.clean { list-style: none; padding-left: 0; }
+  ul.clean li { padding: 8px 0 8px 26px; position: relative; border-bottom: 1px dashed #eee; }
+  ul.clean li::before { content: "▸"; position: absolute; left: 6px; color: #764ba2; }
+  .chip {
+    display: inline-block; padding: 2px 10px; border-radius: 12px;
+    font-size: .82em; font-weight: 700; margin-right: 6px;
+  }
+  .chip.bull { background: #d5f5e3; color: #1e8449; }
+  .chip.bear { background: #fadbd8; color: #c0392b; }
+  .chip.neu { background: #d6eaf8; color: #2471a3; }
+  .cal-item {
+    display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px dashed #eee;
+  }
+  .cal-date {
+    min-width: 74px; font-weight: 700; color: #764ba2; font-size: .92em;
+  }
+  .back-link {
+    display: inline-block; margin-top: 26px; color: #667eea;
+    text-decoration: none; font-weight: 600;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .footer { text-align: center; color: #9a95b8; font-size: .85em; padding: 24px; }
+  @media (max-width: 600px) { .hero h1 { font-size: 1.5em; } .nav button { padding: 8px 13px; font-size: .87em; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>📊 每日財經晨報 Pro</h1>
+  <div class="date">2026 年 12 月 7 日（星期一）</div>
+  <div class="sub">AI 賣壓餘波 × 非農爆冷 × 聯準會決議週前瞻</div>
+</header>
+
+<nav class="nav">
+  <button class="active" onclick="showTab(0,this)">📈 市場觀點</button>
+  <button onclick="showTab(1,this)">🌍 全球市況</button>
+  <button onclick="showTab(2,this)">🏭 台股焦點</button>
+  <button onclick="showTab(3,this)">💰 資金流向</button>
+  <button onclick="showTab(4,this)">📅 事件日曆</button>
+</nav>
+
+<div class="wrap">
+
+  <!-- 市場觀點 -->
+  <section class="panel active">
+    <div class="card">
+      <h2>📈 今日市場觀點</h2>
+      <div class="view bull">
+        <strong>利多｜台股週線連兩紅，多頭格局未破</strong>
+        加權指數上週週漲 4.21%，櫃買指數更狂飆 11.24%，雙雙寫下連兩週收紅。上週五雖回吐逾千點，但屬 AI 族群評價面修正，週線結構仍維持多頭排列。
+      </div>
+      <div class="view bear">
+        <strong>利空｜輝達單日重挫 7.81%、費半崩逾 6%</strong>
+        美國 11 月非農就業意外爆冷，加上輝達 20 年來首度延後提交季報引發疑慮，AI 賣壓全面擴大，台積電 ADR 同步下跌 4.69%，加深台股今日補跌壓力。
+      </div>
+      <div class="view neutral">
+        <strong>中性｜聯準會決議週登場，觀望氣氛濃</strong>
+        聯準會將於台北時間 12 月 10 日凌晨 3 點宣布利率決議，市場對政策路徑解讀分歧，決議前台股預料維持區間震盪，投顧預估 12 月區間落在 3 萬 9 至 4 萬點。
+      </div>
+    </div>
+    <div class="card">
+      <h2>📋 今日操作重點</h2>
+      <ul class="clean">
+        <li>AI 供應鏈短線評價修正，建議耐心等待輝達利空釐清後再行布局，勿追殺融資斷頭區。</li>
+        <li>台積電 12 月 9 日為除息最後買進日，想參與除息的投資人須留意時間點。</li>
+        <li>黃金避險需求升溫，金價站上 3,700 美元之上，可作為資產配置的抗震部位。</li>
+        <li>留意美股自 12 月 7 日起實施每日 23 小時交易，夜盤波動將放大台股隔日開盤跳空風險。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 全球市況 -->
+  <section class="panel">
+    <div class="card">
+      <h2>🌍 全球市場指標</h2>
+      <table>
+        <tr><th>指數／商品</th><th>收盤</th><th>漲跌</th><th>幅度</th></tr>
+        <tr><td>道瓊工業指數</td><td>50,761</td><td class="down">-396</td><td class="down">-0.77%</td></tr>
+        <tr><td>標普 500 指數</td><td>7,297</td><td class="down">-109</td><td class="down">-1.47%</td></tr>
+        <tr><td>那斯達克指數</td><td>24,187</td><td class="down">-586</td><td class="down">-2.37%</td></tr>
+        <tr><td>費城半導體指數</td><td>9,434.49</td><td class="down">-568</td><td class="down">-5.68%</td></tr>
+        <tr><td>輝達（NVDA）</td><td>—</td><td class="down">-7.81%</td><td class="down">重挫</td></tr>
+        <tr><td>台積電 ADR</td><td>—</td><td class="down">-4.69%</td><td class="down">跌破月線</td></tr>
+        <tr><td>黃金期貨（每盎司）</td><td>3,743.80 美元</td><td class="up">+91.90</td><td class="up">+2.5%</td></tr>
+      </table>
+      <p>上週五美股由強轉弱，標普 500 單日回跌 1.5%，一舉抹平全週漲幅；科技股為殺盤重心，資金明顯自 AI 高評價個股撤出。</p>
+    </div>
+    <div class="card">
+      <h2>💵 商品與匯市觀察</h2>
+      <ul class="clean">
+        <li><strong>黃金：</strong>避險資金湧入，期金單日大漲 2.5%，重返 3,740 美元之上，創波段新高。</li>
+        <li><strong>原油：</strong>中油宣布 12 月 7 日至 13 日國內油價維持不調整，連續凍漲達 12 週，改寫歷史最長紀錄，累計吸收逾 370 億元。</li>
+        <li><strong>加密貨幣：</strong>市場對加密資產疑慮升溫，比特幣一度回落至 4.1 萬美元附近，距去年高點蒸發逾六成。</li>
+        <li><strong>匯市：</strong>非農數據爆冷壓抑美元走勢，惟聯準會決議前市場觀望，美元指數維持區間整理。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 台股焦點 -->
+  <section class="panel">
+    <div class="card">
+      <h2>🏭 台股盤勢回顧（12/4 收盤）</h2>
+      <table>
+        <tr><th>項目</th><th>數值</th></tr>
+        <tr><td>加權指數收盤</td><td>40,963.46 點</td></tr>
+        <tr><td>單日漲跌</td><td class="down">-1,079.63 點（-2.57%）</td></tr>
+        <tr><td>週線表現</td><td class="up">週漲 4.21%（連兩週收紅）</td></tr>
+        <tr><td>櫃買指數週線</td><td class="up">週漲 11.24%</td></tr>
+        <tr><td>台指期收盤</td><td>40,682 點（逆價差擴大）</td></tr>
+      </table>
+      <p>台股上週五開高走低，收盤幾乎收在全日最低點，主因 AI 賣壓自美股擴散至台灣電子權值股。</p>
+    </div>
+    <div class="card">
+      <h2>🔍 產業焦點分析</h2>
+      <h3>半導體／AI 供應鏈 <span class="chip bear">短線承壓</span></h3>
+      <p>輝達 20 年來首度延後提交季報，加上美國司法部相關澄清消息反覆，市場對 AI 資本支出展望轉趨保守。費半單日崩跌 5.68%，台積電 ADR 跌破月線，台股 AI 概念股今日恐面臨補跌壓力。</p>
+      <h3>金融／傳產 <span class="chip neu">相對抗跌</span></h3>
+      <p>資金自高評價科技股撤出後，可望轉進低基期金融與傳統藍籌族群，成為盤面撐盤要角。</p>
+      <h3>貴金屬／避險資產 <span class="chip bull">動能轉強</span></h3>
+      <p>隨美股波動加劇與降息預期擺盪，黃金相關個股與 ETF 短線具避險買盤支撐。</p>
+    </div>
+  </section>
+
+  <!-- 資金流向 -->
+  <section class="panel">
+    <div class="card">
+      <h2>💰 三大法人動向（12/4）</h2>
+      <table>
+        <tr><th>法人</th><th>買賣超</th></tr>
+        <tr><td>三大法人合計</td><td class="down">賣超 411.47 億元</td></tr>
+      </table>
+      <p>外資上週五大舉調節台股，三大法人合計賣超逾 411 億元，反映國際資金在聯準會決議與 AI 利空雙重不確定性下轉趨保守。</p>
+    </div>
+    <div class="card">
+      <h2>📊 資金配置建議</h2>
+      <ul class="clean">
+        <li><strong>核心持股：</strong>維持半導體龍頭長線部位，但短線建議降低槓桿、保留現金。</li>
+        <li><strong>衛星配置：</strong>可布局金融、電信等防禦型族群，平滑 AI 波動風險。</li>
+        <li><strong>避險部位：</strong>黃金與相關 ETF 可作為 12 月動盪期的抗震工具。</li>
+        <li><strong>觀察指標：</strong>留意新台幣匯率與外資期現貨布局，作為資金回流訊號。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 事件日曆 -->
+  <section class="panel">
+    <div class="card">
+      <h2>📅 本週重要事件日曆</h2>
+      <div class="cal-item">
+        <div class="cal-date">12/7（一）</div>
+        <div>美國股市自今日起實施每週五天、每天 23 小時交易制度，那斯達克、NYSE Arca 等交易所同步延長營運。</div>
+      </div>
+      <div class="cal-item">
+        <div class="cal-date">12/9（三）</div>
+        <div>台積電除息最後買進日，想參與本季除息行情的投資人須於今日完成買進。</div>
+      </div>
+      <div class="cal-item">
+        <div class="cal-date">12/10（四）</div>
+        <div>聯準會於台北時間凌晨 3 點宣布利率決議，為本週最關鍵的市場變數。</div>
+      </div>
+      <div class="cal-item">
+        <div class="cal-date">12/10（四）</div>
+        <div>輝達執行長黃仁勳將出席美國眾議院情報委員會「機密聽證」，會後談話恐再掀 AI 族群波動。</div>
+      </div>
+      <div class="cal-item">
+        <div class="cal-date">本週關注</div>
+        <div>美國 11 月 CPI 數據、零售銷售與初領失業金人數，將牽動聯準會 2027 年政策路徑預期。</div>
+      </div>
+    </div>
+  </section>
+
+  <a class="back-link" href="../../index.html">← 回到歷史報告列表</a>
+</div>
+
+<div class="footer">
+  📊 每日財經晨報 Pro｜資料來源：公開市場資訊整理｜僅供參考，不構成投資建議
+</div>
+
+<script>
+function showTab(i, btn) {
+  document.querySelectorAll('.panel').forEach((p, idx) => p.classList.toggle('active', idx === i));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
