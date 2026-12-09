@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 每日財經晨報 — 2026年12月09日</title>
+<style>
+  :root{
+    --purple1:#667eea; --purple2:#764ba2;
+    --bull:#16a34a; --bear:#dc2626; --neutral:#d97706;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;
+    margin:0; padding:0; color:var(--ink);
+    background:linear-gradient(180deg,#f5f3ff 0%,#fafaff 320px,#ffffff 100%);
+    line-height:1.75;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px 60px;}
+  header{
+    background:linear-gradient(135deg,var(--purple1),var(--purple2));
+    color:#fff;padding:38px 24px 30px;text-align:center;
+    border-radius:0 0 24px 24px;box-shadow:0 8px 28px rgba(102,126,234,.28);
+  }
+  header h1{margin:0 0 8px;font-size:1.7rem;letter-spacing:.5px;}
+  header .date{font-size:1rem;opacity:.92;}
+  header .tag{display:inline-block;margin-top:12px;font-size:.82rem;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+    padding:4px 14px;border-radius:999px;}
+  nav.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 8px;}
+  nav.tabs button{
+    border:none;cursor:pointer;font-family:inherit;font-size:.92rem;font-weight:600;
+    padding:10px 18px;border-radius:999px;background:#fff;color:var(--purple2);
+    box-shadow:0 2px 10px rgba(118,75,162,.15);transition:.2s;
+  }
+  nav.tabs button:hover{transform:translateY(-2px);}
+  nav.tabs button.active{background:linear-gradient(135deg,var(--purple1),var(--purple2));color:#fff;}
+  section.panel{display:none;animation:fade .35s ease;}
+  section.panel.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:22px 24px;margin:16px 0;box-shadow:0 4px 18px rgba(31,41,55,.05);
+  }
+  .card h2{margin:0 0 6px;font-size:1.2rem;color:var(--purple2);}
+  .card h3{margin:18px 0 6px;font-size:1.02rem;color:#374151;}
+  .card p{margin:8px 0;}
+  .lead{font-size:1.02rem;color:#374151;}
+  .op{border-left:5px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0;background:#fafafa;}
+  .op.bull{border-color:var(--bull);background:#f0fdf4;}
+  .op.bear{border-color:var(--bear);background:#fef2f2;}
+  .op.neutral{border-color:var(--neutral);background:#fffbeb;}
+  .op .t{font-weight:700;margin-bottom:4px;display:block;}
+  .op.bull .t{color:var(--bull);} .op.bear .t{color:var(--bear);} .op.neutral .t{color:var(--neutral);}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94rem;}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);}
+  thead th{background:#f5f3ff;color:var(--purple2);font-weight:700;}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;}
+  .up{color:var(--bull);font-weight:700;} .down{color:var(--bear);font-weight:700;}
+  .flat{color:var(--muted);font-weight:700;}
+  ul.clean{margin:8px 0;padding-left:22px;} ul.clean li{margin:6px 0;}
+  .grid2{display:grid;grid-template-columns:1fr;gap:14px;}
+  @media(min-width:720px){.grid2{grid-template-columns:1fr 1fr;}}
+  .pill{display:inline-block;font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-right:6px;}
+  .pill.b{background:#dcfce7;color:#15803d;} .pill.s{background:#fee2e2;color:#b91c1c;}
+  .pill.n{background:#fef3c7;color:#b45309;}
+  .cal{border-left:4px solid var(--purple1);padding:6px 0 6px 16px;margin:14px 0;}
+  .cal .d{font-weight:700;color:var(--purple2);}
+  .back-link{
+    display:inline-block;margin:26px 0 0;padding:10px 20px;border-radius:999px;
+    background:linear-gradient(135deg,var(--purple1),var(--purple2));color:#fff;
+    text-decoration:none;font-weight:600;font-size:.9rem;
+  }
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:28px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>📊 每日財經晨報 Pro</h1>
+  <div class="date">2026 年 12 月 09 日（週三）｜台北時間</div>
+  <div class="tag">FOMC 決議前夕 · 台積電除息倒數 · 台達電／廣達法說</div>
+</header>
+
+<nav class="tabs">
+  <button class="active" onclick="showTab(0,this)">📈 市場觀點</button>
+  <button onclick="showTab(1,this)">🌍 全球市況</button>
+  <button onclick="showTab(2,this)">🏭 台股焦點</button>
+  <button onclick="showTab(3,this)">💰 資金流向</button>
+  <button onclick="showTab(4,this)">📅 事件日曆</button>
+</nav>
+
+<!-- 1. 市場觀點 -->
+<section class="panel active">
+  <div class="card">
+    <h2>📈 今日市場觀點</h2>
+    <p class="lead">全球市場正處於「等待政策落地」的觀望格局。美國聯準會 12 月 8 日至 9 日召開利率決策會議，市場押注升息一碼（25 個基點）的機率約 99%，但芝加哥大學最新調查顯示逾四成受訪經濟學家主張應升息 50 個基點，政策不確定性明顯升高。美股在前一交易日（12/8）於會議前夕呈現寬幅震盪，四大指數終場同步收紅，科技股賣壓略見緩和；台股則靠內資與中小型股撐盤，加權指數由黑翻紅、終場小漲 90.53 點。</p>
+
+    <div class="op bull">
+      <span class="t">🟢 利多觀點</span>
+      台股 12/8 早盤一度重挫 642 點，終場翻紅收漲 90.53 點、上市近 800 檔個股上漲，櫃買指數更大漲 1.42%，顯示下方承接買盤積極、內資與中小型股人氣回溫。美股四大指數同步收紅，科技板塊壓力暫獲緩解，有利亞股開盤氣氛。日本日經 225 站回 6 萬點、韓國 KOSPI 大漲 2.00%，亞洲風險偏好明顯回升。
+    </div>
+    <div class="op bear">
+      <span class="t">🔴 利空觀點</span>
+      三大法人 12/8 合計賣超 282.13 億元，其中外資賣超 249.46 億元、投信賣超 50.54 億元，外資連續賣超且期貨空單維持在 9.7 萬口高檔，籌碼面偏空。若聯準會意外升息 50 個基點，全球風險資產將面臨重新定價壓力。AI 供應鏈仍受監管與成本上升雜音干擾，台積電現股收黑、半導體類股走弱。
+    </div>
+    <div class="op neutral">
+      <span class="t">🟡 中性觀察</span>
+      台股 12/8 成交金額縮至 6,245.95 億元，量能未同步放大，反彈帶有明顯的存量博弈特徵；市場焦點集中在 12/9 聯準會決議與台積電 12/10 除息行情。台積電已連 23 季在除息當日完成填息，本次能否挑戰第 24 度當日填息，將是觀察市場信心的關鍵指標。
+    </div>
+
+    <h3>🎯 一句話定調</h3>
+    <p>「量縮翻紅、等待 FOMC」——盤面由內資與中小型股撐盤，政策決議落地前，指數易守難攻，建議控制部位、以分批布局取代追高。</p>
+  </div>
+</section>
+
+<!-- 2. 全球市況 -->
+<section class="panel">
+  <div class="card">
+    <h2>🌍 全球市場指標（12 月 8 日收盤）</h2>
+    <table>
+      <thead><tr><th>指數／商品</th><th class="num">收盤</th><th class="num">漲跌幅</th></tr></thead>
+      <tbody>
+        <tr><td>道瓊工業指數</td><td class="num">50,738.80</td><td class="num up">+0.63%</td></tr>
+        <tr><td>標普 500 指數</td><td class="num">7,257.08</td><td class="num up">+0.48%</td></tr>
+        <tr><td>納斯達克指數</td><td class="num">24,026.10</td><td class="num up">+0.84%</td></tr>
+        <tr><td>德國 DAX30</td><td class="num">25,758.99</td><td class="num down">-0.16%</td></tr>
+        <tr><td>法國 CAC40</td><td class="num">8,310.46</td><td class="num down">-0.43%</td></tr>
+        <tr><td>英國富時 100</td><td class="num">10,951.74</td><td class="num down">-0.23%</td></tr>
+        <tr><td>日經 225</td><td class="num">60,012.33</td><td class="num up">+0.65%</td></tr>
+        <tr><td>韓國 KOSPI</td><td class="num">5,328.41</td><td class="num up">+2.00%</td></tr>
+        <tr><td>恆生指數</td><td class="num">22,552.78</td><td class="num up">+0.90%</td></tr>
+        <tr><td>上證指數</td><td class="num">3,639.59</td><td class="num up">+1.08%</td></tr>
+        <tr><td>現貨黃金（美元／盎司）</td><td class="num">3,759.04</td><td class="num down">-0.59%</td></tr>
+        <tr><td>WTI 原油（美元／桶）</td><td class="num">81.59</td><td class="num down">-1.88%</td></tr>
+        <tr><td>布蘭特原油（美元／桶）</td><td class="num">89.55</td><td class="num down">-2.27%</td></tr>
+        <tr><td>美元指數</td><td class="num">104.73</td><td class="num down">-0.20%</td></tr>
+        <tr><td>美國 10 年期公債殖利率</td><td class="num">5.026%</td><td class="num up">+0.44%</td></tr>
+        <tr><td>倫敦銅（美元／噸）</td><td class="num">12,154</td><td class="num up">+0.80%</td></tr>
+      </tbody>
+    </table>
+
+    <h3>🇺🇸 美股：決議前夕寬幅震盪，終場收紅</h3>
+    <p>12/8 美股在聯準會議息會議前夕呈現反覆拉鋸格局，早盤受科技板塊修復預期帶動衝高，隨後多頭動能衰減、指數回落，全天交投偏向謹慎，資金主動控制風險敞口，等待政策決議落地。終場道瓊上漲 0.63%、標普上漲 0.48%、納斯達克上漲 0.84%，三大指數同步收紅。</p>
+
+    <h3>🇪🇺 歐股：主要指數普遍收黑</h3>
+    <p>德國 DAX30 小跌 0.16%、法國 CAC40 下跌 0.43%、英國富時 100 下跌 0.23%，歐洲斯托克 50 下跌 0.23%。市場對歐洲央行 2027 年底前的升息路徑預期降溫，交易員不再完全押注升息 50 個基點。</p>
+
+    <h3>🌏 亞股：風險偏好回升，韓股領漲</h3>
+    <p>韓國 KOSPI 大漲 2.00% 表現最強，日經 225 上漲 0.65% 並站回 6 萬點。陸股在科技股前夜調整後走出低開高走全面修復行情，上證上漲 1.08%、深成指上漲 1.59%、創業板指上漲 1.51%，全市場逾 5,200 檔個股上漲；港股恆生上漲 0.90%、恆生科技上漲 1.33%。</p>
+
+    <h3>🛢️ 大宗商品與匯市</h3>
+    <p>國際油價因荷爾蒙茲海峽附近緊張氛圍回升而一度小幅上揚，但整體「穩中有降」格局未變，WTI 終場下跌 1.88%、布蘭特下跌 2.27%。黃金在政策觀望與避險需求交錯下小跌 0.59%，但近七日仍累計上漲逾 4%。美元指數回落 0.20% 至 104.73，新台幣相對走強。</p>
+  </div>
+</section>
+
+<!-- 3. 台股焦點 -->
+<section class="panel">
+  <div class="card">
+    <h2>🏭 台股焦點（12 月 8 日收盤）</h2>
+    <table>
+      <thead><tr><th>項目</th><th class="num">數值</th><th class="num">漲跌</th></tr></thead>
+      <tbody>
+        <tr><td>加權指數</td><td class="num">38,976.81</td><td class="num up">+90.53（+0.23%）</td></tr>
+        <tr><td>櫃買指數</td><td class="num">304.39</td><td class="num up">+1.42%</td></tr>
+        <tr><td>盤中最高／最低</td><td class="num">39,253.95 / 38,243.98</td><td class="num flat">高低差 1,010 點</td></tr>
+        <tr><td>成交金額</td><td class="num">6,245.95 億元</td><td class="num down">量縮</td></tr>
+        <tr><td>台積電（2330）</td><td class="num">2,130 元</td><td class="num down">-0.47%</td></tr>
+        <tr><td>聯發科（2454）</td><td class="num">3,775 元</td><td class="num up">+1.34%</td></tr>
+      </tbody>
+    </table>
+
+    <h3>📊 盤面解析</h3>
+    <p>台股 12/8 走勢戲劇化：早盤一度重挫 642.30 點、下探 38,243.98 點，隨後在內資與中小型股帶動下逐步收復失土，終場翻紅上漲 90.53 點、收在 38,976.81 點，留下約 419 點的下影線，上市近 800 檔個股收紅，顯示低接買盤相當積極。櫃買指數更從盤中低點 291.67 點強彈至 304.39 點、大漲 1.42%，中小型股人氣明顯勝過權值股。</p>
+
+    <h3>🏭 產業強弱</h3>
+    <div class="grid2">
+      <div>
+        <h3>相對強勢</h3>
+        <ul class="clean">
+          <li>上櫃通訊、生技醫療族群走強，成為撐盤主力。</li>
+          <li>聯發科（2454）逆勢上漲 1.34%，IC 設計族群相對抗跌。</li>
+          <li>ETF 除息行情發酵，玉山嚴選非投債（00988B）12/8 發放配息。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>相對弱勢</h3>
+        <ul class="clean">
+          <li>上市半導體類股下跌 0.25%，台積電現股收黑 0.47%。</li>
+          <li>AI 供應鏈受監管雜音與成本上升壓力干擾。</li>
+          <li>外資賣壓集中於權值股，半導體龍頭承壓。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>💡 個股與產業焦點</h3>
+    <ul class="clean">
+      <li><b>台積電（2330）</b>：12/10 除息倒數，本季每股配發 7,000 元（每張）；公司今年獲利持續創新高，Q3 每股盈餘 29.43 元、年增 68.7%，法說會預告 Q4 毛利率目標 65% 至 67%。過去已連續 23 季在除息當日完成填息，本次挑戰第 24 度當日填息。</li>
+      <li><b>台積電美國布局</b>：於美國啟動第 5 座晶圓廠興建，為全球先進製程布局的延伸，是下週產業焦點。</li>
+      <li><b>台達電、廣達</b>：12/9 同日出招召開法說會，AI 供應鏈雙法說為今日盤面觀察重點。</li>
+      <li><b>營收創高模範生</b>：市場點名聯亞、彰源、穩懋等 11 月營收創高個股，成為量縮盤面上的資金避風港。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. 資金流向 -->
+<section class="panel">
+  <div class="card">
+    <h2>💰 資金流向與籌碼</h2>
+    <table>
+      <thead><tr><th>三大法人（上市，12/8）</th><th class="num">買賣超</th></tr></thead>
+      <tbody>
+        <tr><td>外資及陸資</td><td class="num down">賣超 249.46 億元</td></tr>
+        <tr><td>投信</td><td class="num down">賣超 50.54 億元</td></tr>
+        <tr><td>自營商</td><td class="num up">買超 18.16 億元</td></tr>
+        <tr><td><b>合計</b></td><td class="num down"><b>賣超 282.13 億元</b></td></tr>
+      </tbody>
+    </table>
+
+    <h3>📉 籌碼面解讀</h3>
+    <ul class="clean">
+      <li><b>外資連賣、期貨偏空</b>：外資 12/8 賣超 249.46 億元，且在台指期維持約 97,085 口空單、小幅增加 107 口，顯示外資對短線仍偏保守，等待聯準會決議方向。</li>
+      <li><b>投信同步減碼</b>：投信賣超 50.54 億元，內資機構在指數高檔選擇獲利了結、降低部位。</li>
+      <li><b>自營商逆勢小買</b>：自營商買超 18.16 億元，是三大法人中唯一站在買方的角色。</li>
+      <li><b>散戶指標</b>：小台指散戶多空比 -12.05%、微台指散戶多空比 32.2%，散戶情緒分歧，未見明顯單邊押注。</li>
+      <li><b>量能收縮</b>：成交金額縮至 6,245.95 億元，較前一日明顯萎縮，反映在重大事件前市場傾向降低交易頻率。</li>
+    </ul>
+
+    <h3>🌐 國際資金環境</h3>
+    <ul class="clean">
+      <li>美元指數回落 0.20% 至 104.73，新台幣相對走強，有助減緩外資撤出壓力。</li>
+      <li>美國 10 年期公債殖利率升至 5.026%，長天期利率居高不下，壓抑成長股評價。</li>
+      <li>中國 11 月外貿數據出爐，進出口雙雙高成長，AI 與能源產品為主要拉動力。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. 事件日曆 -->
+<section class="panel">
+  <div class="card">
+    <h2>📅 本週事件日曆</h2>
+
+    <div class="cal">
+      <div class="d">12/09（三）｜美國聯準會 FOMC 利率決議</div>
+      市場押注升息一碼（25bp）的機率約 99%，但芝加哥大學調查顯示逾四成經濟學家主張升息 50bp。會後聲明與主席記者會將主導全球風險資產方向。
+    </div>
+
+    <div class="cal">
+      <div class="d">12/09（三）｜台達電、廣達法說會</div>
+      AI 供應鏈雙法說同日登場，電源與伺服器代工龍頭的營運展望，為今日台股盤面焦點。
+    </div>
+
+    <div class="cal">
+      <div class="d">12/10（四）｜台積電除息</div>
+      每股配發 7,000 元（每張），挑戰連續第 24 度在除息當日完成填息，為觀察市場信心的關鍵指標。
+    </div>
+
+    <div class="cal">
+      <div class="d">下週｜台積電美國亞利桑那廠擴建活動</div>
+      台積電美國第 5 座晶圓廠啟動興建，全球先進製程布局再下一城。
+    </div>
+
+    <div class="cal">
+      <div class="d">持續關注｜國際政經</div>
+      荷爾蒙茲海峽油輪事件後續、法國左翼對政府不信任投票、俄羅斯抗議日本於北海道部署飛彈。
+    </div>
+
+    <h3>🎯 投資策略與操作清單</h3>
+    <div class="op neutral">
+      <span class="t">策略主軸：決議前守、決議後攻</span>
+      聯準會決議落地前，市場方向未明，建議以「控制部位、分批布局」為原則，避免在事件前追高殺低。
+    </div>
+    <ul class="clean">
+      <li><span class="pill n">觀察</span>聯準會決議結果與聲明措辭，若僅升息一碼且措辭偏鴿，可視為利空出盡訊號。</li>
+      <li><span class="pill b">偏多</span>台積電 12/10 除息行情，留意是否再度上演當日填息，若填息順利可提振半導體族群信心。</li>
+      <li><span class="pill b">偏多</span>11 月營收創高且法人買超的個股（如聯亞、彰源、穩懋等），在量縮盤面中相對具防禦性。</li>
+      <li><span class="pill s">警戒</span>外資持續賣超、期貨空單高掛，權值股短線仍有壓力，勿在反彈時重壓單一個股。</li>
+      <li><span class="pill n">配置</span>上櫃中小型股人氣回溫，可留意生技、通訊族群輪動機會，但需嚴設停損。</li>
+      <li><span class="pill n">避險</span>黃金近七日累計上漲逾 4%，在政策不確定性升高時具備避險配置價值。</li>
+    </ul>
+  </div>
+</section>
+
+<a class="back-link" href="../../index.html">← 回到歷史報告列表</a>
+<footer>本報告由 AI 自動彙整公開市場資訊，僅供參考，不構成投資建議。<br>資料時間：2026-12-09（台北時間）｜資料來源：公開財經資訊</footer>
+</div>
+
+<script>
+function showTab(i, btn){
+  document.querySelectorAll('section.panel').forEach(function(p,idx){
+    p.classList.toggle('active', idx===i);
+  });
+  document.querySelectorAll('nav.tabs button').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
