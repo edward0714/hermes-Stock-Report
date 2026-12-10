@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 每日財經晨報 — 2026年12月10日</title>
+<style>
+  :root{
+    --purple1:#667eea; --purple2:#764ba2;
+    --bull:#16a34a; --bear:#dc2626; --neutral:#d97706;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;
+    margin:0; padding:0; color:var(--ink);
+    background:linear-gradient(180deg,#f5f3ff 0%,#fafaff 320px,#ffffff 100%);
+    line-height:1.75;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px 60px;}
+  header{
+    background:linear-gradient(135deg,var(--purple1),var(--purple2));
+    color:#fff;padding:38px 24px 30px;text-align:center;
+    border-radius:0 0 24px 24px;box-shadow:0 8px 28px rgba(102,126,234,.28);
+  }
+  header h1{margin:0 0 8px;font-size:1.7rem;letter-spacing:.5px;}
+  header .date{font-size:1rem;opacity:.92;}
+  header .tag{display:inline-block;margin-top:12px;font-size:.82rem;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+    padding:4px 14px;border-radius:999px;}
+  nav.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 8px;}
+  nav.tabs button{
+    border:none;cursor:pointer;font-family:inherit;font-size:.92rem;font-weight:600;
+    padding:10px 18px;border-radius:999px;background:#fff;color:var(--purple2);
+    box-shadow:0 2px 10px rgba(118,75,162,.15);transition:.2s;
+  }
+  nav.tabs button:hover{transform:translateY(-2px);}
+  nav.tabs button.active{background:linear-gradient(135deg,var(--purple1),var(--purple2));color:#fff;}
+  section.panel{display:none;animation:fade .35s ease;}
+  section.panel.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:22px 24px;margin:16px 0;box-shadow:0 4px 18px rgba(31,41,55,.05);
+  }
+  .card h2{margin:0 0 6px;font-size:1.2rem;color:var(--purple2);}
+  .card h3{margin:18px 0 6px;font-size:1.02rem;color:#374151;}
+  .card p{margin:8px 0;}
+  .lead{font-size:1.02rem;color:#374151;}
+  .op{border-left:5px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0;background:#fafafa;}
+  .op.bull{border-color:var(--bull);background:#f0fdf4;}
+  .op.bear{border-color:var(--bear);background:#fef2f2;}
+  .op.neutral{border-color:var(--neutral);background:#fffbeb;}
+  .op .t{font-weight:700;margin-bottom:4px;display:block;}
+  .op.bull .t{color:var(--bull);} .op.bear .t{color:var(--bear);} .op.neutral .t{color:var(--neutral);}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94rem;}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);}
+  thead th{background:#f5f3ff;color:var(--purple2);font-weight:700;}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;}
+  .up{color:var(--bull);font-weight:700;} .down{color:var(--bear);font-weight:700;}
+  .flat{color:var(--muted);font-weight:700;}
+  ul.clean{margin:8px 0;padding-left:22px;} ul.clean li{margin:6px 0;}
+  .grid2{display:grid;grid-template-columns:1fr;gap:14px;}
+  @media(min-width:720px){.grid2{grid-template-columns:1fr 1fr;}}
+  .pill{display:inline-block;font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-right:6px;}
+  .pill.b{background:#dcfce7;color:#15803d;} .pill.s{background:#fee2e2;color:#b91c1c;}
+  .pill.n{background:#fef3c7;color:#b45309;}
+  .cal{border-left:4px solid var(--purple1);padding:6px 0 6px 16px;margin:14px 0;}
+  .cal .d{font-weight:700;color:var(--purple2);}
+  .back-link{
+    display:inline-block;margin:26px 0 0;padding:10px 20px;border-radius:999px;
+    background:linear-gradient(135deg,var(--purple1),var(--purple2));color:#fff;
+    text-decoration:none;font-weight:600;font-size:.9rem;
+  }
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:28px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>📊 每日財經晨報 Pro</h1>
+  <div class="date">2026 年 12 月 10 日（週四）｜台北時間</div>
+  <div class="tag">Fed 升息一碼落地 · 台積電除息日 · 博通財報消化</div>
+</header>
+
+<nav class="tabs">
+  <button class="active" onclick="showTab(0,this)">📈 市場觀點</button>
+  <button onclick="showTab(1,this)">🌍 全球市況</button>
+  <button onclick="showTab(2,this)">🏭 台股焦點</button>
+  <button onclick="showTab(3,this)">💰 資金流向</button>
+  <button onclick="showTab(4,this)">📅 事件日曆</button>
+</nav>
+
+<!-- 1. 市場觀點 -->
+<section class="panel active">
+  <div class="card">
+    <h2>📈 今日市場觀點</h2>
+    <p class="lead">美國聯準會於台北時間今（10）日凌晨公布 2026 年最後一次利率決議：如市場預期升息一碼（25 個基點），聯邦資金利率目標區間由 3.75%~4.00% 上調至 4.00%~4.25%，表決結果由 10 月的 10 票贊成、2 票反對，轉為 12 票一致通過。聲明刪除「等待更多資訊」的措辭，改為強調「今天的政策行動將有助通膨及時回到 2% 目標」，並公布點陣圖預示 2027 年至少再升息兩次。主席華許（Kevin Warsh）在記者會上重申：「委員會將實現物價穩定，這是我們決心的宣示。」</p>
+    <p>市場反應相當克制——升息落地、鷹派點陣圖也落地，但美股僅小幅波動後收斂跌幅。台股 12/9 在決議前夕先行觀望，加權指數收 38,633.29 點、下跌 343.52 點（-0.88%），成交金額萎縮至約 5,640 億元，權值股與高價 IC 設計族群同步走弱。</p>
+
+    <div class="op bull">
+      <span class="t">🟢 利多觀點</span>
+      晶片股明顯回神。AI 交易出現趨穩跡象，iShares 半導體 ETF 單日勁揚逾 3%，輝達（Nvidia）上漲 2%，投資人正等待輝達遞交季報（10-Q）。政策不確定性正式解除，符合預期的升息結果使「利空出盡」的條件成形。台積電今日（12/10）除息，過去已連續 23 季在除息當日完成填息，若第 24 度達陣，將為半導體族群注入信心。
+    </div>
+    <div class="op bear">
+      <span class="t">🔴 利空觀點</span>
+      點陣圖偏鷹是本次決議最關鍵的訊號——2027 年至少再緊縮兩次，意味長天期利率上行壓力未除，對高評價成長股不利。台股籌碼面同步偏空：外資 12/9 大舉賣超 357.31 億元、三大法人合計賣超 353.37 億元；聯發科重挫 170 元（-4.50%）、台達電下跌 3.26%，AI 供應鏈與權值股同步承壓，指數以量縮下跌作收。
+    </div>
+    <div class="op neutral">
+      <span class="t">🟡 中性觀察</span>
+      台積電 12/9 收 2,120 元、小跌 10 元，今日除息後參考價約 2,113 元，填息節奏將是判斷市場信心最直接的溫度計。博通（Broadcom）已於 12/9 美股盤後公布季報，過去六個月股價因 AI 建設疑慮下跌約 21%，財報結果與管理層展望將直接影響今日台股 AI 鏈的開盤氣氛。
+    </div>
+
+    <h3>🎯 一句話定調</h3>
+    <p>「鷹派落地、晶片回神」——不確定性解除但緊縮未止，今日盤面由台積電除息行情與博通財報後的 AI 鏈反應定調；建議以權值股填息節奏為方向指標，量縮之際寧可分批、不宜追價。</p>
+  </div>
+</section>
+
+<!-- 2. 全球市況 -->
+<section class="panel">
+  <div class="card">
+    <h2>🌍 全球市場指標</h2>
+    <p style="font-size:.86rem;color:#6b7280;margin:0 0 10px;">美股與半導體為 12 月 9 日收盤；歐股、亞股與商品為 12 月 8 日收盤（12/9 歐亞收盤數據尚未完整揭露）。</p>
+    <table>
+      <thead><tr><th>指數／商品</th><th class="num">收盤</th><th class="num">漲跌幅</th></tr></thead>
+      <tbody>
+        <tr><td>道瓊工業指數</td><td class="num">50,735.17</td><td class="num flat">-3.63（-0.01%）</td></tr>
+        <tr><td>標普 500 指數</td><td class="num">7,258.07</td><td class="num up">+0.99（+0.01%）</td></tr>
+        <tr><td>納斯達克指數</td><td class="num">24,063.38</td><td class="num up">+37.28（+0.15%）</td></tr>
+        <tr><td>iShares 半導體 ETF</td><td class="num">—</td><td class="num up">上漲逾 3%</td></tr>
+        <tr><td>輝達（NVDA）</td><td class="num">—</td><td class="num up">+2.00%</td></tr>
+        <tr><td>德國 DAX30</td><td class="num">25,758.99</td><td class="num down">-0.16%</td></tr>
+        <tr><td>法國 CAC40</td><td class="num">8,310.46</td><td class="num down">-0.43%</td></tr>
+        <tr><td>英國富時 100</td><td class="num">10,951.74</td><td class="num down">-0.23%</td></tr>
+        <tr><td>日經 225</td><td class="num">60,012.33</td><td class="num up">+0.65%</td></tr>
+        <tr><td>韓國 KOSPI</td><td class="num">5,328.41</td><td class="num up">+2.00%</td></tr>
+        <tr><td>恆生指數</td><td class="num">22,552.78</td><td class="num up">+0.90%</td></tr>
+        <tr><td>現貨黃金（美元／盎司）</td><td class="num">3,759.04</td><td class="num down">-0.59%</td></tr>
+        <tr><td>WTI 原油（美元／桶）</td><td class="num">81.59</td><td class="num down">-1.88%</td></tr>
+        <tr><td>美元指數</td><td class="num">104.73</td><td class="num down">-0.20%</td></tr>
+        <tr><td>美國 10 年期公債殖利率</td><td class="num">5.026%</td><td class="num up">+0.44%</td></tr>
+      </tbody>
+    </table>
+
+    <h3>🇺🇸 美股：升息落地，指數幾乎持平、晶片股強彈</h3>
+    <p>投資人消化升息一碼的決定與主席華許的記者會談話，美股 12/9 跌幅收斂。道瓊工業指數幾乎持平、微幅收低 3.63 點至 50,735.17 點；標普 500 指數小漲 0.99 點至 7,258.07 點；那斯達克綜合指數先跌後漲，上漲 37.28 點至 24,063.38 點。以科技股為主的指數相對強勢，反映資金並未因鷹派點陣圖而全面撤出，而是選擇在半導體族群重新布局。</p>
+
+    <h3>🇪🇺 歐股：決議前夕普遍收低</h3>
+    <p>德國 DAX30 小跌 0.16%、法國 CAC40 下跌 0.43%、英國富時 100 下跌 0.23%，歐洲斯托克 50 亦收黑。市場對歐洲央行 2027 年底前的升息路徑預期降溫，交易員不再完全押注升息 50 個基點。</p>
+
+    <h3>🌏 亞股：風險偏好回升，韓股領漲</h3>
+    <p>韓國 KOSPI 大漲 2.00% 表現最強，日經 225 上漲 0.65% 並站回 6 萬點；上證指數上漲 1.08%、深成指上漲 1.59%，港股恆生上漲 0.90%。台股則因決議前夕觀望，加權指數逆勢下跌 0.88%，在亞股中相對落後。</p>
+
+    <h3>🛢️ 大宗商品與匯市</h3>
+    <p>WTI 原油下跌 1.88% 至每桶 81.59 美元、布蘭特下跌 2.27%，供給面緊張氛圍降溫；黃金小跌 0.59% 至每盎司 3,759.04 美元，近七日仍累計上漲逾 4%，避險配置價值不減。美元指數回落 0.20% 至 104.73，美國 10 年期公債殖利率升至 5.026%，長天期利率居高不下仍是成長股評價的主要壓力來源。</p>
+  </div>
+</section>
+
+<!-- 3. 台股焦點 -->
+<section class="panel">
+  <div class="card">
+    <h2>🏭 台股焦點（12 月 9 日收盤）</h2>
+    <table>
+      <thead><tr><th>項目</th><th class="num">數值</th><th class="num">漲跌</th></tr></thead>
+      <tbody>
+        <tr><td>加權指數</td><td class="num">38,633.29</td><td class="num down">-343.52（-0.88%）</td></tr>
+        <tr><td>櫃買指數</td><td class="num">302.13</td><td class="num down">-2.26（-0.74%）</td></tr>
+        <tr><td>成交金額（集中市場）</td><td class="num">約 5,640 億元</td><td class="num down">量縮</td></tr>
+        <tr><td>台積電（2330）</td><td class="num">2,120 元</td><td class="num down">-10（-0.47%）</td></tr>
+        <tr><td>聯發科（2454）</td><td class="num">3,605 元</td><td class="num down">-170（-4.50%）</td></tr>
+        <tr><td>台達電（2308）</td><td class="num">1,040 元</td><td class="num down">-35（-3.26%）</td></tr>
+        <tr><td>鴻海（2317）</td><td class="num">215.50 元</td><td class="num down">-1.50（-0.69%）</td></tr>
+        <tr><td>瑞昱（2379）</td><td class="num">711 元</td><td class="num down">-13（-1.80%）</td></tr>
+      </tbody>
+    </table>
+
+    <h3>📊 盤面解析</h3>
+    <p>台股 12/9 在 Fed 決議前夕選擇先行降溫：加權指數開高走低、終場下跌 343.52 點收在 38,633.29 點，跌幅 0.88%；櫃買指數同步下跌 0.74% 至 302.13 點，中小型股與權值股罕見同步走弱。成交金額萎縮至約 5,640 億元，較前一交易日明顯下滑，反映重大事件前市場降低交易頻率的典型行為。</p>
+    <p>結構上以高價 IC 設計與 AI 電源族群殺盤最重：聯發科重挫 170 元、跌幅 4.50% 為權值股中最弱，台達電下跌 3.26%，瑞昱下跌 1.80%；台積電相對抗跌、僅小跌 0.47%，顯示資金並未全面撤離半導體龍頭，賣壓集中於評價偏高、漲多的衛星持股。</p>
+
+    <h3>🏭 產業強弱</h3>
+    <div class="grid2">
+      <div>
+        <h3>相對抗跌</h3>
+        <ul class="clean">
+          <li>台積電現股小跌 0.47%，除息前賣壓有限，龍頭地位穩固。</li>
+          <li>鴻海僅跌 0.69%，AI 伺服器代工族群相對有撐。</li>
+          <li>高股息與防禦型 ETF 在量縮盤面中成為資金暫泊區。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>相對弱勢</h3>
+        <ul class="clean">
+          <li>IC 設計族群殺盤明顯，聯發科 -4.50%、瑞昱 -1.80%。</li>
+          <li>AI 電源供應鏈漲多回檔，台達電 -3.26%。</li>
+          <li>集中市場量縮至約 5,640 億元，追價意願不足。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>💡 個股與產業焦點</h3>
+    <ul class="clean">
+      <li><b>台積電（2330）今日除息</b>：每股配發 7 元（每張 7,000 元），除息後參考價約 2,113 元。過去已連續 23 季在除息當日完成填息，本次挑戰第 24 度當日填息。</li>
+      <li><b>博通（Broadcom）財報</b>：12/9 美股盤後公布，過去六個月股價因 AI 建設疑慮下跌約 21%，其 AI 訂單能見度將直接影響台股 AI 鏈今日走勢。</li>
+      <li><b>輝達 10-Q</b>：投資人等待季報遞交，12/9 股價已先行上漲 2%，為半導體族群的情緒領先指標。</li>
+      <li><b>台積電美國布局</b>：美國第 5 座晶圓廠啟動興建，全球先進製程布局延伸，為下週產業觀察重點。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. 資金流向 -->
+<section class="panel">
+  <div class="card">
+    <h2>💰 資金流向與籌碼</h2>
+    <table>
+      <thead><tr><th>三大法人（上市，12/9）</th><th class="num">買賣超</th></tr></thead>
+      <tbody>
+        <tr><td>外資及陸資</td><td class="num down">賣超 357.31 億元</td></tr>
+        <tr><td>投信</td><td class="num up">買超 21.49 億元</td></tr>
+        <tr><td>自營商</td><td class="num down">賣超 17.56 億元</td></tr>
+        <tr><td><b>合計</b></td><td class="num down"><b>賣超 353.37 億元</b></td></tr>
+      </tbody>
+    </table>
+
+    <h3>📉 籌碼面解讀</h3>
+    <ul class="clean">
+      <li><b>外資賣壓擴大</b>：外資 12/9 賣超 357.31 億元，較 12/8 的 249.46 億元明顯放大，在決議前選擇降低風險敞口，賣壓集中於高價 IC 設計與 AI 電源族群。</li>
+      <li><b>投信逆勢承接</b>：投信買超 21.49 億元，是三大法人中唯一站在買方者，內資機構在指數回檔時逢低布局。</li>
+      <li><b>自營商偏空操作</b>：自行買賣與避險部位合計賣超 17.56 億元，顯示短線交易部位偏向降低曝險。</li>
+      <li><b>量能收縮</b>：集中市場成交金額降至約 5,640 億元，在重大事件前市場傾向降低交易頻率，賣壓未伴隨恐慌性放量。</li>
+    </ul>
+
+    <h3>🌐 國際資金環境</h3>
+    <ul class="clean">
+      <li>聯準會升息一碼至 4.00%~4.25%，12 票一致通過，政策不確定性解除，但點陣圖預示 2027 年至少再升息兩次。</li>
+      <li>美元指數回落 0.20% 至 104.73，新台幣相對走強，有助減緩外資匯出壓力。</li>
+      <li>美國 10 年期公債殖利率升至 5.026%，長天期利率居高不下，持續壓抑高評價成長股。</li>
+      <li>晶片股資金回流：iShares 半導體 ETF 上漲逾 3%，顯示國際資金正由「全面避險」轉向「AI 鏈選股」。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. 事件日曆 -->
+<section class="panel">
+  <div class="card">
+    <h2>📅 本週事件日曆</h2>
+
+    <div class="cal">
+      <div class="d">12/10（四）｜台積電除息</div>
+      每股配發 7 元（每張 7,000 元），除息參考價約 2,113 元。挑戰連續第 24 度在除息當日完成填息，為觀察市場信心最直接的指標。
+    </div>
+
+    <div class="cal">
+      <div class="d">12/10（四）｜博通財報消化</div>
+      博通於 12/9 美股盤後公布季報，AI 建設疑慮下股價六個月來下跌約 21%，財報與展望將主導今日台股 AI 供應鏈氣氛。
+    </div>
+
+    <div class="cal">
+      <div class="d">12/10（四）｜輝達遞交季報（10-Q）</div>
+      投資人等待正式財報文件，12/9 股價已上漲 2%，為半導體族群情緒的領先指標。
+    </div>
+
+    <div class="cal">
+      <div class="d">下週｜台積電美國亞利桑那廠擴建活動</div>
+      台積電美國第 5 座晶圓廠啟動興建，全球先進製程布局再下一城。
+    </div>
+
+    <div class="cal">
+      <div class="d">持續關注｜國際政經</div>
+      荷爾蒙茲海峽油輪事件後續、法國左翼對政府不信任投票、俄羅斯抗議日本於北海道部署飛彈、2027 年升息路徑的官員談話。
+    </div>
+
+    <h3>🎯 投資策略與操作清單</h3>
+    <div class="op neutral">
+      <span class="t">策略主軸：決議後選股、量縮中分批</span>
+      不確定性已解除，但鷹派點陣圖限制指數上檔空間。操作上由「事件前防守」轉為「事件後選股」，以晶片股與除息權值股為核心，嚴控單一持股比重。
+    </div>
+    <ul class="clean">
+      <li><span class="pill b">偏多</span>台積電今日除息，留意是否再度上演當日填息；若填息順利，可視為半導體族群轉強的確認訊號。</li>
+      <li><span class="pill b">偏多</span>美股晶片股單日勁揚逾 3%、輝達上漲 2%，AI 交易趨穩，台股 AI 鏈今日開盤有機會同步回神。</li>
+      <li><span class="pill n">觀察</span>博通財報與展望結果，為 AI 供應鏈短線方向的關鍵變數，財報公布前不宜重壓單一 AI 概念股。</li>
+      <li><span class="pill s">警戒</span>外資單日大賣 357.31 億元、連日賣超，權值股反彈仍須提防賣壓再現。</li>
+      <li><span class="pill s">警戒</span>點陣圖顯示 2027 年至少再升息兩次，10 年期殖利率 5.026% 居高，高評價成長股評價仍有下修風險。</li>
+      <li><span class="pill n">配置</span>量縮至約 5,640 億元之際以分批布局取代追價；黃金近七日漲逾 4%，可作為政策緊縮期的避險配置。</li>
+    </ul>
+  </div>
+</section>
+
+<a class="back-link" href="../../index.html">← 回到歷史報告列表</a>
+<footer>本報告由 AI 自動彙整公開市場資訊，僅供參考，不構成投資建議。<br>資料時間：2026-12-10（台北時間）｜資料來源：公開財經資訊、臺灣證券交易所</footer>
+</div>
+
+<script>
+function showTab(i, btn){
+  document.querySelectorAll('section.panel').forEach(function(p,idx){
+    p.classList.toggle('active', idx===i);
+  });
+  document.querySelectorAll('nav.tabs button').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
