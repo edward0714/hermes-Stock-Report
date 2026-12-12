@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 每日財經晨報 — 2026年12月12日</title>
+<style>
+  :root{
+    --purple1:#667eea; --purple2:#764ba2;
+    --bull:#16a34a; --bear:#dc2626; --neutral:#d97706;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;
+    margin:0; padding:0; color:var(--ink);
+    background:linear-gradient(180deg,#f5f3ff 0%,#fafaff 320px,#ffffff 100%);
+    line-height:1.75;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px 60px;}
+  header{
+    background:linear-gradient(135deg,var(--purple1),var(--purple2));
+    color:#fff;padding:38px 24px 30px;text-align:center;
+    border-radius:0 0 24px 24px;box-shadow:0 8px 28px rgba(102,126,234,.28);
+  }
+  header h1{margin:0 0 8px;font-size:1.7rem;letter-spacing:.5px;}
+  header .date{font-size:1rem;opacity:.92;}
+  header .tag{display:inline-block;margin-top:12px;font-size:.82rem;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+    padding:4px 14px;border-radius:999px;}
+  nav.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 8px;}
+  nav.tabs button{
+    border:none;cursor:pointer;font-family:inherit;font-size:.92rem;font-weight:600;
+    padding:10px 18px;border-radius:999px;background:#fff;color:var(--purple2);
+    box-shadow:0 2px 10px rgba(118,75,162,.15);transition:.2s;
+  }
+  nav.tabs button:hover{transform:translateY(-2px);}
+  nav.tabs button.active{background:linear-gradient(135deg,var(--purple1),var(--purple2));color:#fff;}
+  section.panel{display:none;animation:fade .35s ease;}
+  section.panel.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:22px 24px;margin:16px 0;box-shadow:0 4px 18px rgba(31,41,55,.05);
+  }
+  .card h2{margin:0 0 6px;font-size:1.2rem;color:var(--purple2);}
+  .card h3{margin:18px 0 6px;font-size:1.02rem;color:#374151;}
+  .card p{margin:8px 0;}
+  .lead{font-size:1.02rem;color:#374151;}
+  .op{border-left:5px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0;background:#fafafa;}
+  .op.bull{border-color:var(--bull);background:#f0fdf4;}
+  .op.bear{border-color:var(--bear);background:#fef2f2;}
+  .op.neutral{border-color:var(--neutral);background:#fffbeb;}
+  .op .t{font-weight:700;margin-bottom:4px;display:block;}
+  .op.bull .t{color:var(--bull);} .op.bear .t{color:var(--bear);} .op.neutral .t{color:var(--neutral);}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94rem;}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);}
+  thead th{background:#f5f3ff;color:var(--purple2);font-weight:700;}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;}
+  .up{color:var(--bull);font-weight:700;} .down{color:var(--bear);font-weight:700;}
+  .flat{color:var(--muted);font-weight:700;}
+  ul.clean{margin:8px 0;padding-left:22px;} ul.clean li{margin:6px 0;}
+  .grid2{display:grid;grid-template-columns:1fr;gap:14px;}
+  @media(min-width:720px){.grid2{grid-template-columns:1fr 1fr;}}
+  .pill{display:inline-block;font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-right:6px;}
+  .pill.b{background:#dcfce7;color:#15803d;} .pill.s{background:#fee2e2;color:#b91c1c;}
+  .pill.n{background:#fef3c7;color:#b45309;}
+  .cal{border-left:4px solid var(--purple1);padding:6px 0 6px 16px;margin:14px 0;}
+  .cal .d{font-weight:700;color:var(--purple2);}
+  .note{font-size:.85rem;color:var(--muted);}
+  .back-link{
+    display:inline-block;margin:26px 0 0;padding:10px 20px;border-radius:999px;
+    background:linear-gradient(135deg,var(--purple1),var(--purple2));color:#fff;
+    text-decoration:none;font-weight:600;font-size:.9rem;
+  }
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:28px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>📊 每日財經晨報 Pro</h1>
+  <div class="date">2026 年 12 月 12 日（週六）｜台北時間</div>
+  <div class="tag">台股單日崩跌 2,065 點 · 史上第六大跌點 · 美股回穩、費半反彈 4.24%</div>
+</header>
+
+<nav class="tabs">
+  <button class="active" onclick="showTab(0,this)">📈 市場觀點</button>
+  <button onclick="showTab(1,this)">🌍 全球市況</button>
+  <button onclick="showTab(2,this)">🏭 台股焦點</button>
+  <button onclick="showTab(3,this)">💰 資金流向</button>
+  <button onclick="showTab(4,this)">📅 事件日曆</button>
+</nav>
+
+<!-- 1. 市場觀點 -->
+<section class="panel active">
+  <div class="card">
+    <h2>📈 今日市場觀點</h2>
+    <p class="lead">昨（11）日台股寫下罕見的崩跌紀錄。加權指數終場下跌 2,065.73 點、跌幅 5.31%，收在 36,814.39 點，創下台股史上第六大收盤跌點，成交金額 5,761.73 億元，集中市場多達 137 檔個股跌停。這根長黑是對美股 12/10 全面重挫的直接補跌：道瓊工業指數狂瀉 1,586.58 點（-3.13%）收 49,148.59 點、標普 500 下跌 211.50 點（-2.91%）收 7,046.57 點、那斯達克重挫 729.04 點（-3.03%）收 23,334.34 點，費城半導體指數更大跌 4.69%。市場對聯準會 12/10 升息一碼、且點陣圖指向 2027 年仍將續升的解讀，已由「利空出盡」轉為「評價必須下修」。</p>
+    <p>值得注意的是，<strong>美股在 12/11（五）已率先回穩</strong>：道瓊僅小跌 0.31% 收 48,993.88 點，那斯達克反彈 1.09% 收 23,587.96 點，標普 500 上漲 0.28% 收 7,066.17 點，費城半導體指數逆勢大漲 4.24%，美光大漲逾 6%。也就是說，台股昨日這根長黑，某種程度上是「落後補跌」，而外部的殺盤力道在周五已經明顯收斂。台股下週一（12/14）開盤，關鍵不在跌不跌，而在「補跌完之後能不能止穩」。</p>
+
+    <div class="op bull">
+      <span class="t">🟢 利多觀點</span>
+      美股四大指數周五已率先止穩，費半反彈 4.24%、美光漲逾 6%，AI 與記憶體族群的賣壓在美股端開始收斂，代表這一波殺盤的源頭已經鈍化。台股昨日單日跌幅 5.31%、跌停家數達 137 檔，屬於典型的「情緒一次性宣洩」，籌碼經過單日大幅換手後，短線技術面的乖離也已拉到極端值，具備跌深反彈的條件。另外，加權指數終場仍守住 36,000 點整數關卡之上，並未跌破前波低點區，結構尚未破壞。
+    </div>
+    <div class="op bear">
+      <span class="t">🔴 利空觀點</span>
+      三大法人昨日合計賣超 707.9 億元，其中外資單日賣超 501.88 億元（買進 1,845.01 億元、賣出 2,346.89 億元），賣壓集中在權值股與 ETF：外資賣超元大台灣50（0050）逾 11 萬張居冠，同步賣超台積電 1 萬 1,862 張、提款金額估逾 237 億元。權值股全面失守，台積電下跌 100 元（-4.74%）收 2,010 元、單一個股即拖累指數約 760 點；聯發科重挫 310 元（-8.17%）收 3,485 元，台達電下跌 8.61%、日月光投控下跌 8.58%，鴻海收 206 元（-3.29%）。外資連續大額提款加上費半自一年高點大幅下修，AI 硬體供應鏈的評價修正尚未確認結束；若下週外資賣壓不止，2,000 元整數關卡與 36,000 點大關仍可能同時面臨測試。
+    </div>
+    <div class="op neutral">
+      <span class="t">🟡 中性觀察</span>
+      台積電除息 7 元後的走勢是這波信心變化的核心。12/10 除息日以 2,160 元開出、開盤即完成填息，但終場翻黑收在全日最低的 2,110 元；昨日再殺 100 元收 2,010 元，直接陷入 2,000 元保衛戰。下週觀察三個訊號：一是台積電能否守住 2,000 元，二是集中市場成交金額是否在止跌日放大至 6,000 億元以上（量縮下跌代表賣壓未消化、量增止跌才是有效落底），三是外資賣超金額是否由 500 億元級縮回 100 億元以下。台股週六、週日休市，週一開盤前請以美股週五收盤與台指期夜盤方向為主要依據。
+    </div>
+
+    <h3>🎯 一句話定調</h3>
+    <p>「殺盤源頭已鈍化，但籌碼傷口還在流血」——美股周五已回穩、台股周一以跌深反彈開出的機率高，但反彈的品質要看量能與外資賣超是否同步收斂；跌破關鍵價位不接刀，權值股等量縮止穩、AI 衛星股等費半確認翻多再談布局。</p>
+  </div>
+</section>
+
+<!-- 2. 全球市況 -->
+<section class="panel">
+  <div class="card">
+    <h2>🌍 全球市場指標</h2>
+    <p class="note">美股為 12 月 11 日（五）收盤；亞股、匯率、商品為 12 月 11 日台北時間收盤或當日報價參考值。</p>
+    <table>
+      <thead><tr><th>指數／商品</th><th class="num">收盤</th><th class="num">漲跌幅</th></tr></thead>
+      <tbody>
+        <tr><td>道瓊工業指數</td><td class="num">48,993.88</td><td class="num down">-0.31%（12/11）</td></tr>
+        <tr><td>標普 500 指數</td><td class="num">7,066.17</td><td class="num up">+0.28%（12/11）</td></tr>
+        <tr><td>納斯達克指數</td><td class="num">23,587.96</td><td class="num up">+1.09%（12/11）</td></tr>
+        <tr><td>費城半導體指數</td><td class="num">—</td><td class="num up">+4.24%（12/11）</td></tr>
+        <tr><td>美光（MU）</td><td class="num">—</td><td class="num up">+6% 以上（12/11）</td></tr>
+        <tr><td>道瓊工業指數（12/10）</td><td class="num">49,148.59</td><td class="num down">-1,586.58（-3.13%）</td></tr>
+        <tr><td>標普 500（12/10）</td><td class="num">7,046.57</td><td class="num down">-211.50（-2.91%）</td></tr>
+        <tr><td>納斯達克（12/10）</td><td class="num">23,334.34</td><td class="num down">-729.04（-3.03%）</td></tr>
+        <tr><td>輝達（NVDA，12/10）</td><td class="num">—</td><td class="num down">-5.46%</td></tr>
+        <tr><td>台積電 ADR（TSM，12/10）</td><td class="num">—</td><td class="num down">-5.03%</td></tr>
+        <tr><td>美元指數</td><td class="num">105.68</td><td class="num up">+1.05%（一年半新高）</td></tr>
+        <tr><td>WTI 原油（美元／桶）</td><td class="num">81.36</td><td class="num down">-1.18%</td></tr>
+        <tr><td>布蘭特原油（美元／桶）</td><td class="num">89.58</td><td class="num down">-0.55%（12/11 續探近四個月低）</td></tr>
+        <tr><td>現貨黃金（美元／盎司）</td><td class="num">約 3,737</td><td class="num up">+1.47%</td></tr>
+        <tr><td>新台幣兌美元</td><td class="num">33.096</td><td class="num down">貶 8.8 分（12/11 收盤）</td></tr>
+      </tbody>
+    </table>
+
+    <h3>🇺🇸 美股：周四崩跌、周五回穩，週線仍收黑</h3>
+    <p>美股 12/10（四）四大指數全面重挫，是 12 月以來最劇烈的單日跌幅：道瓊跌 3.13%、標普 500 與那斯達克跌幅均逾 2.9%，費半重挫 4.69%，輝達下跌 5.46%、美光下跌 3.97%，台積電 ADR 下跌 5.03%、日月光投控 ADR 下跌 5.34%、聯電 ADR 下跌 4.18%。記憶體與儲存族群同步走弱，閃迪下跌 8.55%，AI 雲端業者 CoreWeave、Nebius 也同步重挫。觸發因素是基本符合預期的通膨數據並未緩解市場對聯準會進一步提高利率的擔憂，美元指數短線急挫後持續拉升，最終收漲 1.05% 報 105.68，創一年半以來新高。</p>
+    <p>12/11（五）盤勢出現明顯分歧：科技與半導體領軍反彈，那斯達克上漲 1.09% 收 23,587.96 點、標普 500 上漲 0.28% 收 7,066.17 點，費半指數大漲 4.24%、美光漲逾 6%；但金融股拖累道瓊，終場仍小跌 0.31% 收 48,993.88 點。就週線角度，道瓊與標普 500 週跌逾 3%，那斯達克週跌逾 2%、終止連兩週上漲，本週整體仍是收黑的修正週。</p>
+
+    <h3>🇪🇺 歐洲與商品市場</h3>
+    <p>國際油價周五大幅下跌，布蘭特原油跌至近四個月新低水準，市場預期燃油成本回落，帶動美國航空股走高——西南航空、聯合大陸航空均漲逾 6%，美國航空漲 5.58%，達美航空漲 4.43%。WTI 原油前一日收跌 1.18% 報 81.36 美元／桶。黃金在美元偏強與避險買盤交錯下，報價約 3,737 美元／盎司、單日漲約 1.47%，顯示市場在利率不確定性升高時，仍願意配置部分避險部位。</p>
+  </div>
+</section>
+
+<!-- 3. 台股焦點 -->
+<section class="panel">
+  <div class="card">
+    <h2>🏭 台股盤勢與產業焦點</h2>
+    <table>
+      <thead><tr><th>項目</th><th class="num">數值</th></tr></thead>
+      <tbody>
+        <tr><td>加權指數收盤</td><td class="num down">36,814.39（-2,065.73、-5.31%）</td></tr>
+        <tr><td>成交金額</td><td class="num">5,761.73 億元</td></tr>
+        <tr><td>跌停家數</td><td class="num down">137 檔</td></tr>
+        <tr><td>歷史定位</td><td class="num">史上第六大收盤跌點</td></tr>
+        <tr><td>三大法人合計</td><td class="num down">賣超 707.9 億元</td></tr>
+        <tr><td>外資</td><td class="num down">賣超 501.88 億元</td></tr>
+      </tbody>
+    </table>
+
+    <h3>權值股：五大權值全面收黑</h3>
+    <ul class="clean">
+      <li><strong>台積電（2330）</strong>：下跌 100 元、跌幅 4.74%，收 2,010 元，單一個股拖累加權指數約 760 點，直接面臨 2,000 元整數關卡的保衛戰。</li>
+      <li><strong>聯發科（2454）</strong>：重挫 310 元、跌幅 8.17%，收 3,485 元，影響指數約 140.56 點。</li>
+      <li><strong>台達電（2308）</strong>：下跌 8.61%，為權值股中跌幅最重者之一。</li>
+      <li><strong>日月光投控（3711）</strong>：下跌 8.58%；其 ADR 前一日在美已下跌 5.34%。</li>
+      <li><strong>鴻海（2317）</strong>：收 206 元、下跌 3.29%。</li>
+    </ul>
+
+    <h3>產業結構分析</h3>
+    <p><strong>半導體與 AI 供應鏈</strong>是本波殺盤重心。費半自一年高點已下修約四成，台積電 ADR 與日月光 ADR 同步重挫，反映的是「AI 資本支出可持續性」與「AI 融資風險升溫」這兩個疑慮在海外市場被重新定價；台股昨日以台積電、聯發科、台達電、日月光四檔權值股為核心下殺，屬於評價修正的傳導，而非單一公司的基本面轉壞。</p>
+    <p><strong>記憶體與儲存族群</strong>在美股端跌幅更重（閃迪 -8.55%、美光 -3.97%、海力士 ADR -6.85%），但周五美光大漲逾 6% 已率先反彈，是下週台股記憶體族群（南亞科、華邦電、群聯等）觀察指標。</p>
+    <p><strong>防禦型標的</strong>方面，電信股因營運穩定、現金流量充沛、具股息支撐且波動相對低，在科技股賣壓沉重時成為資金暫泊處，中華電（2412）前一日獲外資買超約 2,700 張，可列為防禦性觀察名單。</p>
+    <p><strong>金融與傳產</strong>方面，金融股在美股 12/11 走弱、美元指數創一年半新高的環境下，短線缺乏明顯利多；但隨美股周五科技股回穩、油價跌至近四個月低點，航空、運輸與用油成本敏感的傳產族群，反而具備成本回落題材。</p>
+  </div>
+</section>
+
+<!-- 4. 資金流向 -->
+<section class="panel">
+  <div class="card">
+    <h2>💰 資金流向與籌碼</h2>
+    <div class="grid2">
+      <div>
+        <h3>三大法人動向（12/11）</h3>
+        <table>
+          <thead><tr><th>法人</th><th class="num">買賣超</th></tr></thead>
+          <tbody>
+            <tr><td>外資及陸資</td><td class="num down">-501.88 億元</td></tr>
+            <tr><td>三大法人合計</td><td class="num down">-707.9 億元</td></tr>
+          </tbody>
+        </table>
+        <p class="note">外資買進 1,845.01 億元、賣出 2,346.89 億元。賣壓高度集中於大型權值股與市值型 ETF。</p>
+      </div>
+      <div>
+        <h3>匯市：股匯雙殺</h3>
+        <table>
+          <thead><tr><th>幣別／指數</th><th class="num">數值</th></tr></thead>
+          <tbody>
+            <tr><td>新台幣兌美元（12/11）</td><td class="num down">33.096（貶 8.8 分）</td></tr>
+            <tr><td>新台幣兌美元（12/10）</td><td class="num">33.008</td></tr>
+            <tr><td>美元指數</td><td class="num up">105.68（一年半新高）</td></tr>
+          </tbody>
+        </table>
+        <p class="note">台股重挫伴隨新台幣走貶，外資賣股後資金匯出的壓力同步浮現，是「股匯雙殺」的典型組合。</p>
+      </div>
+    </div>
+
+    <h3>💵 外資賣超重點（成分股與 ETF）</h3>
+    <ul class="clean">
+      <li><strong>元大台灣50（0050）</strong>：外資賣超逾 11 萬張，居賣超排行首位。</li>
+      <li><strong>台積電（2330）</strong>：外資賣超 1 萬 1,862 張，以收盤價估算提款金額高達 237.24 億元。</li>
+      <li><strong>主動式市值型 ETF</strong>：亦為外資調節重心，顯示此波賣壓偏向「系統性降低台股曝險」，而非針對個別產業的選股調整。</li>
+      <li><strong>電子代工</strong>：仁寶（2324）遭外資賣超 1 萬 543 張，進入賣超前十大。</li>
+    </ul>
+
+    <h3>📊 資金流向觀察</h3>
+    <ul class="clean">
+      <li>外資賣超由前幾日的百億元級擴大至 500 億元級，是本次指數單日崩跌 2,065 點的直接推手。</li>
+      <li>成交量僅 5,761.73 億元、較前一日量能未明顯放大，屬「量縮暴跌」格局，代表承接買盤消極、賣壓並未被有效消化。</li>
+      <li>後續關鍵：外資賣超金額若由 500 億元級縮回 100 億元以下，且單日成交量放大至 6,000 億元以上並收紅，才算有效的落底訊號。</li>
+      <li>美元指數創一年半新高，新台幣同步走貶，短線不利外資持有台股意願，需留意資金外流壓力是否延續。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. 事件日曆 -->
+<section class="panel">
+  <div class="card">
+    <h2>📅 事件日曆與下週觀察</h2>
+
+    <div class="cal">
+      <div class="d">12/10（已發生）｜聯準會利率決議</div>
+      <p>聯準會升息一碼，點陣圖指向前瞻路徑仍偏緊縮，市場解讀為 2027 年仍有再升息空間，成為美股 12/10 全面重挫與台股 12/11 補跌的核心觸發因素。</p>
+    </div>
+    <div class="cal">
+      <div class="d">12/11（已發生）｜美國 11 月通膨數據</div>
+      <p>數據基本符合預期，但未能緩解市場對進一步升息的擔憂，美元指數收漲 1.05% 並創一年半新高。</p>
+    </div>
+    <div class="cal">
+      <div class="d">12/14（一）｜台股開盤：補跌後的第一個交易日</div>
+      <p>觀察重點依序為：台積電能否守住 2,000 元整數關卡、加權指數能否收復 37,000 點並止穩於 36,000 點之上、外資賣超金額是否收斂。</p>
+    </div>
+    <div class="cal">
+      <div class="d">12/16（三）｜12 月台指期結算日</div>
+      <p>12 月台指期第三個週三結算，結算前的正逆價差與外資未平倉部位變化，將放大短線指數波動，需留意結算週的洗價風險。</p>
+    </div>
+    <div class="cal">
+      <div class="d">12 月下旬｜美國 PCE 物價指數與 Fed 官員談話</div>
+      <p>在升息路徑重新成為市場主軸後，核心 PCE 數據與 Fed 官員的公開發言，將直接決定美債殖利率與美元指數方向，並牽動外資對台股的資金配置。</p>
+    </div>
+    <div class="cal">
+      <div class="d">12/25（五）｜聖誕假期休市</div>
+      <p>美股聖誕節休市，假期前後外資交易量能通常轉淡，台股在缺乏外資動能的情況下，成交量可能進一步萎縮，指數易受內資與消息面主導。</p>
+    </div>
+
+    <h3>✅ 下週操作清單</h3>
+    <table>
+      <thead><tr><th>優先序</th><th>觀察標的／指標</th><th>進出場邏輯</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>台積電（2330）2,000 元關卡</td><td>守住可視為大盤止穩前提；跌破且量增則指數恐再往下尋求支撐，不接刀。</td></tr>
+        <tr><td>2</td><td>集中市場成交金額</td><td>止跌日須放大至 6,000 億元以上；量縮下跌代表賣壓未消化，續抱現金。</td></tr>
+        <tr><td>3</td><td>外資賣超金額</td><td>由 500 億元級收斂至 100 億元以下，且買超權值股，才視為外資態度鬆動。</td></tr>
+        <tr><td>4</td><td>費城半導體指數</td><td>已反彈 4.24%，若能連二日收紅且美光、輝達同步走穩，AI 衛星股（記憶體、CoWoS、散熱）可分批試單。</td></tr>
+        <tr><td>5</td><td>電信與防禦型標的</td><td>科技股賣壓未歇前的資金暫泊處，適合降低組合波動，不追求資本利得。</td></tr>
+        <tr><td>6</td><td>新台幣匯率</td><td>若續貶至 33.2 以上，外資匯出壓力加大，宜同步降低持股比重。</td></tr>
+      </tbody>
+    </table>
+    <p class="note">本報告為公開資訊整理與市場觀察，不構成任何投資建議。投資人應自行判斷並承擔投資風險。</p>
+  </div>
+</section>
+
+<a class="back-link" href="../../index.html">← 回到歷史報告列表</a>
+
+<footer>
+  每日財經晨報 Pro ｜ 2026 年 12 月 12 日 ｜ 資料來源：公開市場資訊整理
+</footer>
+</div>
+
+<script>
+function showTab(i,btn){
+  var panels=document.querySelectorAll('section.panel');
+  var btns=document.querySelectorAll('nav.tabs button');
+  for(var k=0;k<panels.length;k++){panels[k].classList.remove('active');}
+  for(var k=0;k<btns.length;k++){btns[k].classList.remove('active');}
+  panels[i].classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
