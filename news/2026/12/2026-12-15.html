@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 財經晨報 Pro — 2026年12月15日</title>
+<style>
+:root{
+  --p1:#667eea; --p2:#764ba2;
+  --up:#d32f2f; --down:#2e7d32; --flat:#616161;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; padding:0;
+  font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',Helvetica,Arial,sans-serif;
+  background:#f5f6fb; color:#2b2b3c; line-height:1.7;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 60px;}
+header{
+  background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  color:#fff;padding:38px 20px 28px;text-align:center;
+  border-radius:0 0 22px 22px;box-shadow:0 6px 24px rgba(102,126,234,.25);
+}
+header h1{margin:0 0 8px;font-size:1.85rem;letter-spacing:1px;}
+header .sub{opacity:.92;font-size:.98rem;}
+header .date-badge{
+  display:inline-block;margin-top:14px;background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.35);border-radius:30px;
+  padding:6px 20px;font-size:.95rem;backdrop-filter:blur(4px);
+}
+.back-link{
+  display:inline-block;margin:18px 0 6px;color:#667eea;text-decoration:none;
+  font-weight:700;font-size:.92rem;
+}
+.back-link:hover{text-decoration:underline;}
+nav.tabs{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  margin:18px 0 24px;position:sticky;top:0;z-index:20;
+  background:rgba(245,246,251,.94);padding:10px 0;backdrop-filter:blur(6px);
+}
+nav.tabs button{
+  border:none;cursor:pointer;font-family:inherit;font-size:.95rem;font-weight:700;
+  padding:10px 18px;border-radius:30px;background:#fff;color:#5a5a7a;
+  box-shadow:0 2px 8px rgba(90,90,140,.12);transition:.2s;
+}
+nav.tabs button:hover{transform:translateY(-1px);}
+nav.tabs button.active{
+  background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;
+  box-shadow:0 4px 14px rgba(118,75,162,.35);
+}
+section.panel{display:none;animation:fade .25s ease;}
+section.panel.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.card{
+  background:#fff;border-radius:16px;padding:22px 24px;margin-bottom:20px;
+  box-shadow:0 3px 16px rgba(90,90,140,.10);
+}
+.card h2{
+  margin:0 0 16px;font-size:1.18rem;color:#4a3f7a;
+  border-left:5px solid #764ba2;padding-left:12px;
+}
+.card h3{margin:18px 0 8px;font-size:1.02rem;color:#5a4f8a;}
+.view-card{
+  border-left:6px solid #999;background:#fafaff;border-radius:12px;
+  padding:16px 18px;margin-bottom:14px;
+}
+.view-card.bull{border-left-color:var(--up);background:#fff7f7;}
+.view-card.bear{border-left-color:var(--down);background:#f5fbf6;}
+.view-card.neutral{border-left-color:#9c8fd0;background:#f9f7ff;}
+.tag{
+  display:inline-block;font-size:.78rem;font-weight:800;border-radius:6px;
+  padding:2px 10px;color:#fff;margin-bottom:8px;letter-spacing:.5px;
+}
+.tag.bull{background:var(--up);}
+.tag.bear{background:var(--down);}
+.tag.neutral{background:#9c8fd0;}
+.view-card .title{font-weight:800;font-size:1.03rem;color:#3a3356;margin:2px 0 6px;}
+.view-card p{margin:0;font-size:.94rem;color:#4d4d63;}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:6px;}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid #ececf5;}
+th:first-child,td:first-child{text-align:left;}
+thead th{
+  background:linear-gradient(135deg,#f0f0fb,#eae6f8);color:#4a3f7a;
+  font-weight:800;border-bottom:2px solid #ddd8f0;
+}
+tbody tr:hover{background:#fbfaff;}
+.up{color:var(--up);font-weight:700;}
+.down{color:var(--down);font-weight:700;}
+.flat{color:var(--flat);font-weight:700;}
+ul.clean{list-style:none;padding:0;margin:0;}
+ul.clean li{
+  padding:10px 0 10px 26px;position:relative;border-bottom:1px dashed #ececf5;
+  font-size:.94rem;
+}
+ul.clean li:last-child{border-bottom:none;}
+ul.clean li::before{
+  content:"▸";position:absolute;left:6px;color:#764ba2;font-weight:900;
+}
+.note{
+  font-size:.84rem;color:#7a7a95;background:#f6f6fc;border-radius:8px;
+  padding:10px 14px;margin-top:14px;
+}
+.strategy{
+  background:linear-gradient(135deg,#f7f5ff,#fdf7ff);border:1px dashed #c9bdf0;
+  border-radius:12px;padding:16px 18px;
+}
+footer{
+  text-align:center;color:#8a8aa5;font-size:.84rem;margin-top:30px;line-height:1.9;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>📊 財經晨報 Pro</h1>
+  <div class="sub">台股 × 美股 × 全球市場 每日重點掃描</div>
+  <div class="date-badge">2026 年 12 月 15 日（週二）</div>
+</header>
+
+<div class="wrap">
+  <a class="back-link" href="../../index.html">← 回到歷史報告列表</a>
+
+  <nav class="tabs">
+    <button class="active" onclick="showTab(0,this)">📈 市場觀點</button>
+    <button onclick="showTab(1,this)">🌍 全球市況</button>
+    <button onclick="showTab(2,this)">🏭 台股焦點</button>
+    <button onclick="showTab(3,this)">💰 資金流向</button>
+    <button onclick="showTab(4,this)">📅 事件日曆</button>
+  </nav>
+
+  <!-- ══ 分頁 1：市場觀點 ══ -->
+  <section class="panel active">
+    <div class="card">
+      <h2>今日核心觀點</h2>
+
+      <div class="view-card bear">
+        <span class="tag bear">利空</span>
+        <div class="title">費半單日再挫 3.07%，「AI 投資降溫」疑慮重回市場主軸</div>
+        <p>美股 12 月 14 日收低，晶片股是主要拖累，費城半導體指數收 8,886.08 點、下跌 3.07%，台積電 ADR 收 323.20 美元、下跌 2.35%。根據鉅亨報導，高盛因憂心 AI 投資降溫而下修美國成長預估，另有投行基於 AI 客戶籌資疑慮調降輝達評價。前一週急殺後的反彈，在「AI 資本支出能否持續轉化為獲利」這一題尚未釐清前，仍屬易受消息面反覆打擊的格局。</p>
+      </div>
+
+      <div class="view-card bull">
+        <span class="tag bull">利多</span>
+        <div class="title">外資終止連續 6 日賣超，12/14 上市買超 249.07 億元</div>
+        <p>台股 12 月 14 日加權指數收 37,028.17 點、上漲 213.78 點（+0.58%），外資在上市市場轉為買超 249.07 億元、上櫃亦買超 41.14 億元，三大法人合計買超 229.79 億元。買盤集中於台塑化（6505）、友達（2409），同時調節金融與 PCB 族群。外資回頭是這波止穩最關鍵的資金面訊號，但其延續性仍待驗證。</p>
+      </div>
+
+      <div class="view-card neutral">
+        <span class="tag neutral">中性</span>
+        <div class="title">台指期夜盤由高點拉回逾千點，短線方向未明</div>
+        <p>12 月 14 日夜盤開 37,300 點、最高 37,719 點、最低 36,593 點，終場收 36,630 點、下跌 474 點（−1.28%），單場高低震盪超過 1,100 點。日盤收紅、夜盤收黑的組合，代表現貨的法人買超與海外半導體賣壓方向相反，開盤後的量能與權值股承接力才是真正的多空分水嶺。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>台股收盤指標（12 月 14 日）</h2>
+      <table>
+        <thead><tr><th>指數</th><th>收盤點位</th><th>漲跌點</th><th>漲跌幅</th></tr></thead>
+        <tbody>
+          <tr><td>加權指數</td><td>37,028.17</td><td class="up">+213.78</td><td class="up">+0.58%</td></tr>
+          <tr><td>櫃買指數（OTC）</td><td>286.98</td><td class="down">—</td><td class="down">−1.28%</td></tr>
+        </tbody>
+      </table>
+      <div class="note">加權指數重回 37,000 點之上，但櫃買指數逆勢下跌 1.28%，呈現「權值股撐盤、中小型股續弱」的分歧結構；反彈的市場廣度不足，是後續追蹤重點。</div>
+    </div>
+
+    <div class="card">
+      <h2>美股收盤指標（12 月 14 日）</h2>
+      <table>
+        <thead><tr><th>指數</th><th>收盤點位</th><th>漲跌點</th><th>漲跌幅</th></tr></thead>
+        <tbody>
+          <tr><td>道瓊工業指數</td><td>48,499.55</td><td class="down">−494.33</td><td class="down">−1.01%</td></tr>
+          <tr><td>標普 500 指數</td><td>6,984.58</td><td class="down">−81.59</td><td class="down">−1.15%</td></tr>
+          <tr><td>那斯達克綜合指數</td><td>23,308.75</td><td class="down">−279.21</td><td class="down">−1.18%</td></tr>
+          <tr><td>費城半導體指數</td><td>8,886.08</td><td class="down">−281.75</td><td class="down">−3.07%</td></tr>
+          <tr><td>台積電 ADR</td><td>323.20 美元</td><td class="down">—</td><td class="down">−2.35%</td></tr>
+        </tbody>
+      </table>
+      <div class="note">四大指數同步收黑，且半導體跌幅（−3.07%）明顯大於大盤（−1.01% 至 −1.18%），顯示賣壓高度集中於 AI 與晶片供應鏈，而非全面性的風險趨避。</div>
+    </div>
+  </section>
+
+  <!-- ══ 分頁 2：全球市況 ══ -->
+  <section class="panel">
+    <div class="card">
+      <h2>亞洲主要股市</h2>
+      <table>
+        <thead><tr><th>市場</th><th>指數</th><th>漲跌點</th><th>漲跌幅</th></tr></thead>
+        <tbody>
+          <tr><td>日本 日經 225</td><td>58,683.56</td><td class="down">−1,118.95</td><td class="down">−1.87%</td></tr>
+        </tbody>
+      </table>
+      <div class="note">日經 225 為台灣時間 12 月 15 日上午盤前取得之報價，時點接近亞洲盤開盤，可能為前一交易日收盤或盤中即時價，僅供方向參考。本次未取得南韓 KOSPI、上證、深證與恆生指數之可靠同步報價，為避免提供失準數字，暫不列示。</div>
+    </div>
+
+    <div class="card">
+      <h2>美債、匯率與商品</h2>
+      <table>
+        <thead><tr><th>項目</th><th>最新價</th><th>漲跌幅／變動</th></tr></thead>
+        <tbody>
+          <tr><td>美國 10 年期公債殖利率</td><td>4.859%</td><td class="down">小幅回落</td></tr>
+          <tr><td>美元指數（DXY）</td><td>105.93</td><td class="up">走強</td></tr>
+          <tr><td>美元／日元</td><td>161.76</td><td class="flat">持平偏強</td></tr>
+          <tr><td>美元／新台幣</td><td>33.061</td><td class="up">+0.024 元</td></tr>
+          <tr><td>WTI 原油（每桶）</td><td>77.50 美元</td><td class="up">+0.39%</td></tr>
+          <tr><td>黃金期貨（每盎司）</td><td>3,682.70 美元</td><td class="down">−1.63%</td></tr>
+        </tbody>
+      </table>
+      <div class="note">台北匯市 12 月 14 日新台幣收升 5.6 分至 33.04 元，市場靜待本週各國央行決策；黃金在 3,680 美元附近走弱，避險買盤短線退潮；原油小幅收紅，通膨預期的邊際壓力暫時緩解。</div>
+    </div>
+
+    <div class="card">
+      <h2>全球市場三大觀察</h2>
+      <ul class="clean">
+        <li><strong>殖利率下滑卻救不了科技股：</strong>美國 10 年期公債殖利率回落至 4.859%，但半導體指數仍重挫逾 3%，說明市場當下關注的不是利率水準，而是 AI 客戶的融資能力與資本支出續航力。</li>
+        <li><strong>多空論述分歧擴大：</strong>高盛下修美國成長預估、部分投行調降輝達評價；摩根士丹利則認為債市鷹派預期已見頂，並預估標普企業明年獲利成長 14%。兩派論點的落差，本身就是波動放大的來源。</li>
+        <li><strong>美元偏強、亞幣承壓：</strong>美元指數升至 105.93，新台幣雖單日小升，但外資匯入與匯出的拉鋸仍主導亞幣走勢，匯率止穩通常先於股市止穩，是觀察外資動向的輔助指標。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ 分頁 3：台股焦點 ══ -->
+  <section class="panel">
+    <div class="card">
+      <h2>產業別強弱分析</h2>
+      <h3>🔻 承受壓力族群</h3>
+      <ul class="clean">
+        <li><strong>晶圓代工與 AI 權值股：</strong>台積電（2330）為海外 AI 情緒影響最直接的權值股，台積電 ADR 隔夜下跌 2.35%，現貨開盤的承接力道是今日大盤指標。晶圓製造端可一併觀察聯電（2303），判斷賣壓是集中在 AI 權值股，還是擴及整體半導體。</li>
+        <li><strong>記憶體族群：</strong>美光財報牽動記憶體情緒，台股對照製造端的南亞科（2408）、華邦電（2344），以及控制晶片與模組端的群聯（8299），今日群聯並參加券商投資論壇。</li>
+        <li><strong>AI 硬體與伺服器供應鏈：</strong>材料端的聯茂（6213，處置期間至 12/16）、伺服器端的技嘉（2376）為觀察重心；經濟日報 12/14 報導伺服器合規審查趨嚴，花旗因此下修對技嘉的評價。</li>
+        <li><strong>金融與 PCB 族群：</strong>外資 12/14 轉買的同時調節金融及 PCB，族群資金出現排擠效應。</li>
+      </ul>
+      <h3>🔺 相對抗跌／亮點</h3>
+      <ul class="clean">
+        <li><strong>權值股撐盤：</strong>加權指數在台積電以外的權值股與傳產股協助下收紅 213.78 點，資金並未全面撤出台股。</li>
+        <li><strong>外資新買標的：</strong>台塑化（6505）、友達（2409）獲外資回補，屬落後補漲與評價修復型標的，可留意買超是否延續。</li>
+        <li><strong>產業政策題材：</strong>鉅亨 12/14 報導龍潭科學園區三期啟動，國科會表示台積電進駐的電力供應無虞，先進製程擴產的長期題材不變。</li>
+        <li><strong>ETF 除息與逢低承接：</strong>今日 00936、00962 除息，明日（12/16）00919、00881 接力除息，高股息 ETF 的換手與填息走勢吸引中長線資金。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>焦點個股追蹤</h2>
+      <table>
+        <thead><tr><th>個股</th><th>觀察重點</th></tr></thead>
+        <tbody>
+          <tr><td>台積電（2330）</td><td>基本面：2026 年 11 月合併營收 5,619.07 億元，月減 4.26%、年增 63.53%，前三季累計每股盈餘 78.75 元，第三季毛利率 66.41%、營業利益率 58.65%。股價情緒與營運數字宜分開檢視，ADM 隔夜下跌 2.35% 使今日開盤承壓。</td></tr>
+          <tr><td>輝達（NVDA）</td><td>鉅亨 12/15 報導分析師指出今年股價已跌約三成，若失守 124.5 美元恐下探 100 美元，是台股 AI 供應鏈情緒的領先風向球。</td></tr>
+          <tr><td>鴻海（2317）</td><td>鉅亨 12/14 報導印度搶工與 iPhone 出貨延誤問題，短線題材面偏弱，但 AI 伺服器代工訂單仍是中長線觀察重點。</td></tr>
+          <tr><td>南亞科（2408）／華邦電（2344）</td><td>美光財報為記憶體族群的關鍵事件，報價循環與庫存去化進度決定評價能否修復。</td></tr>
+          <tr><td>可成（2474）／凱基金（2883）／統一超（2912）</td><td>今日 14:00 召開法說會，為盤後基本面訊息的主要來源。</td></tr>
+        </tbody>
+      </table>
+      <div class="note">本節所述營運數字均引自公開資訊與媒體報導，實際數據請以公開資訊觀測站及公司公告為準。</div>
+    </div>
+  </section>
+
+  <!-- ══ 分頁 4：資金流向 ══ -->
+  <section class="panel">
+    <div class="card">
+      <h2>三大法人買賣超（12 月 14 日）</h2>
+      <table>
+        <thead><tr><th>法人別</th><th>上市（億元）</th><th>上櫃（億元）</th></tr></thead>
+        <tbody>
+          <tr><td>外資及陸資</td><td class="up">+249.07</td><td class="up">+41.14</td></tr>
+          <tr><td>投信</td><td class="down">−20.83</td><td class="up">+3.13</td></tr>
+          <tr><td>三大法人合計</td><td class="up">+229.79</td><td class="up">+43.56</td></tr>
+        </tbody>
+      </table>
+      <div class="note">資料來源為證交所與櫃買中心。外資終止連續 6 日賣超，為本波段首度轉買；不過上週單日曾賣超逾 500 億元，單日買超尚不足以代表資金趨勢已經改變。</div>
+    </div>
+
+    <div class="card">
+      <h2>資金動向解析</h2>
+      <ul class="clean">
+        <li><strong>外資：</strong>12/14 上市買超 249.07 億元、上櫃買超 41.14 億元，買進台塑化、友達，調節金融與 PCB 族群。外資未平倉空單水位仍高，現貨轉買與期貨空單是否同步回補，是判斷反彈真偽的最直接指標。</li>
+        <li><strong>投信：</strong>上市賣超 20.83 億元、上櫃小幅買超 3.13 億元，投信在權值股反彈時偏向獲利調節、資金轉向中小型股布局。</li>
+        <li><strong>期貨與槓桿部位：</strong>台指期夜盤 12/14 收 36,630 點、下跌 474 點，高低震盪逾千點，槓桿部位在海外半導體賣壓下再度承壓，融資維持率與保證金水位是首要風控項目。</li>
+        <li><strong>匯率：</strong>新台幣 12/14 收升 5.6 分至 33.04 元，最新報價 33.061 元，匯價走穩才有利外資資金續留。</li>
+        <li><strong>ETF 資金：</strong>12/16 起 00919、00881 等多檔高股息 ETF 除息，除息前後的換手與參考價調整將影響中小型股資金分布。</li>
+      </ul>
+      <div class="note">本報告之法人數據引自證交所、櫃買中心與公開媒體彙整；個股買賣超明細請以官方公告為準。</div>
+    </div>
+
+    <div class="card">
+      <h2>投資策略與操作清單</h2>
+      <div class="strategy">
+        <h3>策略主軸：訊號方向相反，以部位控管取代猜方向</h3>
+        <ul class="clean">
+          <li><strong>降低單一題材集中度：</strong>開盤後先檢查持股與半導體、AI 硬體的連動程度，避免部位過度集中在同一題材，這波賣壓的震央明確集中在 AI 與晶片鏈。</li>
+          <li><strong>觀察三項驗證訊號：</strong>① 台積電現貨能否守住 2,000 元關卡並收復短均線；② 外資買超能否連續兩日以上；③ 櫃買指數與中小型股是否止穩，而非只有權值股撐盤。</li>
+          <li><strong>槓桿部位優先處理：</strong>夜盤高低震盪超過 1,100 點，使用融資或期貨者應確認保證金與維持率緩衝充足，避免被動減碼。</li>
+          <li><strong>分批而非重押：</strong>以定期定額或分批方式承接半導體龍頭、高現金流的電信與金融防禦部位；高基期中小型電子股在市場廣度未回復前，反彈持續性通常較差。</li>
+          <li><strong>保留現金水位：</strong>今晚美國 11 月 PPI 與紐約州製造業指數公布，若與市場預期落差大，殖利率與科技股評價都可能再調整，建議維持 2～3 成現金彈性。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 分頁 5：事件日曆 ══ -->
+  <section class="panel">
+    <div class="card">
+      <h2>今日行事曆（12 月 15 日，台灣時間）</h2>
+      <table>
+        <thead><tr><th>時間</th><th>事件</th><th>觀察重點</th></tr></thead>
+        <tbody>
+          <tr><td>全日</td><td>G20 領袖峰會（美國邁阿密）、美光財報消息、00936 與 00962 除息</td><td>貿易相關發言可能改變風險偏好；美光財報直接牽動記憶體族群情緒。</td></tr>
+          <tr><td>13:30</td><td>群聯（8299）參加券商投資論壇</td><td>NAND 控制晶片與模組報價展望。</td></tr>
+          <tr><td>14:00</td><td>可成（2474）、凱基金（2883）、統一超（2912）法說會</td><td>機殼、金融與內需消費的營運指引。</td></tr>
+          <tr><td>14:50</td><td>聯茂（6213）參加券商投資論壇（處置期間至 12/16）</td><td>AI 伺服器用銅箔基板材料需求。</td></tr>
+          <tr><td>20:00</td><td>聯準會官員 Bowman 談話</td><td>利率路徑的最新官方語氣。</td></tr>
+          <tr><td>21:30</td><td>美國 11 月 PPI、核心 PPI；12 月紐約州製造業指數</td><td>生產端物價壓力與製造業動能，是今晚最重要的數據風險。</td></tr>
+        </tbody>
+      </table>
+      <div class="note">表列時間為台灣時間，部分為市場預估時程，實際以官方公告為主。</div>
+    </div>
+
+    <div class="card">
+      <h2>本週市場關注焦點</h2>
+      <table>
+        <thead><tr><th>時間</th><th>事件</th><th>觀察重點</th></tr></thead>
+        <tbody>
+          <tr><td>12/15（二）</td><td>美國 11 月 PPI、紐約州製造業指數</td><td>直接影響市場對聯準會政策路徑的預期，是近期波動的核心變數。</td></tr>
+          <tr><td>12/16（三）</td><td>00919、00881 等多檔 ETF 除息</td><td>高股息 ETF 換手與填息走勢，影響中小型股資金分布。</td></tr>
+          <tr><td>本週</td><td>歐洲央行利率決策與歐元區通膨數據</td><td>市場靜待 ECB 決策，牽動全球殖利率與歐元走勢。</td></tr>
+          <tr><td>本週</td><td>G20 領袖峰會會後經貿訊號</td><td>川習會相關經貿表態若具體，風險偏好會重新定價。</td></tr>
+          <tr><td>本月下旬</td><td>台灣 11 月外銷訂單</td><td>反映 AI 伺服器與半導體拉貨動能，電子業景氣的重要領先指標。</td></tr>
+          <tr><td>明年 1 月上旬</td><td>台積電 12 月營收與第四季財報</td><td>AI 需求與資本支出展望，將決定半導體族群的評價重估方向。</td></tr>
+          <tr><td>持續追蹤</td><td>AI 資本支出、記憶體報價與輝達股價</td><td>市場對「AI 投資報酬率」與記憶體循環的評價分歧，是這波修正的主因。</td></tr>
+        </tbody>
+      </table>
+      <div class="note">部分數據公布日程為市場預估時程，實際日期請以官方公告為主；本表於每日晨報持續更新。</div>
+    </div>
+  </section>
+
+  <footer>
+    📊 財經晨報 Pro ｜ 2026 年 12 月 15 日（週二）<br>
+    資料來源：公開財經新聞與市場行情資訊，僅供參考，不構成任何投資建議。<br>
+    <a class="back-link" href="../../index.html">← 回到歷史報告列表</a>
+  </footer>
+</div>
+
+<script>
+function showTab(idx, btn){
+  var panels = document.querySelectorAll('section.panel');
+  var btns = document.querySelectorAll('nav.tabs button');
+  for(var i=0;i<panels.length;i++){ panels[i].classList.remove('active'); }
+  for(var j=0;j<btns.length;j++){ btns[j].classList.remove('active'); }
+  panels[idx].classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
