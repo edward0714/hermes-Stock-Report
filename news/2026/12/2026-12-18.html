@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 財經晨報 Pro — 2026年12月18日</title>
+<style>
+:root{
+  --p1:#667eea; --p2:#764ba2;
+  --up:#d32f2f; --down:#2e7d32; --flat:#616161;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; padding:0;
+  font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',Helvetica,Arial,sans-serif;
+  background:#f5f6fb; color:#2b2b3c; line-height:1.7;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 60px;}
+header{
+  background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  color:#fff;padding:38px 20px 28px;text-align:center;
+  border-radius:0 0 22px 22px;box-shadow:0 6px 24px rgba(102,126,234,.25);
+}
+header h1{margin:0 0 8px;font-size:1.85rem;letter-spacing:1px;}
+header .sub{opacity:.92;font-size:.98rem;}
+header .date-badge{
+  display:inline-block;margin-top:14px;background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.35);border-radius:30px;
+  padding:6px 20px;font-size:.95rem;backdrop-filter:blur(4px);
+}
+.back-link{
+  display:inline-block;margin:18px 0 6px;color:#667eea;text-decoration:none;
+  font-weight:700;font-size:.92rem;
+}
+.back-link:hover{text-decoration:underline;}
+nav.tabs{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  margin:18px 0 24px;position:sticky;top:0;z-index:20;
+  background:rgba(245,246,251,.94);padding:10px 0;backdrop-filter:blur(6px);
+}
+nav.tabs button{
+  border:none;cursor:pointer;font-family:inherit;font-size:.95rem;font-weight:700;
+  padding:10px 18px;border-radius:30px;background:#fff;color:#5a5a7a;
+  box-shadow:0 2px 8px rgba(90,90,140,.12);transition:.2s;
+}
+nav.tabs button:hover{transform:translateY(-1px);}
+nav.tabs button.active{
+  background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;
+  box-shadow:0 4px 14px rgba(118,75,162,.35);
+}
+section.panel{display:none;animation:fade .25s ease;}
+section.panel.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.card{
+  background:#fff;border-radius:16px;padding:22px 24px;margin-bottom:20px;
+  box-shadow:0 3px 16px rgba(90,90,140,.10);
+}
+.card h2{
+  margin:0 0 16px;font-size:1.18rem;color:#4a3f7a;
+  border-left:5px solid #764ba2;padding-left:12px;
+}
+.card h3{margin:18px 0 8px;font-size:1.02rem;color:#5a4f8a;}
+.view-card{
+  border-left:6px solid #999;background:#fafaff;border-radius:12px;
+  padding:16px 18px;margin-bottom:14px;
+}
+.view-card.bull{border-left-color:var(--up);background:#fff7f7;}
+.view-card.bear{border-left-color:var(--down);background:#f5fbf6;}
+.view-card.neutral{border-left-color:#9c8fd0;background:#f9f7ff;}
+.tag{
+  display:inline-block;font-size:.78rem;font-weight:800;border-radius:6px;
+  padding:2px 10px;color:#fff;margin-bottom:8px;letter-spacing:.5px;
+}
+.tag.bull{background:var(--up);}
+.tag.bear{background:var(--down);}
+.tag.neutral{background:#9c8fd0;}
+.view-card .title{font-weight:800;font-size:1.03rem;color:#3a3356;margin:2px 0 6px;}
+.view-card p{margin:0;font-size:.94rem;color:#4d4d63;}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:6px;}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid #ececf5;}
+th:first-child,td:first-child{text-align:left;}
+thead th{
+  background:linear-gradient(135deg,#f0f0fb,#eae6f8);color:#4a3f7a;
+  font-weight:800;border-bottom:2px solid #ddd8f0;
+}
+tbody tr:hover{background:#fbfaff;}
+.up{color:var(--up);font-weight:700;}
+.down{color:var(--down);font-weight:700;}
+.flat{color:var(--flat);font-weight:700;}
+ul.clean{list-style:none;padding:0;margin:0;}
+ul.clean li{
+  padding:10px 0 10px 26px;position:relative;border-bottom:1px dashed #ececf5;
+  font-size:.94rem;
+}
+ul.clean li:last-child{border-bottom:none;}
+ul.clean li::before{
+  content:"▸";position:absolute;left:6px;color:#764ba2;font-weight:900;
+}
+.note{
+  font-size:.84rem;color:#7a7a95;background:#f6f6fc;border-radius:8px;
+  padding:10px 14px;margin-top:14px;
+}
+.strategy{
+  background:linear-gradient(135deg,#f7f5ff,#fdf7ff);border:1px dashed #c9bdf0;
+  border-radius:12px;padding:16px 18px;
+}
+footer{
+  text-align:center;color:#8a8aa5;font-size:.84rem;margin-top:30px;line-height:1.9;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>📊 財經晨報 Pro</h1>
+  <div class="sub">台股 × 美股 × 全球市場 每日重點掃描</div>
+  <div class="date-badge">2026 年 12 月 18 日（週五）</div>
+</header>
+
+<div class="wrap">
+  <a class="back-link" href="../../index.html">← 回到歷史報告列表</a>
+
+  <nav class="tabs">
+    <button class="active" onclick="showTab(0,this)">📈 市場觀點</button>
+    <button onclick="showTab(1,this)">🌍 全球市況</button>
+    <button onclick="showTab(2,this)">🏭 台股焦點</button>
+    <button onclick="showTab(3,this)">💰 資金流向</button>
+    <button onclick="showTab(4,this)">📅 事件日曆</button>
+  </nav>
+
+  <!-- ══ 分頁 1：市場觀點 ══ -->
+  <section class="panel active">
+    <div class="card">
+      <h2>今日核心觀點</h2>
+
+      <div class="view-card bull">
+        <span class="tag bull">利多</span>
+        <div class="title">台股 12/17 狂漲 1,400 點、漲幅 3.80%，一舉收復 3.8 萬點與 5 日線</div>
+        <p>台股 12 月 17 日在美股晶片股大漲帶動下開高走高，加權指數終場大漲 1,400.71 點、漲幅 3.80%，以 38,267.23 點作收，單日重返 3.8 萬點整數關卡與 5 日線之上，成交金額 7,366.67 億元。盤中最高觸及 38,411.45 點，上市櫃合計逾 120 檔個股收漲停，櫃買指數更大漲 4.37%，漲幅超越加權指數，顯示資金同步回流中小型電子股。台積電（2330）收 2,090 元、上漲 70 元，台達電（2308）漲 6.59% 收 1,035 元，權值股全面點火。</p>
+      </div>
+
+      <div class="view-card bull">
+        <span class="tag bull">利多</span>
+        <div class="title">費城半導體指數連兩日暴衝，12/17 再漲 7.35% 站上 10,000 點大關</div>
+        <p>美股半導體族群延續反攻氣勢，費城半導體指數 12 月 17 日收 10,058.85 點，單日上漲 688.92 點、漲幅達 7.35%，盤中最高 10,105.45 點，不僅一舉收復 10,000 點整數關卡，兩天下來累計反彈幅度超過 13%，為本波 AI 修正以來最猛烈的一次技術性反攻。前一日（12/16）美股四大指數亦全面收紅：道瓊工業指數收 47,916.42 點（＋0.43%）、標普 500 指數收 6,974.08 點（＋1.17%）、那斯達克綜合指數收 23,448.50 點（＋1.48%）、費半收 9,369.93 點（＋5.99%），記憶體大廠美光單日大漲 7.87%，台積電 ADR 更大漲 5.04%。</p>
+      </div>
+
+      <div class="view-card neutral">
+        <span class="tag neutral">中性</span>
+        <div class="title">今日「四巫日＋富時調整＋日銀決議＋美光財報」四重考驗同日登場</div>
+        <p>12 月 18 日是本週最關鍵的一天。首先，美光（MU）於美東 12/17 盤後（台北 12/18 清晨）公布財報與財測，市場預估營收約 615 億美元、非 GAAP 毛利率約 86.25%，是記憶體與 AI 供應鏈評價的關鍵驗證點。其次，日本央行（BOJ）今日公布利率決議，市場關注是否啟動升息，將牽動日圓利差交易與亞洲資金流向。第三，美股今日逢年終「四巫日」（期貨、選擇權同步結算）並適逢富時指數成分股調整，尾盤易出現大量調倉波動。最後，富時台灣指數成分股調整於今日盤後生效，台股尾盤亦可能出現被動式資金換股效應。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>台股收盤指標（12 月 17 日）</h2>
+      <table>
+        <thead><tr><th>指數／項目</th><th>收盤</th><th>漲跌點</th><th>漲跌幅</th></tr></thead>
+        <tbody>
+          <tr><td>加權指數</td><td>38,267.23</td><td class="up">＋1,400.71</td><td class="up">＋3.80%</td></tr>
+          <tr><td>櫃買指數（OTC）</td><td>同步大漲</td><td class="up">—</td><td class="up">＋4.37%</td></tr>
+          <tr><td>成交金額</td><td>7,366.67 億元</td><td class="flat">—</td><td class="flat">量能明顯放大</td></tr>
+          <tr><td>盤中最高／最低</td><td>38,411.45 ／ 37,487.85</td><td class="up">—</td><td class="up">開盤即全日最低、逐波走高</td></tr>
+          <tr><td>台積電（2330）</td><td>2,090 元</td><td class="up">＋70</td><td class="up">＋3.47%</td></tr>
+          <tr><td>前一交易日（12/16）</td><td>36,866.52</td><td class="up">＋764.46</td><td class="up">＋2.12%</td></tr>
+          <tr><td>月線位置（參考）</td><td>38,849.79</td><td class="flat">—</td><td class="flat">距月線約 583 點</td></tr>
+        </tbody>
+      </table>
+      <div class="note">12/15 重挫 926 點、12/16 結算日 V 轉漲 764 點後，12/17 再以跳空大漲 1,400 點作收，兩日合計反彈逾 2,160 點，「破底翻」確立。惟指數目前仍位於月線（38,849.79 點）之下，須站回月線才算中期轉強；另 12/17 外資現貨仍呈賣超，反彈買盤主要來自內資與回補資金，續航力待觀察。</div>
+    </div>
+
+    <div class="card">
+      <h2>美股收盤指標（12 月 17 日，台北時間 12/18 凌晨）</h2>
+      <table>
+        <thead><tr><th>指數</th><th>收盤點位</th><th>漲跌點</th><th>漲跌幅</th></tr></thead>
+        <tbody>
+          <tr><td>費城半導體指數</td><td>10,058.85</td><td class="up">＋688.92</td><td class="up">＋7.35%</td></tr>
+          <tr><td>道瓊工業指數</td><td>47,916.42（12/16）</td><td class="up">＋202.91</td><td class="up">＋0.43%</td></tr>
+          <tr><td>標普 500 指數</td><td>6,974.08（12/16）</td><td class="up">＋80.62</td><td class="up">＋1.17%</td></tr>
+          <tr><td>那斯達克綜合指數</td><td>23,448.50（12/16）</td><td class="up">＋342.07</td><td class="up">＋1.48%</td></tr>
+          <tr><td>台積電 ADR</td><td>約 333.30 美元（12/16）</td><td class="up">＋15.99</td><td class="up">＋5.04%</td></tr>
+        </tbody>
+      </table>
+      <div class="note">12/17 美股完整四大指數收盤點位未完整取得，表中費半為 12/17 最新收盤（10,058.85 點，資料來源：費城半導體指數歷史行情），道瓊、標普、那指與台積電 ADR 為 12/16 收盤數據；整體方向明確：資金持續回流 AI 與晶片族群，費半兩日累計漲幅逾 13%，是本波反彈的主軸。</div>
+    </div>
+  </section>
+
+  <!-- ══ 分頁 2：全球市況 ══ -->
+  <section class="panel">
+    <div class="card">
+      <h2>美股與全球市場三大觀察</h2>
+      <ul class="clean">
+        <li><strong>費半兩日暴漲逾 13%，晶片股全面復活：</strong>12/16 費半漲 5.99%、12/17 再漲 7.35%，30 檔成分股幾乎全面收紅，閃迪（SNDK）、Arm、AMD、SK 海力士、美光、高通等單日漲幅落在 7% 至 12% 之間。市場對 AI 需求的疑慮，在記憶體報價與客製化晶片（ASIC）訂單能見度回升後明顯降溫，資金重新由防禦部位轉進半導體。</li>
+        <li><strong>美光財報結果是今日最大變數：</strong>美光於美東 12/17 盤後公布財報，市場預估營收約 615 億美元（上下 15 億美元）、非 GAAP 毛利率約 86.25%；管理層對 HBM 與 DRAM 報價、庫存去化速度的指引，將直接決定台股記憶體（華邦電、南亞科、創見、威剛）、封測與模組族群今日續揚或獲利了結。</li>
+        <li><strong>日本央行決議牽動亞洲資金流向：</strong>日銀今日公布利率決議，市場緊盯是否進一步升息。若日銀轉向緊縮，日圓走強將觸發部分利差交易（Carry Trade）平倉，對亞股短線資金面造成擾動；若維持不變，則有利風險偏好延續。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>匯率與商品（最新可得報價）</h2>
+      <table>
+        <thead><tr><th>項目</th><th>最新可得價</th><th>方向</th></tr></thead>
+        <tbody>
+          <tr><td>費城半導體指數</td><td>10,058.85 點</td><td class="up">連兩日強彈、站回 10,000 點</td></tr>
+          <tr><td>台積電 ADR</td><td>約 333.30 美元</td><td class="up">隨費半走高、折台股約 2,200 元</td></tr>
+          <tr><td>美光（MU）</td><td>12/16 漲 7.87%</td><td class="up">財報公布前後波動放大</td></tr>
+          <tr><td>輝達（NVDA）</td><td>12/16 漲約 3.41%</td><td class="up">AI 晶片龍頭回神</td></tr>
+          <tr><td>WTI 原油（每桶）</td><td>約 76 美元附近</td><td class="down">維持四個月低檔、通膨壓力舒緩</td></tr>
+          <tr><td>黃金（每盎司）</td><td>約 3,660～3,690 美元</td><td class="flat">風險偏好回升、區間震盪</td></tr>
+        </tbody>
+      </table>
+      <div class="note">本表彙整最近一次可靠取得之市場報價（以 12/16 至 12/17 美股收盤為主）。隔夜最新完整報價部分未能取得，方向性判斷與個股漲跌幅引自公開財經媒體報導，數字僅供參考。</div>
+    </div>
+
+    <div class="card">
+      <h2>跨市場傳導路徑</h2>
+      <ul class="clean">
+        <li><strong>第一層（價格）：</strong>費半單日再漲 7.35%、遠勝道瓊的 0.43%，反彈結構完全由 AI 與半導體領軍，與 12 月上旬的全面性殺盤形成強烈對比，代表市場對「AI 資本支出泡沫」的擔憂已明顯鈍化。</li>
+        <li><strong>第二層（商品）：</strong>油價維持在四個月低檔區間，有助壓抑通膨預期與利率壓力，但同時透露終端需求放緩訊號；黃金則因避險需求降溫而轉為區間震盪。</li>
+        <li><strong>第三層（籌碼）：</strong>台股 12/17 大漲 1,400 點，但外資現貨反手賣超約 96 億元，三大法人合計買超 129.5 億元，買盤主力落在投信與自營商。「指數強彈、外資未回頭」仍是這波反彈最須提防的破口。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ 分頁 3：台股焦點 ══ -->
+  <section class="panel">
+    <div class="card">
+      <h2>產業別強弱分析</h2>
+      <h3>🔺 領軍上攻族群</h3>
+      <ul class="clean">
+        <li><strong>晶圓代工與 AI 權值：</strong>台積電收 2,090 元、上漲 70 元，領軍電子權值股走揚。台積電於 12/17 台股開盤前正式宣布計畫在美國德州興建 2 奈米晶圓廠、預計投入約 226 億美元，海外產能布局題材為評價再添支撐。</li>
+        <li><strong>記憶體族群：</strong>華邦電、創見雙雙攻上漲停，南亞科、威剛、群聯同步走強。美光財報於台北 12/18 清晨公布，報價與庫存指引是族群評價能否延續修復的關鍵驗證。</li>
+        <li><strong>光通訊族群：</strong>隨美國大廠 Lumentum 大漲，聯亞、華星光、波若威等同步收漲停，是 AI 資料中心高速傳輸需求的主要受惠方向。</li>
+        <li><strong>機器人族群與上櫃電子：</strong>在資金回流中小型電子股下，機器人、載板與上櫃電子股全面點火，櫃買指數大漲 4.37%，漲幅超越加權指數。</li>
+      </ul>
+      <h3>🔻 相對承壓族群</h3>
+      <ul class="clean">
+        <li><strong>塑化與石化下游：</strong>國際油價維持四個月低檔，直接壓抑塑化下游產品利差，是油價弱勢下的主要受壓族群。</li>
+        <li><strong>防禦型與電信股：</strong>資金明顯回流電子，中華電（2412）、台灣大（3045）等避險型個股在強彈盤中易出現「漲多休息」的相對弱勢。</li>
+        <li><strong>金融與營建：</strong>央行第四季理監事會議已於 12/17 召開，會後對房市與資金的態度，將持續影響金融與營建族群的評價方向。</li>
+      </ul>
+      <div class="note">提醒：航空與運輸族群受惠油價低檔的成本改善利多（如長榮航、華航），是油價走弱下少數的受益方向。</div>
+    </div>
+
+    <div class="card">
+      <h2>焦點個股與指數追蹤</h2>
+      <table>
+        <thead><tr><th>標的</th><th>觀察重點</th></tr></thead>
+        <tbody>
+          <tr><td>台積電（2330）</td><td>12/17 收 2,090 元、上漲 70 元，ADR 前一日大漲 5.04%、折台股約 2,200 元，現貨與 ADR 仍存價差空間。公司宣布美國德州 2 奈米廠投資約 226 億美元，海外布局為中長期評價加分項；2,090 元之上的站穩情形為今日多空關鍵。</td></tr>
+          <tr><td>美光（MU）／記憶體族群</td><td>美光 12/16 大漲 7.87%、12/17 續揚；財報與財測（市場估營收約 615 億美元、非 GAAP 毛利率約 86.25%）於台北 12/18 清晨公布，是華邦電、南亞科、創見、威剛等族群今日走勢的直接催化劑。</td></tr>
+          <tr><td>輝達（NVDA）</td><td>12/16 隨晶片股全面反攻、上漲約 3.41%，為台股 AI 供應鏈情緒的領先風向球；其股價能否延續回升，是反彈能否擴散的先行訊號。</td></tr>
+          <tr><td>加權指數技術面</td><td>12/17 收 38,267.23 點，站回 3.8 萬點與 5 日線，上檔壓力為月線 38,849.79 點；下檔以 3.8 萬整數關卡與 12/17 開盤低點 37,487.85 點為短線防線，前波低點 35,000 點附近則為中期重要支撐。</td></tr>
+        </tbody>
+      </table>
+      <div class="note">本節所述營運數字與投資計畫均引自公開資訊與媒體報導，實際數據請以公開資訊觀測站及公司公告為準。</div>
+    </div>
+  </section>
+
+  <!-- ══ 分頁 4：資金流向 ══ -->
+  <section class="panel">
+    <div class="card">
+      <h2>三大法人買賣超（12 月 17 日）</h2>
+      <table>
+        <thead><tr><th>法人別</th><th>買賣超（億元）</th></tr></thead>
+        <tbody>
+          <tr><td>外資及陸資</td><td class="down">約 −96.0（反手調節）</td></tr>
+          <tr><td>投信</td><td class="up">買超</td></tr>
+          <tr><td>自營商</td><td class="up">買超</td></tr>
+          <tr><td>三大法人合計</td><td class="up">約 ＋129.5</td></tr>
+          <tr><td>參考：12/16 合計</td><td class="up">約 ＋43.6 ～ ＋44.0</td></tr>
+        </tbody>
+      </table>
+      <div class="note">12/17 指數大漲 1,400 點、成交金額放大至 7,366.67 億元，但外資在現貨市場反手賣超約 96 億元，買超主力來自投信與自營商，三大法人合計買超 129.5 億元。指數漲點明顯由內資、空方回補與散戶買盤貢獻，外資並未同步翻多，「漲勢與外資籌碼背離」代表反彈基礎仍需進一步確認。</div>
+    </div>
+
+    <div class="card">
+      <h2>資金動向解析</h2>
+      <ul class="clean">
+        <li><strong>外資態度是最大關鍵：</strong>外資 12/16 小幅買超、12/17 又反手賣超約 96 億元，且先前外資台指期淨空單曾逼近 10 萬口的高水位，避險部位並未全面撤退。外資要真正回頭，仍取決於美股半導體能否連續走強、以及美光財報能否給出正向指引。</li>
+        <li><strong>投信成為本波買盤主力：</strong>投信在 12/17 明顯轉為買方，與外資賣超形成對作，是推升指數重回 3.8 萬點的重要力量；倘若投信買超能延續 2 至 3 個交易日，反彈可望較具持續性。</li>
+        <li><strong>上週籌碼偏空後已見清洗：</strong>外資上週賣超 1,298.69 億元、三大法人合計賣超 1,618.95 億元，融資餘額降至 4,334.03 億元附近，槓桿浮額明顯清洗，籌碼面相對乾淨有利於技術性反彈。</li>
+        <li><strong>櫃買市場籌碼仍分歧：</strong>12/17 櫃買指數大漲 4.37%，但上櫃市場外資仍賣超 50.50 億元，中小型股的漲勢主要由本土資金與投信推動，須留意隔日沖與當沖比的變化。</li>
+        <li><strong>被動式資金換股：</strong>富時台灣指數成分股調整於 12/18 盤後生效，尾盤可能出現被動式基金的換股與爆量，個股尾盤波動將明顯放大，切勿在收盤前追高。</li>
+      </ul>
+      <div class="note">本報告之法人數據引自證交所與公開媒體彙整；個股買賣超明細請以官方公告為準。</div>
+    </div>
+
+    <div class="card">
+      <h2>投資策略與操作清單</h2>
+      <div class="strategy">
+        <h3>策略主軸：破底翻確立但外資未回頭，以「月線」為加碼分水嶺、嚴控四巫日波動</h3>
+        <ul class="clean">
+          <li><strong>先看月線能否收復：</strong>指數已站回 3.8 萬點與 5 日線，但月線 38,849.79 點尚未突破。若能帶量站回月線並守穩 3 日以上，反彈可視為中期轉強；反之則屬技術性反彈，宜見好就收。</li>
+          <li><strong>嚴守兩道防線：</strong>上檔壓力為月線 38,849.79 點與 12 月上旬的跳空缺口區；下檔以 3.8 萬整數關卡與 12/17 開盤低點 37,487.85 點為短線防線，跌破即應降低曝險。</li>
+          <li><strong>今日美光財報是一切關鍵：</strong>建議在財報結果與管理層指引明朗前，避免對記憶體與 AI 供應鏈過度追價，待開盤後觀察族群反應再行布局。</li>
+          <li><strong>留意四巫日與富時調整的尾盤波動：</strong>12/18 全球被動式資金同步調倉，尾盤爆量與個股急拉急殺機率高，建議避開收盤前追高，掛單宜設好價格區間。</li>
+          <li><strong>聚焦三大主軸族群：</strong>AI 半導體（晶圓代工、封測、ASIC）、記憶體（HBM 與 DRAM 報價受惠者）、光通訊（AI 資料中心高速傳輸），為本波資金集中流入的方向。</li>
+          <li><strong>保留現金、分批為之：</strong>維持 2 至 3 成以上現金彈性，採分批方式承接具實質獲利與訂單能見度的半導體龍頭，切勿在兩日大漲逾 2,000 點後一次重押。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 分頁 5：事件日曆 ══ -->
+  <section class="panel">
+    <div class="card">
+      <h2>今日行事曆（12 月 18 日，台灣時間）</h2>
+      <table>
+        <thead><tr><th>時間</th><th>事件</th><th>觀察重點</th></tr></thead>
+        <tbody>
+          <tr><td>清晨</td><td>美光（MU）財報與財測公布（美東 12/17 盤後）</td><td>市場估營收約 615 億美元、非 GAAP 毛利率約 86.25%；HBM 與 DRAM 報價指引決定記憶體族群今日走向。</td></tr>
+          <tr><td>上午</td><td>日本央行（BOJ）利率決議</td><td>是否進一步升息將牽動日圓與亞洲利差交易資金流向，是今日亞股最大的外部變數。</td></tr>
+          <tr><td>全日</td><td>台股正常交易（12 月台指期結算後第 2 個交易日）</td><td>觀察反彈能否續揚、成交量能否維持 7,000 億元以上，以及 38,000 點與月線的攻防。</td></tr>
+          <tr><td>盤後</td><td>富時台灣指數成分股調整生效</td><td>被動式資金尾盤換股，個股尾盤易出現爆量與大幅波動。</td></tr>
+          <tr><td>美東時段</td><td>美股年終「四巫日」（期貨、選擇權同步結算）</td><td>結算日前後美股波動放大，並將牽動下週一台股開盤氣氛。</td></tr>
+        </tbody>
+      </table>
+      <div class="note">表列時間為台灣時間，部分為市場預估時程，實際以官方公告為主。</div>
+    </div>
+
+    <div class="card">
+      <h2>本週市場關注焦點</h2>
+      <table>
+        <thead><tr><th>時間</th><th>事件</th><th>觀察重點</th></tr></thead>
+        <tbody>
+          <tr><td>12/18（五）清晨</td><td>美光財報（美東 12/17 盤後公布）</td><td>記憶體與 AI 供應鏈評價的關鍵驗證點。</td></tr>
+          <tr><td>12/18（五）</td><td>日本央行利率決議、美股四巫日、富時台灣指數調整生效</td><td>三重事件同日，全球資金調倉造成短線波動加大。</td></tr>
+          <tr><td>本月下旬</td><td>台灣 11 月外銷訂單</td><td>反映 AI 伺服器與半導體拉貨動能，電子業景氣的重要領先指標。</td></tr>
+          <tr><td>明年 1 月上旬</td><td>台積電 12 月營收與第四季財報</td><td>AI 需求與資本支出展望，將決定半導體族群的評價重估方向。</td></tr>
+          <tr><td>持續追蹤</td><td>AI 資本支出、HBM 報價、外資台指期淨空單與融資餘額</td><td>市場對「AI 投資報酬率」與「資金來源」的分歧，仍是這波劇烈震盪的核心變數。</td></tr>
+        </tbody>
+      </table>
+      <div class="note">部分數據公布日程為市場預估時程，實際日期請以官方公告為主；本表於每日晨報持續更新。</div>
+    </div>
+  </section>
+
+  <footer>
+    📊 財經晨報 Pro ｜ 2026 年 12 月 18 日（週五）<br>
+    資料來源：公開財經新聞與市場行情資訊，僅供參考，不構成任何投資建議。<br>
+    <a class="back-link" href="../../index.html">← 回到歷史報告列表</a>
+  </footer>
+</div>
+
+<script>
+function showTab(idx, btn){
+  var panels = document.querySelectorAll('section.panel');
+  var btns = document.querySelectorAll('nav.tabs button');
+  for(var i=0;i<panels.length;i++){ panels[i].classList.remove('active'); }
+  for(var j=0;j<btns.length;j++){ btns[j].classList.remove('active'); }
+  panels[idx].classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
