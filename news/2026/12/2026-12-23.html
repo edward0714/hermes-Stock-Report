@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>財經晨報 Pro — 2026-12-23</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e8f5 100%);
+            color: #1a1a1a;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+        .back-link:hover { background: #667eea; color: #fff; }
+
+        /* ===== 頭部 ===== */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 400px; height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(100px, -100px);
+        }
+
+        .header-content { position: relative; z-index: 1; }
+        .header h1 { font-size: 3em; margin-bottom: 10px; font-weight: 700; letter-spacing: 2px; }
+        .header-subtitle { font-size: 1.2em; opacity: 0.95; margin-bottom: 20px; }
+        .header-date {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.95em;
+        }
+
+        /* ===== 導航 ===== */
+        .nav-tabs { display: flex; gap: 10px; margin-bottom: 40px; overflow-x: auto; padding-bottom: 10px; }
+        .nav-tab {
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .nav-tab:hover, .nav-tab.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        /* ===== 主要內容區塊 ===== */
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            animation: slideUp 0.5s ease-out;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section h2 {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section h2::before {
+            content: '';
+            display: inline-block;
+            width: 8px; height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+        }
+        .section h3 { font-size: 1.3em; color: #764ba2; margin: 30px 0 12px; }
+        .section p { color: #444; margin-bottom: 12px; }
+
+        /* ===== 觀點卡片 ===== */
+        .viewpoint-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .viewpoint-card {
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 5px solid;
+            transition: all 0.3s;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 1));
+        }
+        .viewpoint-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12); }
+        .viewpoint-card.bullish { border-left-color: #28a745; background: linear-gradient(to right, rgba(40, 167, 69, 0.05) 0%, white 100%); }
+        .viewpoint-card.bearish { border-left-color: #dc3545; background: linear-gradient(to right, rgba(220, 53, 69, 0.05) 0%, white 100%); }
+        .viewpoint-card.neutral { border-left-color: #ffc107; background: linear-gradient(to right, rgba(255, 193, 7, 0.05) 0%, white 100%); }
+
+        .viewpoint-header { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .viewpoint-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85em;
+            color: white;
+        }
+        .viewpoint-badge.bullish { background: #28a745; }
+        .viewpoint-badge.bearish { background: #dc3545; }
+        .viewpoint-badge.neutral { background: #ffc107; color: #333; }
+        .viewpoint-title { font-size: 1.2em; font-weight: 600; color: #333; margin-bottom: 15px; }
+        .viewpoint-item { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .viewpoint-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .viewpoint-item-label {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        .viewpoint-item-content { color: #555; line-height: 1.8; }
+        .highlight-tag {
+            display: inline-block;
+            background: #f0f7ff;
+            color: #667eea;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 500;
+            margin-right: 5px;
+            margin-top: 5px;
+            font-size: 0.85em;
+        }
+
+        /* ===== 市場指標表 ===== */
+        .market-indicators { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .market-indicators thead { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .market-indicators th { padding: 16px; text-align: left; font-weight: 600; border: none; }
+        .market-indicators tr { border-bottom: 1px solid #e0e0e0; transition: background 0.3s; }
+        .market-indicators tbody tr:hover { background: #f9f9f9; }
+        .market-indicators td { padding: 16px; vertical-align: middle; }
+        .market-indicators .category { font-weight: 600; color: #667eea; background: #f5f7fa; }
+        .market-indicators .indicator-name { font-weight: 500; color: #333; }
+        .market-indicators .number { font-weight: 600; color: #667eea; font-family: 'Courier New', monospace; font-size: 1.1em; }
+        .market-indicators .up { color: #28a745; font-weight: 700; }
+        .market-indicators .down { color: #dc3545; font-weight: 700; }
+        .market-indicators .neutral { color: #999; font-weight: 700; }
+
+        /* ===== 產業焦點表 ===== */
+        .industry-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .industry-table thead { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .industry-table th { padding: 18px; text-align: center; font-weight: 600; border: none; }
+        .industry-table th:first-child { text-align: left; }
+        .industry-table tr { border-bottom: 1px solid #e0e0e0; }
+        .industry-table tbody tr:hover { background: #f9f9f9; }
+        .industry-table td { padding: 16px; text-align: center; }
+        .industry-table td:first-child { text-align: left; font-weight: 600; color: #333; }
+
+        .direction-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+            color: white;
+        }
+        .direction-up { background: #28a745; }
+        .direction-down { background: #dc3545; }
+        .direction-neutral { background: #ffc107; color: #333; }
+
+        .stock-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .stock-tag {
+            display: inline-block;
+            background: #f0f7ff;
+            color: #667eea;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.85em;
+            border: 1px solid #667eea;
+        }
+
+        /* ===== 投資策略卡 ===== */
+        .strategy-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+        .strategy-card h3 { font-size: 1.5em; margin-bottom: 20px; color: #fff; }
+        .rating { font-size: 2em; font-weight: 700; margin: 20px 0; }
+        .action-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .action-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid;
+            transition: all 0.3s;
+        }
+        .action-item:hover { background: rgba(255, 255, 255, 0.25); transform: translateX(5px); }
+        .action-item.add { border-left-color: #28a745; }
+        .action-item.hold { border-left-color: #ffc107; }
+        .action-item.reduce { border-left-color: #dc3545; }
+        .action-item.avoid { border-left-color: #999; }
+        .action-icon { font-size: 1.5em; margin-bottom: 10px; }
+        .action-label { font-weight: 600; margin-bottom: 5px; }
+        .action-stocks { font-size: 0.9em; opacity: 0.9; }
+
+        /* ===== 事件日曆 ===== */
+        .event-timeline { margin-top: 20px; position: relative; padding-left: 30px; }
+        .event-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+        .event-item { margin-bottom: 30px; position: relative; padding-left: 30px; }
+        .event-item::before {
+            content: '';
+            position: absolute;
+            left: -16.5px; top: 5px;
+            width: 12px; height: 12px;
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 50%;
+        }
+        .event-date { font-weight: 700; color: #667eea; font-size: 1.1em; margin-bottom: 5px; }
+        .event-title { font-weight: 600; color: #333; margin-bottom: 8px; }
+        .event-importance { display: inline-block; font-size: 0.85em; color: #ffc107; font-weight: 600; }
+        .event-description { color: #666; font-size: 0.95em; margin-top: 8px; line-height: 1.6; }
+
+        .note {
+            margin-top: 20px;
+            padding: 18px 20px;
+            background: #f9fbff;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            color: #555;
+            font-size: 0.95em;
+        }
+        .note ul { margin: 10px 0 0 20px; line-height: 1.8; }
+
+        /* ===== 頁腳 ===== */
+        .footer {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ===== 響應式 ===== */
+        @media (max-width: 768px) {
+            .header { padding: 40px 20px; }
+            .header h1 { font-size: 2em; }
+            .section { padding: 20px; }
+            .viewpoint-grid { grid-template-columns: 1fr; }
+            .action-list { grid-template-columns: 1fr; }
+            .market-indicators th, .market-indicators td { padding: 12px 8px; font-size: 0.9em; }
+            .industry-table th, .industry-table td { padding: 12px 8px; font-size: 0.9em; }
+        }
+
+        /* ===== 可摺疊區塊 ===== */
+        .collapsible-section { margin-top: 20px; }
+        .collapsible-header {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 15px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        .collapsible-header:hover { background: linear-gradient(135deg, #e6f0ff 0%, #d4e8ff 100%); }
+        .collapsible-header.active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-color: #667eea; }
+        .collapsible-content {
+            display: none;
+            padding: 20px;
+            background: #f9fbff;
+            border: 1px solid #e0e8ff;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            animation: slideDown 0.3s ease-out;
+        }
+        .collapsible-content.show { display: block; }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a class="back-link" href="../../index.html">← 回到歷史報告列表</a>
+
+        <!-- 頭部 -->
+        <div class="header">
+            <div class="header-content">
+                <h1>📊 財經晨報 Pro</h1>
+                <div class="header-subtitle">機構級研究日報 ─ 開盤前市場掃描</div>
+                <div class="header-date">📅 2026-12-23 星期三</div>
+            </div>
+        </div>
+
+        <!-- 導航標籤 -->
+        <div class="nav-tabs">
+            <div class="nav-tab active">📈 市場觀點</div>
+            <div class="nav-tab">🌍 全球市況</div>
+            <div class="nav-tab">🏭 台股焦點</div>
+            <div class="nav-tab">💰 資金流向</div>
+            <div class="nav-tab">📅 事件日曆</div>
+        </div>
+
+<!-- ===== 1. 市場觀點 ===== -->
+        <div class="section">
+            <h2>📈 市場觀點</h2>
+            <p>今日（12 月 23 日）觀察重點：美股週二（22 日）出現明顯的「科技殺、傳產撐」結構性修正——道瓊幾乎持平，但那斯達克下跌 1.08%，費城半導體指數單日崩跌 4.57%（-462.98 點）收 9,662.63 點，一日之間把 12 月 18 日以來的漲幅全數還原。導火線有二：美國國會通過《2026 年出口管制現代化法案》送交白宮等待簽署，以及 S&amp;P Global 將輝達長期信用評等由 AA 下調至 AA-。台股昨日已重挫 853 點失守月線，夜盤再跌 334 點，今日開盤跳空低開機率高，38,000 點整數關卡成為多方防線。</p>
+
+            <div class="viewpoint-grid">
+                <!-- 利多1 -->
+                <div class="viewpoint-card bullish">
+                    <div class="viewpoint-header">
+                        <div class="viewpoint-badge bullish">利多</div>
+                    </div>
+                    <div class="viewpoint-title">💪 台積電 ADR 逆勢仍溢價 7.22%，現貨跌深有套利與 ETF 買盤支撐</div>
+
+                    <div class="viewpoint-item">
+                        <div class="viewpoint-item-label">📰 事件</div>
+                        <div class="viewpoint-item-content">
+                            台積電 ADR（TSM）12 月 22 日收 347.09 美元、下跌約 3%，換算台股價格約 2,299.78 元，較台股現貨收盤 2,145 元仍溢價 7.22%。同時間日月光 ADR 換算約 521.46 元（-4.58%）、聯電 ADR 換算約 84.55 元（-3.77%）。
+                        </div>
+                    </div>
+
+                    <div class="viewpoint-item">
+                        <div class="viewpoint-item-label">💥 市場影響</div>
+                        <div class="viewpoint-item-content">
+                            ADR 是台股現貨的先行定價。在費半崩跌 4.57% 的同時，台積電 ADR 僅跌約 3%，跌幅明顯小於指數，換算價仍高於現貨逾 7%，代表外資並未把台積電視為本輪法案利空的主要受災戶，反而在先進製程受惠的邏輯下持續給高評價。若今日現貨因情緒面跳空重挫，反而容易吸引套利買盤與市值型 ETF 被動資金進場承接，為 2,100 元整數關卡提供實質防守力道。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 利多2 -->
+                <div class="viewpoint-card bullish">
+                    <div class="viewpoint-header">
+                        <div class="viewpoint-badge bullish">利多</div>
+                    </div>
+                    <div class="viewpoint-title">🔄 外資期貨淨空單大減 2,322 口，現貨僅賣超 158 億元屬溫和調節</div>
+
+                    <div class="viewpoint-item">
+                        <div class="viewpoint-item-label">📰 事件</div>
+                        <div class="viewpoint-item-content">
+                            12 月 22 日三大法人合計賣超約 191.27 億元，其中外資及陸資賣超 158.11 億元（終止連買）、投信賣超 33.28 億元、自營商買超 0.12 億元。期貨籌碼方面，外資台指期未平倉淨空單減少 2,322 口、降至 105,166 口（多單增加 303 口、空單減少 2,019 口）。櫃買指數同日僅小跌 0.26% 收 304.01 點，相對大盤 -2.16% 明顯抗跌；上市上漲 453 檔對下跌 522 檔，差距不大。
+                        </div>
+                    </div>
+
+                    <div class="viewpoint-item">
+                        <div class="viewpoint-item-label">💥 市場影響</div>
+                        <div class="viewpoint-item-content">
+                            現貨賣超、期貨空單回補，是典型的調節而非全面出貨：若外資真心看空，期貨淨空單應同步擴增，昨日反而減少 2,322 口。搭配櫃買抗跌、漲跌家數接近，顯示資金正從電子權值轉往傳動元件、資安、網通與金融等族群輪動，而非全面撤離市場。這種結構調整比全面下殺健康得多，也意味指數下檔有承接力；若今晚 PCE 數據不差，盤面有機會以時間換空間的方式消化利空。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 利空1 -->
+                <div class="viewpoint-card bearish">
+                    <div class="viewpoint-header">
+                        <div class="viewpoint-badge bearish">利空</div>
+                    </div>
+                    <div class="viewpoint-title">⚠️ 費半單日崩跌 4.57%，輝達遭 S&amp;P 降評至 AA-</div>
+
+                    <div class="viewpoint-item">
+                        <div class="viewpoint-item-label">📰 事件</div>
+                        <div class="viewpoint-item-content">
+                            S&amp;P Global 將輝達（NVDA）長期信用評等由 AA 下調至 AA-，理由為「潛在出口管制違規與進行中的調查構成下行信用風險」，並提及「高階主管監督的缺失」，輝達股價收跌 4%。半導體族群全面下殺：AMD 跌逾 5%、英特爾近 4%、美光約 3%、博通逾 2%、高通約 2%，Marvell 盤中一度重挫 9%，VanEck 半導體 ETF（SMH）跌約 4%。費半指數收 9,662.63 點，單日蒸發 462.98 點。
+                        </div>
+                    </div>
+
+                    <div class="viewpoint-item">
+                        <div class="viewpoint-item-label">💥 市場影響</div>
+                        <div class="viewpoint-item-content">
+                            輝達遭降評屬於信評層級的新風險類別，而非單純的獲利預估調整——過去台系供應鏈與輝達高度連動，此次不只是股價修正，更牽動 AI 伺服器、ASIC 與高階封測供應鏈的評價面。費半一日回吐 12 月 18 日以來全部漲幅，等於市場用最快的速度重新定價「AI 估值＋出口管制合規成本」的雙重折價。今日台股電子權值、AI 伺服器組裝與散熱族群，將同步面臨跳空與賣壓測試。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 利空2 -->
+                <div class="viewpoint-card bearish">
+                    <div class="viewpoint-header">
+                        <div class="viewpoint-badge bearish">利空</div>
+                    </div>
+                    <div class="viewpoint-title">🚫 晶片管制法案送白宮待簽署，12 月消費者信心崩至 92.2</div>
+
+                    <div class="viewpoint-item">
+                        <div class="viewpoint-item-label">📰 事件</div>
+                        <div class="viewpoint-item-content">
+                            美國《2026 年出口管制現代化法案》（S.6088）：參議院週末無異議通過，眾議院週一（21 日）以 331 比 0 全票通過，已送白宮等待川普簽署。內容收緊中國取得先進 AI 晶片與半導體設備，並要求企業追蹤晶片流向以打擊走私、要求盟友擴大限制。另一方面，12 月美國消費者信心指數崩至 92.2（市場預期 103.7、前值 102.4），單月大跌 10.2 點，但 10 年期美債殖利率仍收在 5.023%，顯示市場對 1 月 Fed 升息的預期並未鬆動，交易員預估 1 月將升息 1 碼至 4.25%～4.50% 區間。
+                        </div>
+                    </div>
+
+                    <div class="viewpoint-item">
+                        <div class="viewpoint-item-label">💥 市場影響</div>
+                        <div class="viewpoint-item-content">
+                            法案簽署與否、細則如何界定「先進 AI 晶片」與設備，是台廠合規成本與中國營收暴露的直接變數。更棘手的是「消費信心崩、殖利率不降」的矛盾組合：景氣降溫但資金成本仍維持高檔，這種組合對高評價成長股最不利。10 年期殖利率守在 5% 之上，本益比壓縮的壓力就不會解除，也解釋了為何道瓊（傳產與防禦權值）能夠持平，而科技與半導體卻全面潰敗。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 中性 -->
+                <div class="viewpoint-card neutral">
+                    <div class="viewpoint-header">
+                        <div class="viewpoint-badge neutral">中性</div>
+                    </div>
+                    <div class="viewpoint-title">⚖️ 今晚 PCE 與 Q3 GDP 是考官，連假前量縮放大震盪</div>
+
+                    <div class="viewpoint-item">
+                        <div class="viewpoint-item-label">📰 事件</div>
+                        <div class="viewpoint-item-content">
+                            今晚（12 月 23 日）台北時間 21:30 公布 11 月 PCE 物價指數與第三季 GDP 第三次估計（前值 +4.3%）；23:00 公布新屋銷售（市場預期約 65.5～66 萬戶，前值 70.1 萬戶）。假期時程：12 月 24 日美股提前收盤（台北時間 12 月 25 日 02:00）；12 月 25 日台股（行憲紀念日）與美股（聖誕節）同步休市，台股 12 月 28 日恢復交易並辦理 12 月 23 日成交的交割。
+                        </div>
+                    </div>
+
+                    <div class="viewpoint-item">
+                        <div class="viewpoint-item-label">💥 市場影響</div>
+                        <div class="viewpoint-item-content">
+                            PCE 是聯準會最偏好的通膨指標。若數據低於預期、10 年期殖利率回落至 5% 下方，電子權值股有機會收斂跌幅，指數在 38,000 點附近築出短底；反之若 PCE 偏高，升息預期升溫將使費半的修正延續，指數可能直接失守 38,000 點並向季線尋求支撐。同時，VIX 僅 17.35，尚未出現系統性避險壓力，代表目前是類股輪動的修正、而非信心崩潰的崩盤。但連假前量能萎縮、流動性變差，尾盤與隔日開盤的波動都會被放大，操作上不宜以放大槓桿的方式賭方向。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 2. 全球市況 ===== -->
+        <div class="section">
+            <h2>🌍 全球市況</h2>
+            <p>以下數據為美股 2026 年 12 月 22 日（二）收盤、台股 12 月 22 日收盤、匯率與商品市場 12 月 22 日報價。</p>
+
+            <table class="market-indicators">
+                <thead>
+                    <tr>
+                        <th>類別</th>
+                        <th>指標</th>
+                        <th>收盤</th>
+                        <th>漲跌</th>
+                        <th>幅度</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="category" rowspan="5">美股<br>指數</td>
+                        <td class="indicator-name">道瓊工業指數</td>
+                        <td class="number">49,781.23</td>
+                        <td class="down">-18.60</td>
+                        <td class="down">-0.04%</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">標普 500 指數</td>
+                        <td class="number">7,318.07</td>
+                        <td class="down">約 -31</td>
+                        <td class="down">-0.42%</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">那斯達克指數</td>
+                        <td class="number">24,745.98</td>
+                        <td class="down">約 -270</td>
+                        <td class="down">-1.08%</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">費城半導體指數</td>
+                        <td class="number">9,662.63</td>
+                        <td class="down">-462.98</td>
+                        <td class="down">-4.57%</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">VIX 恐慌指數</td>
+                        <td class="number">17.35</td>
+                        <td class="up">+0.35</td>
+                        <td class="up">+2.06%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="category" rowspan="3">台股<br>市場</td>
+                        <td class="indicator-name">加權指數</td>
+                        <td class="number">38,667.49</td>
+                        <td class="down">-853.20</td>
+                        <td class="down">-2.16%</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">櫃買指數</td>
+                        <td class="number">304.01</td>
+                        <td class="down">-0.79</td>
+                        <td class="down">-0.26%</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">集中市場成交值</td>
+                        <td class="number">約 7,072～7,314 億元</td>
+                        <td class="down">放量下殺</td>
+                        <td class="down">賣壓沉重</td>
+                    </tr>
+
+                    <tr>
+                        <td class="category" rowspan="4">匯率<br>債市</td>
+                        <td class="indicator-name">美國 10 年期公債殖利率</td>
+                        <td class="number">5.023%</td>
+                        <td class="down">+1.4bp</td>
+                        <td class="down">仍在 5% 之上</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">美元指數（DXY）</td>
+                        <td class="number">106.11</td>
+                        <td class="down">-0.04%</td>
+                        <td class="down">小幅走軟</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">台指期夜盤</td>
+                        <td class="number">38,592</td>
+                        <td class="down">-334</td>
+                        <td class="down">-0.86%</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">台積電 ADR 換算價</td>
+                        <td class="number">約 2,299.78 元</td>
+                        <td class="up">溢價 7.22%</td>
+                        <td class="up">現貨收 2,145 元</td>
+                    </tr>
+
+                    <tr>
+                        <td class="category" rowspan="3">商品<br>其他</td>
+                        <td class="indicator-name">國際油價</td>
+                        <td class="number">高檔震盪</td>
+                        <td class="down">油價攀升</td>
+                        <td class="down">令利率前景複雜化</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">現貨黃金</td>
+                        <td class="number">約 4,385 美元/盎司</td>
+                        <td class="down">自兩個月高位回落</td>
+                        <td class="down">盤中小跌 0.1%</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">美國 12 月消費者信心</td>
+                        <td class="number">92.2</td>
+                        <td class="down">-10.2 點</td>
+                        <td class="down">遠低於預期 103.7</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>🇺🇸 美股焦點個股</h3>
+            <div class="stock-tags">
+                <span class="stock-tag up">道瓊僅跌 0.04%</span>
+                <span class="stock-tag down">輝達 -4%</span>
+                <span class="stock-tag down">AMD -5% 以上</span>
+                <span class="stock-tag down">英特爾 -4% 附近</span>
+                <span class="stock-tag down">美光 -3%</span>
+                <span class="stock-tag down">博通 -2% 以上</span>
+                <span class="stock-tag down">高通 -2%</span>
+                <span class="stock-tag down">Marvell 盤中 -9%</span>
+                <span class="stock-tag down">半導體 ETF（SMH）-4%</span>
+                <span class="stock-tag down">台積電 ADR -3%</span>
+                <span class="stock-tag down">日月光 ADR -4.58%</span>
+                <span class="stock-tag down">聯電 ADR -3.77%</span>
+            </div>
+
+            <p class="note">📌 觀察：S&amp;P Global 將輝達長期信用評等由 AA 下調至 AA-，理由點名「潛在出口管制違規與進行中的調查」及「高階主管監督缺失」。這是本輪修正中層級最高的一次信用面警訊——過去市場習慣用獲利預估看輝達，這次則觸及公司治理與合規風險，對 AI 供應鏈評價面的影響，會比單純財報不如預期更持久。</p>
+        </div>
+
+        <!-- ===== 3. 台股焦點 ===== -->
+        <div class="section">
+            <h2>🏭 台股焦點</h2>
+            <p>台股 12 月 22 日開在 39,224.14 點，盤中一度翻紅至 39,538.62 點後一路走低，終場重挫 853.20 點（-2.16%）收 38,667.49 點，失守 39,000 關卡與月線，回吐 12 月 21 日單日大漲 1,083.31 點近八成漲幅。以下為產業面向解析與今日觀察重點。</p>
+
+            <table class="industry-table">
+                <thead>
+                    <tr>
+                        <th>產業族群</th>
+                        <th>今日方向</th>
+                        <th>關鍵觀察</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>晶圓代工／先進製程</td>
+                        <td class="down">偏空但有撐</td>
+                        <td>台積電現股收 2,145 元（-50 元），但 ADR 折算仍溢價 7.22%，2,100 元整數關卡為多方最後防線，跌深易有套利與 ETF 買盤。</td>
+                    </tr>
+                    <tr>
+                        <td>半導體設備／材料</td>
+                        <td class="down">偏空</td>
+                        <td>法案明確要求盟友擴大限制對中國出售半導體製造設備，加上費半崩跌 4.57%，設備與耗材族群賣壓最重。</td>
+                    </tr>
+                    <tr>
+                        <td>IC 設計／手機晶片</td>
+                        <td class="down">偏空</td>
+                        <td>高通 -2%、Marvell 盤中 -9%，中國營收比重高的手機晶片與成熟製程設計廠合規風險升溫。</td>
+                    </tr>
+                    <tr>
+                        <td>AI 伺服器／散熱／電源</td>
+                        <td class="down">偏空震盪</td>
+                        <td>輝達遭降評觸及治理風險，AI 伺服器與 ASIC 供應鏈估值短線受壓，但 AI 資本支出主軸未變，急跌可分批佈局。</td>
+                    </tr>
+                    <tr>
+                        <td>記憶體</td>
+                        <td class="down">中性偏空</td>
+                        <td>美光跌約 3%，未直接受法案衝擊，觀察報價走勢與 AI 伺服器 HBM 需求是否撐住。</td>
+                    </tr>
+                    <tr>
+                        <td>封測／成熟製程</td>
+                        <td class="down">偏空</td>
+                        <td>日月光 ADR 換算 -4.58%、聯電 ADR -3.77%，晶片流向追蹤要求提高出口合規成本，短線觀望。</td>
+                    </tr>
+                    <tr>
+                        <td>傳動元件／資安／網通</td>
+                        <td class="up">偏多</td>
+                        <td>資金明顯輪動至此，櫃買僅小跌 0.26% 相對抗跌，上市漲跌家數 453 比 522 差距有限，為今日多頭觀察焦點。</td>
+                    </tr>
+                    <tr>
+                        <td>金融／防禦型傳產</td>
+                        <td class="up">偏多</td>
+                        <td>道瓊幾乎持平，防禦與傳產撐盤；10 年期殖利率維持 5% 高檔有利金融利差，惟需留意油價上漲對成本端的壓力。</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>📊 盤勢結構解析</h3>
+            <p><strong>一、跳空低開機率極高：</strong>費半 -4.57%、台積電 ADR -3%、台指期夜盤再跌 334 點（盤中一度急殺至 38,067 點），三項訊號指向今日開盤跳空低開。第一道防線為 38,000 點整數關卡與夜盤低點 38,067 點，跌破則須觀察量能是否進一步擴大。</p>
+            <p><strong>二、費半一日回吐全月漲幅：</strong>費半由 12 月 17 日的 10,180 點推到 12 月 21 日的 10,125.62 點，12 月 22 日一日回吐至 9,662.63 點，等於把 12 月 18 日以來漲幅全數還掉。這種單日全數還原的走法，通常需要數個交易日修復，而非隔日就能出現 V 型反轉。</p>
+            <p><strong>三、現貨賣超但期貨不追空：</strong>外資現貨賣超 158.11 億元（終止連買），但台指期淨空單反而減少 2,322 口至 105,166 口，屬現貨調節、期貨不追空的背離。105,166 口的淨空單仍在高位，意味反彈易遇賣壓，但外資並未進一步加碼看空。</p>
+            <p><strong>四、連假前量能萎縮：</strong>12 月 25 日台股（行憲紀念日）與美股（聖誕節）同步休市，今日起進入連假前的量縮時段。流動性變差會放大震盪與尾盤波動，指數容易出現開低走高、尾盤翻黑的當沖格局。</p>
+        </div>
+
+        <!-- ===== 4. 資金流向 ===== -->
+        <div class="section">
+            <h2>💰 資金流向</h2>
+            <p>以下為 2026 年 12 月 22 日台股集中市場、櫃買市場與期貨籌碼動向。</p>
+
+            <table class="market-indicators">
+                <thead>
+                    <tr>
+                        <th>項目</th>
+                        <th>金額／數據</th>
+                        <th>方向</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="indicator-name">外資及陸資（上市）</td>
+                        <td class="number">賣超 158.11 億元</td>
+                        <td class="down">終止連買</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">投信</td>
+                        <td class="number">賣超 33.28 億元</td>
+                        <td class="down">年底作帳前調節</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">自營商</td>
+                        <td class="number">買超 0.12 億元</td>
+                        <td class="up">幾乎持平</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">三大法人合計</td>
+                        <td class="number">賣超約 191.27 億元</td>
+                        <td class="down">溫和調節</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">外資台指期未平倉淨空單</td>
+                        <td class="number">105,166 口（-2,322 口）</td>
+                        <td class="up">小幅回補</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">集中市場成交值</td>
+                        <td class="number">約 7,072～7,314 億元</td>
+                        <td class="down">放量下殺</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">櫃買指數</td>
+                        <td class="number">304.01（-0.26%）</td>
+                        <td class="up">中小型股相對抗跌</td>
+                    </tr>
+                    <tr>
+                        <td class="indicator-name">台積電 ADR 溢價</td>
+                        <td class="number">7.22%</td>
+                        <td class="up">外資未全面看壞</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>🔍 資金訊號解讀</h3>
+            <p><strong>外資「賣現貨、補期貨」的背離：</strong>現貨賣超 158 億元屬於溫和調節，期貨淨空單同時減少 2,322 口（空單減少 2,019 口、多單增加 303 口），顯示外資在期貨端並未追空。若今日現貨持續賣超、但期貨空單同步回補，代表這是換股操作而非看空離場。</p>
+            <p><strong>投信賣超 33.28 億元：</strong>年底作帳行情通常在前一年度績效結算前有買盤，但昨日出現賣超，可能是先調節漲多持股、待低檔再買回。若今日投信轉為買超，代表年底作帳買盤正式啟動，對中小型股（櫃買）的支撐力道會強於權值股。</p>
+            <p><strong>量能放大而非萎縮：</strong>昨日成交值約 7,072～7,314 億元，高於前一交易日量縮後的區間下緣，屬於放量下殺而非無量下跌。放量下跌代表籌碼確實在換手（賣方出貨、買方接手），但也代表短線需要更多時間消化套牢籌碼。</p>
+            <p><strong>資金輪動的路徑：</strong>上市上漲 453 檔對下跌 522 檔，差距遠小於指數跌幅所隱含的全面性賣壓，配合櫃買僅跌 0.26%，清楚顯示資金正由電子權值（晶圓代工、設備、IC 設計）流向傳動元件、資安、網通與金融。這個輪動方向就是今日選股的主軸。</p>
+        </div>
+
+        <!-- ===== 5. 事件日曆 ===== -->
+        <div class="section">
+            <h2>📅 事件日曆</h2>
+            <p>本週為耶誕節短交易週，事件密度不高但關鍵性強，且連假前後台美股休市時程不同步，需特別留意交割與流動性安排。以下為未來一週重要時程（台北時間）。</p>
+
+            <div class="event-timeline">
+                <div class="event-item">
+                    <div class="event-date">12 月 23 日（三）</div>
+                    <div class="event-title">台股月線保衛戰，觀察 38,000 點與夜盤低點 38,067 點</div>
+                    <div class="event-description">加權指數昨日收 38,667.49 點已失守月線，夜盤再跌 334 點至 38,592 點、盤中低點 38,067 點。今日開盤跳空低開機率高，第一道防線為 38,000 點整數關卡，能否在兩日內收復月線為技術面關鍵。同時觀察外資是否由賣轉買、投信年底作帳買盤是否延續。</div>
+                    <div class="event-importance high">重要性：極高</div>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-date">12 月 23 日（三）21:30</div>
+                    <div class="event-title">美國 11 月 PCE 物價指數、第三季 GDP 第三次估計</div>
+                    <div class="event-description">PCE 為聯準會最偏好的通膨指標，同日公布第三季 GDP 第三次估計（前值 +4.3%）。目前 10 年期殖利率守在 5.023%，市場預估 1 月 Fed 升息 1 碼機率仍高。若 PCE 低於預期、殖利率回落，電子權值有機會收斂跌幅；若高於預期，升息預期升溫將使費半修正延續。</div>
+                    <div class="event-importance high">重要性：極高</div>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-date">12 月 23 日（三）23:00</div>
+                    <div class="event-title">美國新屋銷售</div>
+                    <div class="event-description">市場預期約 65.5～66 萬戶，前值 70.1 萬戶。在 12 月消費者信心指數崩至 92.2 的背景下，房市數據若同步走弱，將強化景氣降溫但利率不降的停滯性擔憂。</div>
+                    <div class="event-importance medium">重要性：中</div>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-date">12 月 24 日（四）</div>
+                    <div class="event-title">美股提前收盤（台北時間 12 月 25 日 02:00 收盤）</div>
+                    <div class="event-description">美股提前於美東時間下午 1 時收盤，台股正常交易。長假前流動性下降，尾盤波動容易被放大，且美股 24 日的收盤價將成為 12 月 28 日台股開盤的外部指引。</div>
+                    <div class="event-importance medium">重要性：中</div>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-date">12 月 25 日（五）</div>
+                    <div class="event-title">台股行憲紀念日休市、美股聖誕節休市</div>
+                    <div class="event-description">台股與美股同步休市，為本週唯一完全無交易的交易日。12 月 23 日成交的股票將於 12 月 28 日辦理交割，須留意交割資金安排。</div>
+                    <div class="event-importance medium">重要性：中</div>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-date">12 月 28 日（一）</div>
+                    <div class="event-title">台股恢復交易，辦理 12 月 23 日成交交割</div>
+                    <div class="event-description">長假後首個交易日，需消化美股 12 月 24 日提前收盤與 25 日休市期間的國際消息。若期間費半與輝達 ADR 止穩，台股有機會出現補漲；若國際情勢惡化，跳空壓力將集中反映。</div>
+                    <div class="event-importance high">重要性：高</div>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-date">2027 年 1 月</div>
+                    <div class="event-title">聯準會 FOMC 會議，升息 1 碼預期達 4.25%～4.50%</div>
+                    <div class="event-description">依目前市場定價，交易員預期 1 月將升息 1 碼至 4.25%～4.50% 區間。若 11 月 PCE 顯示通膨壓力緩和，升息機率將下降，對高評價科技股將是關鍵的評價面轉折。</div>
+                    <div class="event-importance high">重要性：高</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 投資策略 ===== -->
+        <div class="section">
+            <h2>🎯 投資策略與操作清單</h2>
+
+            <div class="strategy-card">
+                <h3>核心觀點：先防守 38,000 點，再談反彈；用族群輪動取代指數押注</h3>
+                <p>費半單日崩跌 4.57%、輝達遭降評、晶片法案送白宮待簽署三項利空同時發酵，加上 10 年期美債殖利率守在 5% 之上，指數短期難有 V 型反轉的條件。但外資期貨淨空單減少 2,322 口、櫃買相對抗跌、漲跌家數差距有限，顯示這是類股輪動的修正、而非信心崩潰的崩盤——VIX 僅 17.35 也印證了這點。操作主軸應為：以 38,000 點為防守底線控制部位，將資金由法案受害族群（設備、手機晶片、成熟製程）轉往資金輪動族群（傳動元件、資安、網通、金融），並保留現金等待今晚 PCE 與連假後的方向確認。</p>
+            </div>
+
+            <h3>📋 今日操作清單</h3>
+            <div class="action-list">
+                <div class="action-item">
+                    <div class="action-icon">1️⃣</div>
+                    <div class="action-label">持股水位</div>
+                    <div class="action-stocks">降至中性偏保守水位約 40%～50%。開盤跳空低開機率高，不宜在開盤第一根大量搶反彈；若指數跌至 38,000 點附近且量能未失控放大，可分批小幅加碼。</div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-icon">2️⃣</div>
+                    <div class="action-label">加碼方向</div>
+                    <div class="action-stocks">資金輪動受惠族群：傳動元件、資安軟體、網通設備、金融權值。另有先進製程晶圓代工（ADR 溢價 7.22% 提供套利支撐）與 AI 伺服器供應鏈的急跌分批佈局機會。</div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-icon">3️⃣</div>
+                    <div class="action-label">減碼方向</div>
+                    <div class="action-stocks">半導體設備與耗材（法案要求盟友擴大限制設備銷中）、手機晶片與成熟製程 IC 設計、封測（日月光 ADR -4.58%）。反彈至月線附近應視為減碼機會。</div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-icon">4️⃣</div>
+                    <div class="action-label">技術觀察點</div>
+                    <div class="action-stocks">支撐：38,000 點整數關卡（夜盤低點 38,067 點）→ 季線；壓力：38,667 點（昨收）→ 月線 → 39,000 點。台積電支撐 2,100 元整數，失守則指數壓力加重。櫃買 304.01 點為中小型股強弱指標。</div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-icon">5️⃣</div>
+                    <div class="action-label">量能觀察</div>
+                    <div class="action-stocks">昨日放量下殺。今日若成交值萎縮至 6,500 億元以下且指數收斂跌幅，代表賣壓宣洩完畢、有利築底；若再度放量跌破 38,000 點，則須果斷降低部位。</div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-icon">6️⃣</div>
+                    <div class="action-label">風險提醒</div>
+                    <div class="action-stocks">① 輝達降評後是否引發其他 AI 供應鏈的信評或治理面檢視；② 川普是否簽署法案及其細則如何界定先進 AI 晶片與設備；③ 今晚 PCE 若高於預期，1 月升息預期升溫將壓縮本益比；④ 10 年期殖利率守在 5% 之上對高評價股的持續壓力；⑤ 12 月 25 日台美股同步休市，連假前流動性下降會放大尾盤波動。</div>
+                </div>
+            </div>
+        </div>
+
+                <!-- 頁腳 -->
+        <div class="footer">
+            <p>📊 本報告由 Hermes AI Agent 根據公開市場資訊自動生成，僅供參考之用</p>
+            <p>📍 數據來源：證交所公開資訊、櫃買中心、公開媒體市場彙整（美股 2026-12-22 收盤、台股 2026-12-22 收盤）</p>
+            <p style="margin-top: 15px; color: #999; font-size: 0.85em;">
+                ⚠️ <strong>免責聲明：</strong>本報告不構成投資建議。投資決策應諮詢專業理財顧問，投資者應自行承擔投資風險。
+            </p>
+            <p style="margin-top: 10px; font-size: 0.85em;">📅 生成時間：2026-12-23（台北時間）｜下次更新：2026-12-24</p>
+        </div>
+    </div>
+
+    <script>
+        // 導航標籤切換內容區塊
+        document.querySelectorAll('.nav-tab').forEach((tab, index) => {
+            tab.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(section => {
+                    section.style.display = 'none';
+                    section.style.animation = 'none';
+                });
+                this.classList.add('active');
+                const sections = document.querySelectorAll('.section');
+                if (sections[index]) {
+                    sections[index].style.display = 'block';
+                    sections[index].style.animation = 'slideUp 0.5s ease-out';
+                }
+            });
+        });
+
+        // 初始化：只顯示第一個 section
+        document.querySelectorAll('.section').forEach((section, i) => {
+            section.style.display = (i === 0) ? 'block' : 'none';
+        });
+
+        // 可摺疊區塊
+        document.querySelectorAll('.collapsible-header').forEach(header => {
+            header.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const content = this.nextElementSibling;
+                if (content && content.classList.contains('collapsible-content')) {
+                    content.classList.toggle('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
