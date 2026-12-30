@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 每日財經晨報 — 2026年12月30日</title>
+<style>
+    :root{
+        --p1:#667eea; --p2:#764ba2;
+        --bull:#e8f7ee; --bull-b:#16a34a;
+        --bear:#fdecec; --bear-b:#dc2626;
+        --neu:#eef2ff; --neu-b:#4f46e5;
+        --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    }
+    *{box-sizing:border-box;}
+    body{
+        margin:0; padding:0; color:var(--ink);
+        font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",Helvetica,Arial,sans-serif;
+        background:linear-gradient(180deg,#f7f8ff 0%,#f2f3fb 100%);
+        line-height:1.75;
+    }
+    header{
+        background:linear-gradient(135deg,var(--p1) 0%,var(--p2) 100%);
+        color:#fff; padding:38px 20px 30px; text-align:center;
+        box-shadow:0 6px 22px rgba(102,126,234,.28);
+    }
+    header h1{margin:0 0 8px; font-size:1.9rem; letter-spacing:.5px;}
+    header .sub{opacity:.92; font-size:.98rem;}
+    header .chips{margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center;}
+    header .chip{
+        background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35);
+        padding:4px 12px; border-radius:999px; font-size:.82rem;
+    }
+    .wrap{max-width:960px; margin:0 auto; padding:0 16px 60px;}
+    nav.tabs{
+        display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+        margin:-22px auto 26px; position:relative; z-index:5;
+    }
+    nav.tabs button{
+        cursor:pointer; border:none; border-radius:10px 10px 0 0;
+        padding:12px 18px; font-size:.95rem; font-weight:700; color:#4b5563;
+        background:#ffffff; box-shadow:0 -2px 10px rgba(31,41,55,.06);
+        transition:.18s;
+    }
+    nav.tabs button:hover{color:var(--p2);}
+    nav.tabs button.active{
+        background:linear-gradient(135deg,var(--p1),var(--p2)); color:#fff;
+        box-shadow:0 6px 16px rgba(118,75,162,.35);
+    }
+    section.panel{display:none; animation:fade .25s ease-in;}
+    section.panel.active{display:block;}
+    @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+    .card{
+        background:#fff; border-radius:14px; padding:22px 22px 18px;
+        box-shadow:0 4px 16px rgba(31,41,55,.07); margin-bottom:18px;
+        border:1px solid #eef0f6;
+    }
+    .card h2{
+        margin:0 0 14px; font-size:1.18rem; color:var(--p2);
+        border-left:5px solid var(--p1); padding-left:10px;
+    }
+    .card h3{margin:18px 0 8px; font-size:1.03rem; color:#374151;}
+    .view{
+        border-radius:12px; padding:14px 16px; margin-bottom:12px;
+        border-left:6px solid var(--neu-b); background:var(--neu);
+    }
+    .view.bull{border-left-color:var(--bull-b); background:var(--bull);}
+    .view.bear{border-left-color:var(--bear-b); background:var(--bear);}
+    .view .tag{font-weight:800; font-size:.86rem; display:inline-block; margin-bottom:4px;}
+    .view.bull .tag{color:var(--bull-b);}
+    .view.bear .tag{color:var(--bear-b);}
+    .view .tag.neu{color:var(--neu-b);}
+    .view p{margin:2px 0 0;}
+    .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin:6px 0 4px;}
+    .kpi{background:#fafaff; border:1px solid var(--line); border-radius:12px; padding:12px 14px;}
+    .kpi .lab{font-size:.8rem; color:var(--muted);}
+    .kpi .val{font-size:1.18rem; font-weight:800;}
+    .up{color:#dc2626;} .down{color:#16a34a;} .flat{color:#4b5563;}
+    table{width:100%; border-collapse:collapse; margin:10px 0; font-size:.92rem;}
+    th{background:#f3f4ff; color:#4338ca; text-align:left; padding:9px 10px; font-size:.86rem;}
+    td{padding:9px 10px; border-bottom:1px solid var(--line);}
+    tr:hover td{background:#fafbff;}
+    ul.clean{padding-left:20px; margin:8px 0;}
+    ul.clean li{margin:6px 0;}
+    .check{list-style:none; padding:0; margin:8px 0;}
+    .check li{
+        background:#f8f9ff; border:1px dashed #c7d2fe; border-radius:10px;
+        padding:10px 14px; margin:8px 0;
+    }
+    .note{font-size:.84rem; color:var(--muted); margin-top:10px;}
+    .back-link{
+        display:inline-block; margin-top:6px; color:var(--p2); font-weight:700; text-decoration:none;
+    }
+    .back-link:hover{text-decoration:underline;}
+    .calendar{border-left:4px solid var(--p1); padding-left:14px; margin:10px 0;}
+    .calendar .ev{margin:0 0 10px;}
+    .calendar .ev b{color:var(--p2);}
+    footer{text-align:center; color:var(--muted); font-size:.82rem; padding:24px 16px 40px;}
+    @media(max-width:600px){
+        header h1{font-size:1.4rem;}
+        nav.tabs button{padding:10px 12px; font-size:.85rem;}
+        .card{padding:18px 15px;}
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>📊 每日財經晨報 Pro</h1>
+    <div class="sub">2026 年 12 月 30 日（週三）｜台股 2026 封關倒數第 2 個交易日</div>
+    <div class="chips">
+        <span class="chip">加權指數 38,774.44（+2.39%）</span>
+        <span class="chip">台積電 2,140 元（+0.94%）</span>
+        <span class="chip">費半 9,634.80（−1.94%）</span>
+        <span class="chip">美 10 年殖利率 5.06%</span>
+        <span class="chip">WTI 78.93 美元</span>
+    </div>
+</header>
+
+<div class="wrap">
+    <nav class="tabs">
+        <button class="active" onclick="showTab(event,'p1')">📈 市場觀點</button>
+        <button onclick="showTab(event,'p2')">🌍 全球市況</button>
+        <button onclick="showTab(event,'p3')">🏭 台股焦點</button>
+        <button onclick="showTab(event,'p4')">💰 資金流向</button>
+        <button onclick="showTab(event,'p5')">📅 事件日曆</button>
+    </nav>
+
+    <!-- ============ 市場觀點 ============ -->
+    <section id="p1" class="panel active">
+        <div class="card">
+            <h2>📈 今日市場觀點</h2>
+
+            <div class="view bull">
+                <span class="tag">▲ 利多｜年底作帳行情發威，加權指數大漲 904 點、一舉收復三道關卡</span>
+                <p>台積電領軍，載板三雄欣興、景碩、南電齊攻漲停，聯發科大漲 5.76%、鴻海漲 2.69%，加權指數終場收 38,774.44 點、上漲 904.10 點（+2.39%），盤中最高 39,303 點（一度大漲 1,058 點）、最低 38,613 點，同步收復 38,000 點整數關卡、5 日線 38,125 點與月線 38,741.75 點。上漲家數 1,458 家、下跌 352 家（上漲占比 80.6%），櫃買指數大漲 4.11% 重返 300 點，呈現「報復性強彈」格局。</p>
+            </div>
+
+            <div class="view bull">
+                <span class="tag">▲ 利多｜三大法人同步大買 378 億元，外資連四買超 224.44 億元</span>
+                <p>外資及陸資買超 224.44 億元（連四買，較前一交易日 14.66 億元大幅擴增）、投信買超 80.55 億元、自營商買超 73.43 億元，三大法人合計買超 378.42 億元。投信認養股與集團股同步表態，內資作帳與外資回補共振，是本波彈升的主要推手。</p>
+            </div>
+
+            <div class="view bear">
+                <span class="tag">▲ 利空｜美股回吐、標普 500 出現「死亡交叉」，台股開盤承壓</span>
+                <p>美股 12/29 四大指數全面收黑並連跌第二天：道瓊 50,455.94 點（−0.05%）、標普 500 收 7,393.40 點（−0.34%）、那斯達克 24,936.33 點（−0.61%）失守 25,000 點、費城半導體指數 9,634.80 點（−1.94%）。標普 500 的 50 日均線跌破 200 日均線形成死亡交叉，美光重挫 4.54%、台積電 ADR 跌 1.56% 收 342.59 美元，昨日反彈力道幾乎全數回吐。台指期夜盤收 38,709 點已低於現貨收盤 38,774 點，今日指數大概率承壓、回測月線 38,741 點附近。</p>
+            </div>
+
+            <div class="view bear">
+                <span class="tag">▲ 利空｜10 年期美債殖利率連九升至 5.06%，美元指數 106.8 高檔</span>
+                <p>美 10 年期公債殖利率尾盤約 5.06%（盤中最高 5.105%，近四週新高）、30 年期約 5.46%，美元指數續揚至 106.78～106.82，為近一年多高檔。市場對通膨黏著與 2027 年利率路徑重新定價，聯準會 2027 年 1 月升息 1 碼機率約 82%～85%、3 月約 64%，高利率環境對高本益比 AI 族群的評價形成直接壓力。</p>
+            </div>
+
+            <div class="view">
+                <span class="tag neu">● 中性｜晶片出口管制法案 1/1 前後自動生效，利空與利空鈍化並存</span>
+                <p>川普表明不簽署也不否決《出口管制現代化法案》，法案將於 1 月 1 日至 2 日前後自動成為法律，嚴格限制先進 AI 晶片（含輝達 Blackwell 系列）對中國出口並要求追蹤晶片流向，ASML 等設備商中國維修業務受限。同時市場憂慮北京以稀土出口管制反制，稀土概念股逆勢走強。道瓊僅跌 0.05%、VIX 僅 15.73，顯示這是「晶片股修正」而非全面風險撤退。</p>
+            </div>
+
+            <h3>今日操盤主軸</h3>
+            <p>指數昨日強彈至 38,774 點、月線 38,741 點之上，但美股費半重挫 1.94%、台指期夜盤收 38,709 點，今日開盤承壓。主情境為月線附近的攻防戰：台積電現貨若跌破 2,100 元，指數月線大概守不住；反之若能迅速翻紅，可視為 ADR 跌幅過度反應。封關前夕觀察外資現貨買超能否維持百億級、外資台指期淨空單（目前 101,994 口）是否續增突破 10.5 萬口，以及中小型股是否補量跟上——這決定本波是「純作帳」還是「結構修復」。</p>
+
+            <div class="kpis">
+                <div class="kpi"><div class="lab">加權指數（12/29）</div><div class="val up">38,774.44</div><div class="lab up">+904.10（+2.39%）</div></div>
+                <div class="kpi"><div class="lab">盤中區間</div><div class="val">38,613 ～ 39,303</div><div class="lab">高低差約 690 點</div></div>
+                <div class="kpi"><div class="lab">上市總成交金額</div><div class="val">5,415.77 億</div><div class="lab">量能未同步放大</div></div>
+                <div class="kpi"><div class="lab">櫃買指數</div><div class="val up">300.75</div><div class="lab up">+4.11%</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 全球市況 ============ -->
+    <section id="p2" class="panel">
+        <div class="card">
+            <h2>🌍 全球市場指標</h2>
+            <table>
+                <tr><th>市場 / 指標</th><th>收盤價</th><th>漲跌</th><th>觀察重點</th></tr>
+                <tr><td>道瓊工業指數</td><td>50,455.94 點</td><td class="down">−0.05%（−25.98 點）</td><td>傳統與金融類股相對抗跌</td></tr>
+                <tr><td>標普 500 指數</td><td>7,393.40 點</td><td class="down">−0.34%（−25.57 點）</td><td>50 日線跌破 200 日線，出現死亡交叉</td></tr>
+                <tr><td>那斯達克指數</td><td>24,936.33 點</td><td class="down">−0.61%（−154.30 點）</td><td>失守 25,000 點關卡</td></tr>
+                <tr><td>費城半導體指數</td><td>9,634.80 點</td><td class="down">−1.94%</td><td>美光 −4.54%、安謀 −4%、艾司摩爾 −2%</td></tr>
+                <tr><td>台積電 ADR</td><td>342.59 美元</td><td class="down">−1.56%</td><td>跌幅仍小於費半，相對抗跌</td></tr>
+                <tr><td>美 10 年期公債殖利率</td><td>約 5.06%（盤中 5.105%）</td><td class="up">連九升</td><td>壓抑高本益比電子股評價</td></tr>
+                <tr><td>美 30 年期公債殖利率</td><td>約 5.46%</td><td class="up">高檔</td><td>長天期利率偏高</td></tr>
+                <tr><td>美元指數（DXY）</td><td>106.78 ～ 106.82</td><td class="up">+0.35% ～ +0.39%</td><td>近一年多高檔，新興市場承壓</td></tr>
+                <tr><td>VIX 恐慌指數</td><td>15.73</td><td class="up">+1.94%</td><td>未見全面風險撤退</td></tr>
+                <tr><td>布蘭特原油</td><td>89.37 美元</td><td class="down">−0.87%</td><td>失守 90 美元、美元走強與獲利了結</td></tr>
+                <tr><td>原油（WTI）</td><td>78.93 美元</td><td class="down">−1.2%</td><td>油價回落利航空、航運</td></tr>
+                <tr><td>黃金</td><td>下跌</td><td class="down">走低</td><td>美元走強壓抑貴金屬</td></tr>
+            </table>
+            <p class="note">資料為 2026/12/29 美股收盤與匯市報價，整理自公開財經媒體，僅供參考。</p>
+
+            <h3>國際財經焦點</h3>
+            <ul class="clean">
+                <li><b>標普 500 死亡交叉</b>：50 日移動平均線跌破 200 日移動平均線，市場對年底「聖誕老人行情」的期待降溫，但技術訊號不必然代表後市持續下跌。</li>
+                <li><b>AI 與殖利率雙重壓力</b>：科技巨頭與晶片股走弱，輝達跌 1.5%、微軟跌 0.7%，AI 連網晶片廠 SiTime 與 Astera Labs 盤中跌約 5%；資安類股逆勢走高，網路安全 ETF 盤中漲約 1.2%。</li>
+                <li><b>Google Gemini 程式碼遭竊</b>：Alphabet 證實駭客於耶誕假期（12/24～12/25）利用員工憑證漏洞入侵獨立雲端測試環境，竊走已公開的兩款模型程式碼副本，AI 資安題材持續發酵。</li>
+                <li><b>美光重挫 4.54%</b>：五角大廈將中國記憶體廠長鑫存儲移出涉軍企業名單，市場解讀對中國記憶體產業為重大利多，反成美光的競爭壓力來源，連續第二天走低。</li>
+                <li><b>地緣政治</b>：美軍空襲古巴哈瓦那軍事設施後，古巴宣布與美國斷交並要求外交人員離境；航空與郵輪股（挪威郵輪 −1.6%、美國航空 −0.7%）受航線停飛拖累。中東荷姆茲海峽周邊船隻遇襲頻傳，但經該水道出口仍維持強勁。</li>
+                <li><b>個股事件</b>：莫德納疫苗專利訴訟上訴勝訴、免付最高 13 億美元賠償，大漲 6.9% 居標普之冠；IonQ 將於 2027 年 1 月 4 日開盤前納入標普中型股 400 指數，量子運算股跳漲逾 10%。</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ============ 台股焦點 ============ -->
+    <section id="p3" class="panel">
+        <div class="card">
+            <h2>🏭 台股焦點與產業分析</h2>
+
+            <h3>近期交易日回顧（12/24–12/29）</h3>
+            <table>
+                <tr><th>交易日</th><th>加權收盤</th><th>漲跌點數</th><th>成交金額</th><th>櫃買收盤</th></tr>
+                <tr><td>12/24</td><td>38,040.02</td><td class="up">+768.89</td><td>5,732.28 億</td><td>290.22</td></tr>
+                <tr><td>12/25</td><td colspan="4" class="flat">行憲紀念日休市（12/26–12/27 週末休市）</td></tr>
+                <tr><td>12/28</td><td>37,870.34</td><td class="down">−169.68</td><td>5,283.61 億</td><td>288.87</td></tr>
+                <tr><td>12/29</td><td>38,774.44</td><td class="up">+904.10</td><td>5,415.77 億</td><td class="up">300.75</td></tr>
+            </table>
+            <p>12/29 加權指數開高走高，終場 38,774.44 點、漲 2.39%，收復 38,000 點整數關卡、5 日線與月線。類股方面 19 大類股僅紡織纖維收跌，數位雲端類（+7.83%）、電子零組件類（+6.39%）漲幅居前，玻陶與造紙相對落後。主要權值股：台積電 2,140 元（+20 元、+0.94%，創波段高，貢獻指數約 157 點）、鴻海 229 元（+2.69%）、聯發科 3,675 元（+200 元、+5.76%）、廣達為前 20 大權值股唯一下跌（跌幅收斂至 1.2%）。</p>
+
+            <h3>技術面與關鍵攻防區</h3>
+            <table>
+                <tr><th>位置</th><th>點位</th><th>距 12/29 收盤</th><th>判讀</th></tr>
+                <tr><td>12/29 盤中高</td><td>39,303</td><td class="up">+1.36%</td><td>封關前上方壓力</td></tr>
+                <tr><td>39,000 關卡</td><td>39,000</td><td class="up">+0.58%</td><td>重回 39K 後的整數關卡</td></tr>
+                <tr><td>目前收盤</td><td>38,774.44</td><td class="flat">基準</td><td>—</td></tr>
+                <tr><td>月線</td><td>約 38,741.75</td><td class="down">−0.08%</td><td>今日多方必守，跌破則轉弱</td></tr>
+                <tr><td>台指期夜盤</td><td>38,709</td><td class="down">−0.17%</td><td>低於現貨收盤，開盤承壓</td></tr>
+                <tr><td>5 日均線</td><td>約 38,125</td><td class="down">−1.68%</td><td>第二道支撐</td></tr>
+                <tr><td>12/29 盤中低</td><td>38,613</td><td class="down">−0.42%</td><td>昨日低點為短線防守參考</td></tr>
+            </table>
+            <p>指數雖一舉收復三道關卡，但成交金額僅 5,415.77 億元、量能未同步放大，屬作帳行情驅動的技術性強彈而非帶量突破。今日若開盤受美股拖累回測月線 38,741 點，觀察是否出現低接買盤；行憲紀念日休市後只剩 12/31 封關日，短線需留意封關前的部位調整。</p>
+
+            <h3>產業亮點</h3>
+            <ul class="clean">
+                <li><b>ABF 載板（強勢反彈）</b>：載板三雄欣興、景碩、南電齊攻漲停，是昨日最強族群；惟欣興距 10 月初高點仍差約 57%，市場定位為跌深反彈，追高需留意量能是否延續。</li>
+                <li><b>IC 設計／矽光子（領漲）</b>：聯發科漲 5.76%，創意盤中強拉漲停，矽光子族群同步點火，為指數貢獻主要動能之一；惟此族群對晶片出口管制法案敏感，1/1 法案生效前後波動度仍大。</li>
+                <li><b>數位雲端／電子零組件（漲幅居前）</b>：數位雲端類 +7.83%、電子零組件類 +6.39%，AI 資安事件帶動資安與雲端服務預算題材，可留意資安／雲端服務族群。</li>
+                <li><b>半導體設備／晶圓代工（短線觀望）</b>：出口管制法案自動生效將限制 ASML 等設備商中國維修業務，壓抑台股半導體設備與檢測代工鏈評價；台積電先進製程 2027 年漲價 5%～10% 的定價能力仍是中長線主軸，但短線宜觀望。</li>
+                <li><b>記憶體（風險升高）</b>：美光重挫 4.54%，長鑫存儲移出涉軍名單被解讀為中國記憶體產業利多、美系供應商競爭壓力來源，台股記憶體模組族群短線承壓。</li>
+                <li><b>塑化／電機（同步助攻）</b>：台塑四寶與華城、高力同步發揮助攻火力；另稀土出口管制反制疑慮升溫，少數材料與傳產股有題材性表現。</li>
+                <li><b>防禦族群（資金避風港）</b>：道瓊相對抗跌顯示資金年末轉向防禦配置，台股金融保險、內需消費、生技醫藥具相對撐盤機會。</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ============ 資金流向 ============ -->
+    <section id="p4" class="panel">
+        <div class="card">
+            <h2>💰 資金流向與籌碼</h2>
+
+            <h3>三大法人買賣超（12/29，億元）</h3>
+            <div class="kpis">
+                <div class="kpi"><div class="lab">外資及陸資</div><div class="val up">+224.44</div><div class="lab">連四買</div></div>
+                <div class="kpi"><div class="lab">投信</div><div class="val up">+80.55</div></div>
+                <div class="kpi"><div class="lab">自營商</div><div class="val up">+73.43</div><div class="lab">自行 +50.32／避險 +23.11</div></div>
+                <div class="kpi"><div class="lab">三大法人合計</div><div class="val up">+378.42</div></div>
+            </div>
+
+            <table>
+                <tr><th>日期</th><th>外資</th><th>投信</th><th>自營商</th><th>合計</th></tr>
+                <tr><td>12/21</td><td class="up">+472.15</td><td class="up">+32.91</td><td class="up">+97.82</td><td class="up">+602.88</td></tr>
+                <tr><td>12/22</td><td class="down">−158.11</td><td class="down">−33.28</td><td class="up">+0.12</td><td class="down">−191.27</td></tr>
+                <tr><td>12/23</td><td class="up">+103.90</td><td class="down">−77.19</td><td class="down">−58.75</td><td class="down">−32.04</td></tr>
+                <tr><td>12/24</td><td class="up">+253.00</td><td class="down">−27.09</td><td class="up">+20.69</td><td class="up">+246.60</td></tr>
+                <tr><td>12/28</td><td class="up">+14.66</td><td class="up">+17.93</td><td class="down">−6.28</td><td class="up">+26.31</td></tr>
+                <tr><td>12/29</td><td class="up">+224.44</td><td class="up">+80.55</td><td class="up">+73.43</td><td class="up">+378.42</td></tr>
+            </table>
+            <p class="note">12/25 行憲紀念日休市。12/29 三大法人同步站在買方，外資買超規模由 12/28 的 14.66 億元大幅擴增至 224.44 億元。</p>
+
+            <h3>個股與籌碼觀察</h3>
+            <ul class="clean">
+                <li>三大法人買超前十大集中在電子股：宏碁收 31.10 元（+6.51%）獲買超 1 萬 6,682 張、為連二買；力積電收 47.90 元（+3.01%）買超 1 萬 2,764 張；華通收 190.00 元（+8.26%）買超 8,359 張，由前一日賣超轉為買超。其中一檔獲法人連九日買超、累計 6 萬 561 張。</li>
+                <li>外資台指期淨空單仍達 101,994 口，與現貨大幅買超形成對沖，顯示外資對封關後行情仍保留避險部位，須留意淨空單是否續增突破 10.5 萬口。</li>
+                <li>集中市場成交金額 5,415.77 億元，量能與前一交易日大致相當、並未隨指數大漲而放大，是「純作帳」抑或「結構修復」的關鍵驗證點。</li>
+                <li>櫃買指數 300.75 點（+4.11%）、漲幅明顯優於大盤，數位雲端與電子零組件領漲，中小型股廣度健康，但需觀察是否補量跟上。</li>
+            </ul>
+
+            <h3>投資策略</h3>
+            <ul class="clean">
+                <li><b>月線視為多空分水嶺</b>：38,741 點月線與台積電 2,100 元為今日兩個關鍵觀察點，跌破且量增則降低高槓桿部位，站穩則以區間操作為主。</li>
+                <li><b>不追高跌深反彈股</b>：載板三雄漲停但距高點仍遠，矽光子與 IC 設計受法案生效時點影響，宜等量能確認延續再介入。</li>
+                <li><b>電子內部位階轉換</b>：由高階 AI 晶片曝險轉向資安／雲端服務、電源與散熱等接單能見度較高族群，換股優於全面加碼。</li>
+                <li><b>保留封關彈性</b>：12/31 為封關日、1/1 元旦休市交割順延，先確認保證金與交割資金，再談跨年後加碼；防禦型金融、內需可作為避風港配置。</li>
+            </ul>
+
+            <h3>今日操作清單</h3>
+            <ul class="check">
+                <li>☐ 開盤先看台積電能否守住 2,100 元、加權指數能否守穩月線 38,741 點，兩者同時失守即視為轉弱訊號。</li>
+                <li>☐ 檢視手中載板、矽光子、IC 設計持股是否為昨日漲停／大漲族群，若今日開高走低且量增，優先減碼短線部位。</li>
+                <li>☐ 追蹤外資台指期淨空單是否續增突破 10.5 萬口，以及現貨買超能否維持百億級水準。</li>
+                <li>☐ 觀察成交量是否重回 6,000 億元以上、櫃買指數能否守穩 300 點，作為強彈是否延續的依據。</li>
+                <li>☐ 同產業部位以 ETF 與個股合併計算曝險，避免重複集中，並預留封關前現金比重。</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ============ 事件日曆 ============ -->
+    <section id="p5" class="panel">
+        <div class="card">
+            <h2>📅 本週事件日曆（12/30–01/04）</h2>
+            <div class="calendar">
+                <div class="ev"><b>12/30（三）</b>　美國 12 月芝加哥採購經理人指數公布（台灣時間 12/30 晚間至 12/31 凌晨）；台股封關倒數第 2 個交易日，觀察月線攻防。</div>
+                <div class="ev"><b>12/31（四）</b>　美國初領失業救濟金數據（台北時間 21:30）；聯準會會議紀錄（台灣時間 12/31 凌晨 03:00）；台股 2026 年封關日，驗證能否站穩 39,000 點。</div>
+                <div class="ev"><b>01/01（五）</b>　台灣集中市場元旦休市、交割順延；美股休市，全球流動性偏低。《出口管制現代化法案》前後自動生效。</div>
+                <div class="ev"><b>01/04（一）</b>　IonQ 正式納入標普中型股 400 指數開盤前生效；美股新年度首個完整交易週。</div>
+            </div>
+            <p class="note">時間依公開行事曆暫列，實際以發布機構更新為準。</p>
+
+            <h3>關鍵驗證條件</h3>
+            <ul class="clean">
+                <li><b>向上轉強確認</b>：連兩日收高於 39,000 點，且成交金額回升至 6,000 億元以上、櫃買指數同步站穩 300 點之上。</li>
+                <li><b>向下轉弱確認</b>：收破月線 38,741 點且未收復，台積電跌破 2,100 元、外資由買轉賣或台指期淨空單突破 10.5 萬口。</li>
+                <li><b>區間成立條件</b>：12/31 封關收盤落在 38,613 至 39,303 點之間且量能未放大。</li>
+            </ul>
+
+            <h3>三種情境與因應</h3>
+            <table>
+                <tr><th>情境</th><th>確認訊號</th><th>因應方式</th></tr>
+                <tr><td>強彈延續</td><td>站穩月線並收復 39,000、成交量回到 6,000 億元以上、台積電守住 2,100 元</td><td>觀察領漲股回測不破前低，再評估分批增加曝險</td></tr>
+                <tr><td>月線攻防</td><td>38,613–39,303 反覆震盪、量能低於 5,500 億元</td><td>保留現金，避免追逐尾盤作帳拉抬，以換股取代加碼</td></tr>
+                <tr><td>修正再起</td><td>收破月線 38,741 未收復、台積電失守 2,100 元或晶片管制利空擴大</td><td>先降槓桿並檢視弱勢股，下一個觀察點為 5 日線 38,125 與昨日低點 38,613</td></tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>📎 報告資訊</h2>
+            <p>本報告整理 2026/12/29 台股收盤（加權指數 38,774.44 點、成交金額 5,415.77 億元）、美股 12/29 收盤與匯市報價，內容彙整自公開財經媒體與市場資料，僅供參考，不構成任何投資買賣建議。投資有風險，請自行評估並控管部位。</p>
+            <a class="back-link" href="../../index.html">← 回到歷史報告列表</a>
+        </div>
+    </section>
+</div>
+
+<footer>
+    📊 每日財經晨報 Pro　|　2026 年 12 月 30 日　|　資料時間：2026/12/29 收盤
+</footer>
+
+<script>
+function showTab(e, id){
+    document.querySelectorAll('section.panel').forEach(function(s){ s.classList.remove('active'); });
+    document.querySelectorAll('nav.tabs button').forEach(function(b){ b.classList.remove('active'); });
+    document.getElementById(id).classList.add('active');
+    e.currentTarget.classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
