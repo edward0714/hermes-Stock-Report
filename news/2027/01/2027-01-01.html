@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 財經晨報 Pro — 2027-01-01</title>
+<style>
+    * { box-sizing: border-box; }
+    body {
+        margin: 0; padding: 0;
+        font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif;
+        background: #f4f5fb; color: #2c3e50; line-height: 1.7;
+    }
+    .hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #fff; padding: 38px 24px 30px; text-align: center;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.9rem; letter-spacing: 1px; }
+    .hero .sub { opacity: .92; font-size: .95rem; }
+    .hero .badge {
+        display: inline-block; margin-top: 14px; padding: 6px 18px;
+        background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35);
+        border-radius: 30px; font-size: .85rem;
+    }
+    .back-link {
+        display: inline-block; margin: 18px auto 0; padding: 8px 20px;
+        background: rgba(255,255,255,.16); color: #fff; text-decoration: none;
+        border-radius: 8px; font-size: .88rem; border: 1px solid rgba(255,255,255,.35);
+    }
+    .back-link:hover { background: rgba(255,255,255,.3); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px 60px; }
+    .tabs {
+        display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+        background: #fff; padding: 14px; border-radius: 14px; margin: -22px auto 26px;
+        box-shadow: 0 6px 22px rgba(102,126,234,.16); position: relative; z-index: 5;
+    }
+    .tab-btn {
+        border: none; cursor: pointer; padding: 10px 18px; border-radius: 9px;
+        background: #eef0fb; color: #4a4f7a; font-size: .92rem; font-weight: 600;
+        font-family: inherit; transition: all .2s;
+    }
+    .tab-btn:hover { background: #e0e3f7; }
+    .tab-btn.active {
+        background: linear-gradient(135deg, #667eea, #764ba2); color: #fff;
+        box-shadow: 0 4px 12px rgba(118,75,162,.35);
+    }
+    .panel { display: none; animation: fade .3s ease; }
+    .panel.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+    .card {
+        background: #fff; border-radius: 14px; padding: 22px 24px; margin-bottom: 18px;
+        box-shadow: 0 4px 16px rgba(80,90,150,.08);
+    }
+    .card h2 {
+        margin: 0 0 16px; font-size: 1.15rem; color: #4a4f7a;
+        border-left: 5px solid #764ba2; padding-left: 12px;
+    }
+    .card h3 { font-size: 1rem; color: #5b5fa8; margin: 18px 0 8px; }
+    .opinion {
+        border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; border-left: 6px solid;
+    }
+    .opinion.bull { background: #f0fbf4; border-color: #27ae60; }
+    .opinion.bear { background: #fdf1f1; border-color: #e74c3c; }
+    .opinion.neutral { background: #f3f5fb; border-color: #7f8c9b; }
+    .opinion .tag {
+        display: inline-block; font-size: .74rem; font-weight: 700; padding: 3px 10px;
+        border-radius: 20px; margin-bottom: 8px; color: #fff;
+    }
+    .opinion.bull .tag { background: #27ae60; }
+    .opinion.bear .tag { background: #e74c3c; }
+    .opinion.neutral .tag { background: #7f8c9b; }
+    .opinion .title { font-weight: 700; color: #2c3e50; margin-bottom: 6px; display: block; }
+    .opinion p { margin: 0; font-size: .93rem; color: #45505e; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th {
+        background: #eef0fb; color: #4a4f7a; padding: 10px 12px; text-align: left;
+        font-weight: 700; border-bottom: 2px solid #d8dcef;
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid #eef0f5; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafbff; }
+    .up { color: #1e9e5a; font-weight: 700; }
+    .down { color: #d64545; font-weight: 700; }
+    .flat { color: #7f8c9b; font-weight: 700; }
+    ul.clean { list-style: none; padding: 0; margin: 0; }
+    ul.clean li { padding: 9px 0 9px 26px; position: relative; border-bottom: 1px dashed #eef0f5; font-size: .93rem; }
+    ul.clean li:last-child { border-bottom: none; }
+    ul.clean li::before { content: "▸"; position: absolute; left: 6px; color: #764ba2; font-weight: 700; }
+    .sector-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: 14px; }
+    .sector {
+        background: #f8f9ff; border-radius: 12px; padding: 16px; border: 1px solid #e6e9f8;
+    }
+    .sector .name { font-weight: 700; color: #4a4f7a; margin-bottom: 6px; font-size: .96rem; }
+    .sector .desc { font-size: .86rem; color: #55606e; }
+    .plan {
+        background: linear-gradient(135deg, #f6f3ff, #eef0fb); border-radius: 12px;
+        padding: 18px 20px; border: 1px solid #e0e4f7;
+    }
+    .checklist { list-style: none; padding: 0; margin: 10px 0 0; }
+    .checklist li { padding: 10px 0 10px 30px; position: relative; font-size: .93rem; border-bottom: 1px solid #e6e9f8; }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist li::before { content: "✅"; position: absolute; left: 0; }
+    .cal-item {
+        display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #eef0f5; align-items: flex-start;
+    }
+    .cal-item:last-child { border-bottom: none; }
+    .cal-date {
+        flex: 0 0 92px; text-align: center; background: linear-gradient(135deg, #667eea, #764ba2);
+        color: #fff; border-radius: 10px; padding: 8px 4px; font-weight: 700; font-size: .88rem;
+    }
+    .cal-body { font-size: .92rem; color: #45505e; }
+    .cal-body strong { color: #2c3e50; display: block; margin-bottom: 3px; }
+    .note { font-size: .82rem; color: #8a90a0; margin-top: 8px; }
+    .flow-bar { height: 26px; background: #eef0fb; border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
+    .flow-fill { height: 100%; display: flex; align-items: center; justify-content: flex-end;
+                 padding-right: 10px; color: #fff; font-size: .8rem; font-weight: 700; }
+    .footer { text-align: center; color: #8a90a0; font-size: .82rem; padding: 26px 12px 10px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>📊 財經晨報 Pro</h1>
+    <div class="sub">2027 年 1 月 1 日（星期五）｜台灣元旦休市日</div>
+    <div class="badge">🎉 2026 封關總回顧 × 2027 開年布局</div>
+    <div><a class="back-link" href="../../index.html">← 回到歷史報告列表</a></div>
+</div>
+
+<div class="wrap">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab(event,'p1')">📈 市場觀點</button>
+        <button class="tab-btn" onclick="showTab(event,'p2')">🌍 全球市況</button>
+        <button class="tab-btn" onclick="showTab(event,'p3')">🏭 台股焦點</button>
+        <button class="tab-btn" onclick="showTab(event,'p4')">💰 資金流向</button>
+        <button class="tab-btn" onclick="showTab(event,'p5')">📅 事件日曆</button>
+    </div>
+
+    <!-- ============ 市場觀點 ============ -->
+    <div class="panel active" id="p1">
+        <div class="card">
+            <h2>今日一句話</h2>
+            <p style="font-size:1.02rem;margin:0;">
+                美股以「連四黑」為 2026 年封關，標普 500 全年仍收漲 6.1%、連續第四年收紅，但最後四個月月線全黑，寫下 1941 年以來首見紀錄；台股 2026 年封關收 38,835 點、全年大漲 34.08%，今日元旦休市，市場目光已全部轉向 1 月 4 日的 2027 開紅盤。
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>三大觀點</h2>
+
+            <div class="opinion bull">
+                <span class="tag">利多</span>
+                <span class="title">台股基本面仍紮實，法人 2027 高點看 5 萬點起跳</span>
+                <p>2026 年上市櫃全年營收預估達 71 兆元（年增約 40%）、稅後獲利預估 7.81 兆元（年增約 72%）。國泰、富邦、凱基、統一等 12 家金融機構樂觀看待 2027 年，高點最低 5 萬點、上看 6 萬點。統計亦顯示，歷年元旦後 1 月整月上漲機率高達 70%。</p>
+            </div>
+
+            <div class="opinion bear">
+                <span class="tag">利空</span>
+                <span class="title">油價與美債殖利率雙飆，Fed 升息陰影未散</span>
+                <p>川普傳考慮重啟對伊朗大規模軍事打擊，布蘭特原油封關日大漲逾 6%、全年飆約 48%；美國 10 年期公債殖利率跳升至 5.20%，全年上升 104 個基點，創 1999 年以來最高年終水準。聯準會 12 月會議紀錄顯示多數官員認為仍需進一步緊縮，2027 年初再升息機率偏高，將壓抑全球股市評價。</p>
+            </div>
+
+            <div class="opinion neutral">
+                <span class="tag">中性</span>
+                <span class="title">AI 題材由「瘋牛」轉「慢牛」，資金聚焦實質獲利</span>
+                <p>標普資訊科技類股第四季重挫 16.5%、輝達全年暴跌 27.7%，市場開始嚴格檢視科技巨頭的 AI 資本支出回報。統一投顧形容台股將「由瘋牛轉慢牛」。指數波動將加大，但資金並未撤離 AI 主軸，而是轉向記憶體、PCB、被動元件、矽晶圓等具備實際訂單的供應鏈。</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>市場指標總覽</h2>
+            <table>
+                <thead>
+                    <tr><th>指數／商品</th><th>收盤</th><th>單日</th><th>全年</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>道瓊工業指數</td><td>49,520.78</td><td class="down">−441.73（−0.88%）</td><td class="up">+3.0%</td></tr>
+                    <tr><td>S&amp;P 500</td><td>7,265.61</td><td class="down">−65.83（−0.90%）</td><td class="up">+6.1%</td></tr>
+                    <tr><td>那斯達克綜合指數</td><td>24,493.17</td><td class="down">−236.65（−0.96%）</td><td class="up">+5.3%</td></tr>
+                    <tr><td>費城半導體指數</td><td>9,339.92</td><td class="down">−151.43（−1.60%）</td><td class="up">+31.9%</td></tr>
+                    <tr><td>羅素 2000 指數</td><td>—</td><td class="flat">—</td><td class="up">+5.4%</td></tr>
+                    <tr><td>台股加權指數（12/31 封關）</td><td>38,835.27</td><td class="down">−240 點</td><td class="up">+34.08%</td></tr>
+                    <tr><td>櫃買指數</td><td>—</td><td class="flat">—</td><td class="up">+9.40%</td></tr>
+                    <tr><td>美國 10 年期公債殖利率</td><td>5.20%</td><td class="down">+13 個基點</td><td class="down">+104 個基點</td></tr>
+                    <tr><td>布蘭特原油</td><td>約 90 美元／桶</td><td class="up">+6%</td><td class="up">約 +48%</td></tr>
+                    <tr><td>黃金現貨</td><td>3,600.90 美元／盎司</td><td class="up">+1.90%</td><td class="up">走高</td></tr>
+                    <tr><td>美元指數</td><td>107.20</td><td class="up">走強</td><td class="up">+9%（2015 年以來最佳）</td></tr>
+                    <tr><td>比特幣</td><td>—</td><td class="up">+4%</td><td class="down">−44.5%</td></tr>
+                    <tr><td>台積電 ADR</td><td>341.77 美元</td><td class="down">−0.32%（盤中）</td><td class="up">—</td></tr>
+                </tbody>
+            </table>
+            <p class="note">※ 台股 2027/1/1（週五）適逢元旦休市，本文台股數據為 2026/12/31 封關日收盤。美股亦於 1 月 1 日休市，1 月 4 日（週一）為 2027 年首個交易日。</p>
+        </div>
+    </div>
+
+    <!-- ============ 全球市況 ============ -->
+    <div class="panel" id="p2">
+        <div class="card">
+            <h2>美國股市：連四黑封關，全年漲幅創 4 年最小</h2>
+            <ul class="clean">
+                <li>標普 500 終場下跌 0.90% 收 7,265.61 點，全年上漲 6.1%，連續第 4 年收紅，但漲幅為 2022 年以來最小。</li>
+                <li>標普月線連四黑（9 至 12 月全數收黑），為 1941 年以來首見，寫下 85 年罕見紀錄；封關週道瓊與標普累計跌幅均超過 2%，那指下跌 2.8%，「聖誕行情」連續第 4 年落空。</li>
+                <li>個股方面，蘋果全年上漲 24.1%，居科技七巨頭之冠；輝達第四季慘崩 41%、全年暴跌 27.7%，市值由高峰約 5.8 兆美元縮水至 3.28 兆美元。</li>
+                <li>美光封關日再跌 2.6%，吞下九連跌；超微下跌 1.4%，但兩者仍名列標普 500 全年漲幅前段班。</li>
+                <li>資安類股逆勢受惠，Fortinet 股價漲至年初近 3 倍。</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>油價、債市與匯市</h2>
+            <ul class="clean">
+                <li><strong>原油：</strong>《紐約時報》報導美伊停戰談判陷入僵局，川普正認真考慮恢復大規模軍事行動，布蘭特原油封關日大漲逾 6% 至約每桶 90 美元，WTI 亦勁揚逾 5% 站上 80 美元。布蘭特全年漲約 48%。</li>
+                <li><strong>債市：</strong>油價急升引發美債拋售，10 年期殖利率跳升 13 個基點至 5.20%，創 1999 年以來最高年終收盤水準；2 年期殖利率攀升 16 個基點至 4.99%，為 2024 年 5 月以來新高。美國債市 12/31 提前於下午 2 點收市。</li>
+                <li><strong>匯市：</strong>美元指數升至 107.20，全年上漲 9%，寫下 2015 年以來最佳年度表現，反映美國經濟相對穩健與避險資金流入。</li>
+                <li><strong>銅市：</strong>美國自 2027 年元旦起對進口精煉銅加徵 15% 關稅、2028 年提高至 30%，紐約銅期貨一度暴漲 18%，加深市場通膨疑慮。</li>
+                <li><strong>黃金：</strong>避險需求推升，現貨黃金封關日上漲 1.90% 至每盎司 3,600.90 美元。</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>2026 年美股全年績效一覽</h2>
+            <table>
+                <thead><tr><th>資產類別</th><th>2026 年報酬</th></tr></thead>
+                <tbody>
+                    <tr><td>費城半導體指數</td><td class="up">+31.9%</td></tr>
+                    <tr><td>能源類股 ETF</td><td class="up">+40.3%</td></tr>
+                    <tr><td>標普 500 指數</td><td class="up">+6.1%</td></tr>
+                    <tr><td>羅素 2000 指數</td><td class="up">+5.4%</td></tr>
+                    <tr><td>那斯達克綜合指數</td><td class="up">+5.3%</td></tr>
+                    <tr><td>道瓊工業指數</td><td class="up">+3.0%</td></tr>
+                    <tr><td>比特幣</td><td class="down">−44.5%</td></tr>
+                </tbody>
+            </table>
+            <p class="note">標普 500 全年共締造 28 次歷史新高，最後一次落在 10 月；隨後市場擔憂 AI 投資資金過度膨脹，第四季走勢明顯震盪。</p>
+        </div>
+    </div>
+
+    <!-- ============ 台股焦點 ============ -->
+    <div class="panel" id="p3">
+        <div class="card">
+            <h2>台股 2026 封關總回顧</h2>
+            <ul class="clean">
+                <li>加權指數封關日開低，盤中一度下拉超過 500 點，終場收 38,835.27 點、下跌 240 點。</li>
+                <li>全年大漲 9,871.67 點、漲幅 34.08%，櫃買指數全年上漲 9.40%。</li>
+                <li>全年高低落差超過 2 萬點：4 月 28 日曾收 49,822 點寫下歷史新高，11 月 6 日受美國 AI 政策監管影響盤中暴跌 3,737 點，11 月 24 日因黃仁勳復職單日狂漲 3,310 點，創史上最大收盤漲點。</li>
+                <li>台指期夜盤封關日重挫 720 點、收 38,470 點（跌幅 1.84%），台積電期貨下跌 41 點收 2,143 點，反映封關後國際利空尚未消化。</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>產業族群分析</h2>
+            <div class="sector-grid">
+                <div class="sector">
+                    <div class="name">🔹 半導體／晶圓代工</div>
+                    <div class="desc">台積電 ADR 封關日收 341.77 美元。台積電現貨能否抗跌、是否守住月線，是 1 月 4 日開紅盤的頭號指標。法人持續看好先進製程與 AI 需求，但須留意美國晶片出口管制變數。</div>
+                </div>
+                <div class="sector">
+                    <div class="name">🔹 記憶體族群</div>
+                    <div class="desc">美光連九跌拖累市場情緒，但全年仍名列標普表現前段。台系記憶體廠短線承壓，中長線受惠 AI 伺服器 HBM 需求，法人將其列為 2027 年四大看多族群之一。</div>
+                </div>
+                <div class="sector">
+                    <div class="name">🔹 PCB／載板</div>
+                    <div class="desc">AI 伺服器高階板材需求強勁，為 2026 年台股封關前相對強勢族群，法人點名續抱。</div>
+                </div>
+                <div class="sector">
+                    <div class="name">🔹 被動元件／矽晶圓</div>
+                    <div class="desc">庫存調整告一段落、報價回穩，加上 AI 電源與車用需求支撐，法人列為 2027 年重點觀察四大族群。</div>
+                </div>
+                <div class="sector">
+                    <div class="name">🔹 金融族群</div>
+                    <div class="desc">受惠升息環境、利差改善，且為八大行庫護盤主要標的，波動相對抗震，適合穩健型資金配置。</div>
+                </div>
+                <div class="sector">
+                    <div class="name">🔹 能源／原物料</div>
+                    <div class="desc">油價全年大漲約 48%、銅關稅題材發酵，相關傳產與原物料族群短線具備通膨避險題材，但成本上升同時壓縮中下游毛利。</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>投資策略與操作清單</h2>
+            <div class="plan">
+                <p style="margin:0 0 6px;"><strong>策略主軸：</strong>基本面仍強、評價受升息壓抑，2027 年建議採「分批布局、嚴守紀律」的慢牛操作，不以單一價位判斷進出。</p>
+                <ul class="checklist">
+                    <li>資金分批投入：市場波動劇烈（今年曾單日暴跌 3,737 點、兩日後狂漲 3,310 點），一次重壓風險極高，保留子彈才能在回檔時加碼。</li>
+                    <li>恪守「往上不追、往下找買點」：指數急拉時不追高，回測月線、年線支撐再分批承接。</li>
+                    <li>不使用融資借貸：波動放大時融資斷頭風險高，現股操作才能抱得住。</li>
+                    <li>聚焦具實質訂單族群：記憶體、PCB、被動元件、矽晶圓四大方向為主軸，避開純題材、無獲利支撐個股。</li>
+                    <li>緊盯三大封關後變數：① 台積電能否抗跌 ② 記憶體族群能否抵擋美光連跌衝擊 ③ 38,000 點整數關卡能否守穩。</li>
+                    <li>留意 10 年期美債殖利率是否持續站穩 5% 以上，以及 Fed 1 月是否再度升息。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ 資金流向 ============ -->
+    <div class="panel" id="p4">
+        <div class="card">
+            <h2>外資動向：全年賣超 3.68 兆元，創史上最大規模</h2>
+            <ul class="clean">
+                <li>外資 2026 年全年合計賣超台股 3 兆 6,840.3 億元。</li>
+                <li>10 月、11 月連續兩個月賣超破兆元，第四季淨賣超金額占全年近 6 成。</li>
+                <li>封關前外資單日賣超 214 億元、期貨淨空單仍逾 10 萬口，現貨持續調節、融資買盤卻逆勢增加，籌碼面偏弱。</li>
+                <li>12 月外資連續 10 個交易日賣超、累計賣超 5,004 億元，期貨淨空單 10.7 萬口創高。</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>護盤與內資力量</h2>
+            <ul class="clean">
+                <li><strong>八大行庫：</strong>12 月連續 10 個交易日買超，單日最高大舉買超 394.92 億元，累計買超金額達 2,564.73 億元，與外資明顯對作。</li>
+                <li><strong>國安基金與限空令：</strong>11 月崩跌期間啟動穩市措施，助指數單週急拉 3,274 點。</li>
+                <li><strong>投信：</strong>外資提款期間多站在買方，成為中小型股重要支撐。</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>資金流向量化視圖（2026 年台股）</h2>
+            <div class="flow-bar"><div class="flow-fill" style="width:100%;background:linear-gradient(90deg,#d64545,#e74c3c);">外資全年賣超 3.68 兆元</div></div>
+            <div class="flow-bar"><div class="flow-fill" style="width:70%;background:linear-gradient(90deg,#e67e22,#f39c12);">八大行庫護盤 2,564 億元</div></div>
+            <div class="flow-bar"><div class="flow-fill" style="width:48%;background:linear-gradient(90deg,#1e9e5a,#27ae60);">加權指數全年 +34.08%</div></div>
+            <div class="flow-bar"><div class="flow-fill" style="width:13%;background:linear-gradient(90deg,#667eea,#764ba2);">櫃買指數全年 +9.40%</div></div>
+            <p class="note">※ 條圖僅為量級示意，非同一單位之精確比例。資金面呈現「外資大幅提款、內資與官股強力承接」的對峙格局，是 2027 年台股波動的核心結構。</p>
+        </div>
+
+        <div class="card">
+            <h2>新台幣與匯率環境</h2>
+            <ul class="clean">
+                <li>新台幣兌美元近期向 33 元關卡靠攏，12 月下旬收 32.935 元、升 1.2 分。</li>
+                <li>美元指數全年上漲 9%、創 2015 年以來最佳表現，亞幣普遍承壓。</li>
+                <li>台幣趨貶格局是否影響央行後續利率動向，為 2027 年第一季觀察重點。</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============ 事件日曆 ============ -->
+    <div class="panel" id="p5">
+        <div class="card">
+            <h2>2027 年 1 月重要事件</h2>
+
+            <div class="cal-item">
+                <div class="cal-date">1/1（五）</div>
+                <div class="cal-body"><strong>元旦休市</strong>台股與美股均休市一日。今日無交易。</div>
+            </div>
+            <div class="cal-item">
+                <div class="cal-date">1/4（一）</div>
+                <div class="cal-body"><strong>2027 台股開紅盤 ／ 美股首個交易日</strong>台股新年首戰面臨考驗，三大觀察重點：台積電能否抗跌、記憶體族群能否抵擋美光連跌衝擊、38,000 點整數關卡能否守穩。</div>
+            </div>
+            <div class="cal-item">
+                <div class="cal-date">1/8（五）</div>
+                <div class="cal-body"><strong>美國 12 月就業數據公布</strong>市場預估 1 月再升息機率超過八成，就業數據強弱將直接牽動 Fed 升息腳步與美債殖利率走向。</div>
+            </div>
+            <div class="cal-item">
+                <div class="cal-date">1 月下旬</div>
+                <div class="cal-body"><strong>Fed 利率決策會議</strong>12 月會議紀錄顯示多數官員認為仍有必要進一步緊縮，市場高度關注是否再度升息。</div>
+            </div>
+            <div class="cal-item">
+                <div class="cal-date">1 月起</div>
+                <div class="cal-body"><strong>美國進口精煉銅 15% 關稅生效</strong>2028 年將提高至 30%，可能促使銅持續流入美國，其他地區（尤其中國）面臨供應吃緊，留意原物料價格連鎖效應。</div>
+            </div>
+            <div class="cal-item">
+                <div class="cal-date">1 月全月</div>
+                <div class="cal-body"><strong>台股農曆年封關前行情</strong>2027 年農曆春節落於 2 月中旬，1 月為封關前最後完整交易月份，歷史統計 1 月上漲機率約 70%，但仍須提防升息與地緣政治風險。</div>
+            </div>
+            <p class="note">※ 事件日期以各主管機關與交易所正式公告為準。</p>
+        </div>
+
+        <div class="card">
+            <h2>2027 年開年三大變數提醒</h2>
+            <ul class="clean">
+                <li><strong>變數一：聯準會升息路徑。</strong>10 年期美債殖利率已衝破 5.2%，市場預估 1 月再升息機率超過八成，若過度緊縮恐導致經濟放緩，衝擊消費者與股市。</li>
+                <li><strong>變數二：地緣政治與油價。</strong>美伊停戰談判陷入僵局，川普考慮恢復大規模軍事行動，油價一旦再衝高，通膨預期將再度升溫。</li>
+                <li><strong>變數三：AI 資本支出回報檢驗。</strong>科技巨頭大舉舉債擴建基礎設施，市場將嚴格檢視 AI 投資的實際變現能力，這股疑慮已讓標普資訊科技類股第四季重挫 16.5%。</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer">
+        📊 財經晨報 Pro ｜ 資料來源：公開市場資訊彙整 ｜ 本報告僅供參考，不構成任何投資建議<br>
+        投資人應審慎評估風險，並就投資結果自行負責。
+    </div>
+</div>
+
+<script>
+function showTab(e, id) {
+    var panels = document.querySelectorAll('.panel');
+    for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
+    var btns = document.querySelectorAll('.tab-btn');
+    for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
+    document.getElementById(id).classList.add('active');
+    e.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>
